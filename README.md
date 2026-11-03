@@ -20,3 +20,18 @@ npm install
 echo "TYPESAFE_API_KEY=..." > .env
 npm run pilot:eval   # 캐시된 판정으로 다시 채점한다. 관심사를 바꾸면 API를 다시 부른다
 ```
+
+## 내 글
+
+저장소는 공개라서 초안은 Cloudflare D1에 둔다. 빌드는 `published` 행만 읽어 `/posts/<slug>`로 만들고, 자격 증명이 없으면 글 없이 빌드된다. 전개 방식은 [`docs/writing/`](docs/writing/).
+
+```bash
+# .env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (D1 Write), READERY_D1_ID
+npm run post -- init               # 데이터베이스와 posts 표를 만든다 (READERY_D1_ID 를 출력)
+npm run post -- push drafts/x.md   # 초안 올리기. front matter: title, description(부제), slug(기본 파일 이름),
+                                   # period(작업 시기 2026-07 또는 2026-07~2026-09, 게시일과 별도로 표시)
+npm run post -- pull x             # 내려받기 → drafts/x.md (drafts/ 는 git 이 무시한다)
+npm run post -- list
+npm run post -- publish x          # 다음 빌드부터 공개. unpublish 로 되돌린다
+npm run dev:drafts                 # drafts/*.md 도 /posts/<slug> 로 띄워 미리 본다 (로컬에서만)
+```

@@ -1,4 +1,5 @@
 .env
+drafts/
 node_modules/
 dist/
 .astro/
