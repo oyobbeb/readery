@@ -1,0 +1,10 @@
+// Readery is a static site: Workers serves dist/ as static assets on readery.dev, no Worker code.
+// Workers Builds runs `npm run build` (which reads published posts from D1 with the READERY_* build variables)
+// and then `npx wrangler deploy`. Publishing a post calls the deploy hook to rebuild (scripts/lib/d1.ts).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "readery",
+  "compatibility_date": "2026-10-20",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "readery.dev", "custom_domain": true }]
+}
