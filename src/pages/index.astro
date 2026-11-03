@@ -1,7 +1,7 @@
 ---
-import { Font } from "astro:assets";
 import Entry from "../components/Entry.tsx";
 import ToolRow from "../components/ToolRow.tsx";
+import Base from "../layouts/Base.astro";
 import { loadDigest } from "../digest.ts";
 
 const { updatedAt, tools, days, dropped, interests } = loadDigest("me");
@@ -10,27 +10,8 @@ const dayName = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric"
 const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Seoul" });
 ---
 
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Readery</title>
-    <meta name="description" content="관심사로 걸러 모은 오늘의 기술 글" />
-    <meta name="theme-color" content="#f5f3ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Font cssVariable="--font-sans" />
-    <Font cssVariable="--font-serif" preload />
-    <Font cssVariable="--font-serif-ko" />
-    <Font cssVariable="--font-mono" />
-  </head>
-  <body>
-    <header class="masthead">
-      <div class="wrap">
-        <h1 class="wordmark">Readery</h1>
-        {updatedAt && <p class="stamp num"><time datetime={updatedAt}>{stamp.format(new Date(updatedAt))}</time> 수집</p>}
-      </div>
-    </header>
+<Base title="Readery" description="관심사로 걸러 모은 오늘의 기술 글">
+    <p slot="masthead" class="stamp num">{updatedAt && <><time datetime={updatedAt}>{stamp.format(new Date(updatedAt))}</time> 수집</>}</p>
 
     {tools.top.length > 0 && (
       <section class="tools" aria-labelledby="tools-title">
@@ -77,70 +58,9 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
       <p>{interests.join(" · ")}에 맞는 글만 골랐어요. 이 {days.length}일 동안 관심 밖으로 본 글 {dropped}개는 숨겼어요.</p>
       <p>모든 기록은 <a href="https://github.com/oyobbeb/readery">GitHub 저장소</a>에 있어요.</p>
     </footer>
-  </body>
-</html>
+</Base>
 
 <style is:global>
-  :root {
-    --ground: #f5f3ef;
-    --band: #f5e6dc;
-    --ink: #1a1916;
-    --ink-2: #5c594f;
-    --ink-3: #726e65;
-    --line: #e2ddd2;
-    --line-2: #cfc8b8;
-    --accent: #9a4a1f;
-    --serif: var(--font-serif), var(--font-serif-ko);
-    --num: var(--font-mono), var(--font-sans);
-    --margin: 3rem;
-    --edge: 0.75rem;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #14130f;
-      --band: #2a1f17;
-      --ink: #ede9e0;
-      --ink-2: #b4afa2;
-      --ink-3: #8a8578;
-      --line: #2c2a24;
-      --line-2: #403d34;
-      --accent: #e8996b;
-      color-scheme: dark;
-    }
-  }
-  @media (min-width: 48rem) {
-    :root { --margin: 5rem; --edge: 2rem; }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    scrollbar-color: color-mix(in srgb, var(--ink-3) 55%, var(--ground)) var(--ground);
-  }
-  body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font: 400 1rem/1.6 var(--font-sans);
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-  ::selection { background: var(--band); color: var(--ink); }
-  a { color: inherit; text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-line: underline; text-decoration-color: var(--accent); }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  code { font-family: var(--num); font-size: 0.875em; }
-  .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  .wrap {
-    max-width: 46rem;
-    margin-inline: auto;
-    padding-inline: max(var(--edge), env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right), var(--edge));
-  }
-
   /* The margin column: dates in the tool band, how many places an item was seen in the day lists. */
   .margin {
     color: var(--ink-2);
@@ -149,17 +69,6 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
     padding-right: 0.75rem;
     white-space: nowrap;
   }
-
-  .masthead .wrap {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: max(1.25rem, env(safe-area-inset-top));
-    padding-bottom: 1rem;
-  }
-  .wordmark { margin: 0; font: 700 1.625rem/1 var(--serif); letter-spacing: -0.015em; }
-  .stamp { margin: 0; font-size: 0.75rem; color: var(--ink-3); }
 
   .tools { background: var(--band); padding-block: 0.875rem 0.5rem; }
   .tools-title {
