@@ -1,22 +1,25 @@
 import type { Entry as Item } from "../digest.ts";
 
-// One item in a day list. The margin holds how many places it was seen in; the column holds only the title.
-// Discussion threads are chips (tappable); a feed's own name is plain text.
+// One item in a day: how many places it was seen in (a clay pill, solid from three), the title, then the site and
+// the discussion threads. The read mark lives inside the title link so :visited can show it.
 export default function Entry({ entry: e }: { entry: Item }) {
   return (
     <li className="entry">
-      <span className={e.places >= 3 ? "margin places hot" : "margin places"}>
-        {e.places > 1 && <><span className="n">{e.places}</span>곳<span className="sr">에서 화제</span></>}
-      </span>
-      <div className="entry-body">
-        <a className="entry-title" href={e.url} target="_blank" rel="noopener">{e.title}</a>
-        <p className="entry-meta">
-          <span className="site">{e.site}</span>
-          {e.mentions.map((m) =>
-            m.url ? <a key={m.name} className="chip" href={m.url} target="_blank" rel="noopener">{m.name}</a> : <span key={m.name} className="plain">{m.name}</span>,
-          )}
-        </p>
-      </div>
+      {e.places > 1 && (
+        <span className={e.places >= 3 ? "pill hot places" : "pill clay places"}>
+          {e.places}곳에서 화제
+        </span>
+      )}
+      <a className="entry-title" href={e.url} target="_blank" rel="noopener">
+        {e.title}
+        <span className="read-mark" aria-hidden="true">읽음</span>
+      </a>
+      <p className="entry-meta">
+        <span className="site">{e.site}</span>
+        {e.mentions.map((m) =>
+          m.url ? <a key={m.name} className="pill" href={m.url} target="_blank" rel="noopener">{m.name}</a> : <span key={m.name} className="plain">{m.name}</span>,
+        )}
+      </p>
     </li>
   );
 }

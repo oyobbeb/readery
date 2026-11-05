@@ -1,509 +1,815 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-12T08:02:29+00:00",
+  "generatedAt": "2026-11-05T06:46:32+00:00",
   "title": "Design System: Readery",
   "extensions": {
     "colorMeta": {
-      "ground": {
+      "ivory": {
         "role": "neutral",
-        "displayName": "Warm Paper",
-        "canonical": "#f5f3ef",
-        "oklch": "oklch(96.5% 0.006 84.6)",
+        "displayName": "Warm Ivory",
+        "canonical": "#faf9f5",
+        "oklch": "oklch(98.2% 0.005 95.1)",
         "scheme": "light",
+        "cssVar": "--bg",
         "tonalRamp": [
-          "oklch(15% 0.006 84.6)",
-          "oklch(26% 0.006 84.6)",
-          "oklch(38% 0.006 84.6)",
-          "oklch(50% 0.006 84.6)",
-          "oklch(62% 0.006 84.6)",
-          "oklch(74% 0.006 84.6)",
-          "oklch(85% 0.006 84.6)",
-          "oklch(95% 0.006 84.6)"
-        ]
+          "oklch(15% 0.005 95.1)",
+          "oklch(26% 0.005 95.1)",
+          "oklch(38% 0.005 95.1)",
+          "oklch(50% 0.005 95.1)",
+          "oklch(62% 0.005 95.1)",
+          "oklch(74% 0.005 95.1)",
+          "oklch(85% 0.005 95.1)",
+          "oklch(95% 0.005 95.1)"
+        ],
+        "twin": "ivory-dark"
       },
-      "band": {
+      "oat-surface": {
         "role": "neutral",
-        "displayName": "Rust Wash",
-        "canonical": "#f5e6dc",
-        "oklch": "oklch(93.4% 0.021 56.1)",
+        "displayName": "Oat Surface",
+        "canonical": "#f0eee6",
+        "oklch": "oklch(94.8% 0.011 95.2)",
         "scheme": "light",
+        "cssVar": "--surface",
         "tonalRamp": [
-          "oklch(15% 0.021 56.1)",
-          "oklch(26% 0.021 56.1)",
-          "oklch(38% 0.021 56.1)",
-          "oklch(50% 0.021 56.1)",
-          "oklch(62% 0.021 56.1)",
-          "oklch(74% 0.021 56.1)",
-          "oklch(85% 0.021 56.1)",
-          "oklch(95% 0.021 56.1)"
-        ]
+          "oklch(15% 0.011 95.2)",
+          "oklch(26% 0.011 95.2)",
+          "oklch(38% 0.011 95.2)",
+          "oklch(50% 0.011 95.2)",
+          "oklch(62% 0.011 95.2)",
+          "oklch(74% 0.011 95.2)",
+          "oklch(85% 0.011 95.2)",
+          "oklch(95% 0.011 95.2)"
+        ],
+        "twin": "oat-surface-dark"
       },
-      "ink": {
+      "oat-surface-2": {
         "role": "neutral",
-        "displayName": "Desk Ink",
-        "canonical": "#1a1916",
-        "oklch": "oklch(21.3% 0.006 91.6)",
+        "displayName": "Oat Surface 2",
+        "canonical": "#e8e6dc",
+        "oklch": "oklch(92.4% 0.014 97.5)",
         "scheme": "light",
+        "cssVar": "--surface-2",
         "tonalRamp": [
-          "oklch(15% 0.006 91.6)",
-          "oklch(26% 0.006 91.6)",
-          "oklch(38% 0.006 91.6)",
-          "oklch(50% 0.006 91.6)",
-          "oklch(62% 0.006 91.6)",
-          "oklch(74% 0.006 91.6)",
-          "oklch(85% 0.006 91.6)",
-          "oklch(95% 0.006 91.6)"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Faded Ink",
-        "canonical": "#5c594f",
-        "oklch": "oklch(46.4% 0.016 93.2)",
-        "scheme": "light",
-        "tonalRamp": [
-          "oklch(15% 0.016 93.2)",
-          "oklch(26% 0.016 93.2)",
-          "oklch(38% 0.016 93.2)",
-          "oklch(50% 0.016 93.2)",
-          "oklch(62% 0.016 93.2)",
-          "oklch(74% 0.016 93.2)",
-          "oklch(85% 0.016 93.2)",
-          "oklch(95% 0.016 93.2)"
-        ]
-      },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Pencil Grey",
-        "canonical": "#726e65",
-        "oklch": "oklch(53.9% 0.015 86.9)",
-        "scheme": "light",
-        "tonalRamp": [
-          "oklch(15% 0.015 86.9)",
-          "oklch(26% 0.015 86.9)",
-          "oklch(38% 0.015 86.9)",
-          "oklch(50% 0.015 86.9)",
-          "oklch(62% 0.015 86.9)",
-          "oklch(74% 0.015 86.9)",
-          "oklch(85% 0.015 86.9)",
-          "oklch(95% 0.015 86.9)"
-        ]
+          "oklch(15% 0.014 97.5)",
+          "oklch(26% 0.014 97.5)",
+          "oklch(38% 0.014 97.5)",
+          "oklch(50% 0.014 97.5)",
+          "oklch(62% 0.014 97.5)",
+          "oklch(74% 0.014 97.5)",
+          "oklch(85% 0.014 97.5)",
+          "oklch(95% 0.014 97.5)"
+        ],
+        "twin": "oat-surface-2-dark"
       },
       "line": {
         "role": "neutral",
-        "displayName": "Paper Rule",
-        "canonical": "#e2ddd2",
-        "oklch": "oklch(89.8% 0.016 86.4)",
+        "displayName": "Hairline",
+        "canonical": "#e8e6dc",
+        "oklch": "oklch(92.4% 0.014 97.5)",
         "scheme": "light",
+        "cssVar": "--line",
         "tonalRamp": [
-          "oklch(15% 0.016 86.4)",
-          "oklch(26% 0.016 86.4)",
-          "oklch(38% 0.016 86.4)",
-          "oklch(50% 0.016 86.4)",
-          "oklch(62% 0.016 86.4)",
-          "oklch(74% 0.016 86.4)",
-          "oklch(85% 0.016 86.4)",
-          "oklch(95% 0.016 86.4)"
-        ]
+          "oklch(15% 0.014 97.5)",
+          "oklch(26% 0.014 97.5)",
+          "oklch(38% 0.014 97.5)",
+          "oklch(50% 0.014 97.5)",
+          "oklch(62% 0.014 97.5)",
+          "oklch(74% 0.014 97.5)",
+          "oklch(85% 0.014 97.5)",
+          "oklch(95% 0.014 97.5)"
+        ],
+        "twin": "line-dark"
       },
-      "line-2": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Pencil Rule",
-        "canonical": "#cfc8b8",
-        "oklch": "oklch(83.4% 0.023 87.2)",
+        "displayName": "Hairline Strong",
+        "canonical": "#d1cfc5",
+        "oklch": "oklch(85.3% 0.014 97.5)",
         "scheme": "light",
+        "cssVar": "--line-2",
         "tonalRamp": [
-          "oklch(15% 0.023 87.2)",
-          "oklch(26% 0.023 87.2)",
-          "oklch(38% 0.023 87.2)",
-          "oklch(50% 0.023 87.2)",
-          "oklch(62% 0.023 87.2)",
-          "oklch(74% 0.023 87.2)",
-          "oklch(85% 0.023 87.2)",
-          "oklch(95% 0.023 87.2)"
-        ]
+          "oklch(15% 0.014 97.5)",
+          "oklch(26% 0.014 97.5)",
+          "oklch(38% 0.014 97.5)",
+          "oklch(50% 0.014 97.5)",
+          "oklch(62% 0.014 97.5)",
+          "oklch(74% 0.014 97.5)",
+          "oklch(85% 0.014 97.5)",
+          "oklch(95% 0.014 97.5)"
+        ],
+        "twin": "line-strong-dark"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141413",
+        "oklch": "oklch(19.1% 0.002 106.6)",
+        "scheme": "light",
+        "cssVar": "--text",
+        "tonalRamp": [
+          "oklch(15% 0.002 106.6)",
+          "oklch(26% 0.002 106.6)",
+          "oklch(38% 0.002 106.6)",
+          "oklch(50% 0.002 106.6)",
+          "oklch(62% 0.002 106.6)",
+          "oklch(74% 0.002 106.6)",
+          "oklch(85% 0.002 106.6)",
+          "oklch(95% 0.002 106.6)"
+        ],
+        "twin": "ink-dark"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3d3d3a",
+        "oklch": "oklch(35.9% 0.005 106.7)",
+        "scheme": "light",
+        "cssVar": "--text-2",
+        "tonalRamp": [
+          "oklch(15% 0.005 106.7)",
+          "oklch(26% 0.005 106.7)",
+          "oklch(38% 0.005 106.7)",
+          "oklch(50% 0.005 106.7)",
+          "oklch(62% 0.005 106.7)",
+          "oklch(74% 0.005 106.7)",
+          "oklch(85% 0.005 106.7)",
+          "oklch(95% 0.005 106.7)"
+        ],
+        "twin": "ink-2-dark"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#5e5d59",
+        "oklch": "oklch(47.8% 0.006 95.2)",
+        "scheme": "light",
+        "cssVar": "--text-3",
+        "tonalRamp": [
+          "oklch(15% 0.006 95.2)",
+          "oklch(26% 0.006 95.2)",
+          "oklch(38% 0.006 95.2)",
+          "oklch(50% 0.006 95.2)",
+          "oklch(62% 0.006 95.2)",
+          "oklch(74% 0.006 95.2)",
+          "oklch(85% 0.006 95.2)",
+          "oklch(95% 0.006 95.2)"
+        ],
+        "twin": "ink-3-dark"
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "#73726c",
+        "oklch": "oklch(55.1% 0.009 99.0)",
+        "scheme": "light",
+        "cssVar": "--text-4",
+        "tonalRamp": [
+          "oklch(15% 0.009 99.0)",
+          "oklch(26% 0.009 99.0)",
+          "oklch(38% 0.009 99.0)",
+          "oklch(50% 0.009 99.0)",
+          "oklch(62% 0.009 99.0)",
+          "oklch(74% 0.009 99.0)",
+          "oklch(85% 0.009 99.0)",
+          "oklch(95% 0.009 99.0)"
+        ],
+        "twin": "ink-4-dark"
+      },
+      "clay": {
+        "role": "primary",
+        "displayName": "Clay",
+        "canonical": "#d97757",
+        "oklch": "oklch(67.2% 0.131 38.8)",
+        "scheme": "light",
+        "cssVar": "--clay",
+        "tonalRamp": [
+          "oklch(15% 0.131 38.8)",
+          "oklch(26% 0.131 38.8)",
+          "oklch(38% 0.131 38.8)",
+          "oklch(50% 0.131 38.8)",
+          "oklch(62% 0.131 38.8)",
+          "oklch(74% 0.131 38.8)",
+          "oklch(85% 0.131 38.8)",
+          "oklch(95% 0.131 38.8)"
+        ],
+        "twin": "clay-dark"
+      },
+      "clay-tint": {
+        "role": "primary",
+        "displayName": "Clay Tint",
+        "canonical": "#f5e1d8",
+        "oklch": "oklch(92.3% 0.025 45.9)",
+        "scheme": "light",
+        "cssVar": "--clay-tint",
+        "tonalRamp": [
+          "oklch(15% 0.025 45.9)",
+          "oklch(26% 0.025 45.9)",
+          "oklch(38% 0.025 45.9)",
+          "oklch(50% 0.025 45.9)",
+          "oklch(62% 0.025 45.9)",
+          "oklch(74% 0.025 45.9)",
+          "oklch(85% 0.025 45.9)",
+          "oklch(95% 0.025 45.9)"
+        ],
+        "twin": "clay-tint-dark"
+      },
+      "clay-ink": {
+        "role": "primary",
+        "displayName": "Clay Ink",
+        "canonical": "#9a4527",
+        "oklch": "oklch(49.6% 0.122 39.4)",
+        "scheme": "light",
+        "cssVar": "--clay-ink",
+        "tonalRamp": [
+          "oklch(15% 0.122 39.4)",
+          "oklch(26% 0.122 39.4)",
+          "oklch(38% 0.122 39.4)",
+          "oklch(50% 0.122 39.4)",
+          "oklch(62% 0.122 39.4)",
+          "oklch(74% 0.122 39.4)",
+          "oklch(85% 0.122 39.4)",
+          "oklch(95% 0.122 39.4)"
+        ],
+        "twin": "clay-ink-dark"
       },
       "accent": {
         "role": "primary",
-        "displayName": "Burnt Rust",
-        "canonical": "#9a4a1f",
-        "oklch": "oklch(50.3% 0.120 46.0)",
+        "displayName": "Figure Accent",
+        "canonical": "#c6613f",
+        "oklch": "oklch(60.8% 0.138 39.0)",
         "scheme": "light",
+        "cssVar": "--accent",
         "tonalRamp": [
-          "oklch(15% 0.120 46.0)",
-          "oklch(26% 0.120 46.0)",
-          "oklch(38% 0.120 46.0)",
-          "oklch(50% 0.120 46.0)",
-          "oklch(62% 0.120 46.0)",
-          "oklch(74% 0.120 46.0)",
-          "oklch(85% 0.120 46.0)",
-          "oklch(95% 0.120 46.0)"
-        ]
+          "oklch(15% 0.138 39.0)",
+          "oklch(26% 0.138 39.0)",
+          "oklch(38% 0.138 39.0)",
+          "oklch(50% 0.138 39.0)",
+          "oklch(62% 0.138 39.0)",
+          "oklch(74% 0.138 39.0)",
+          "oklch(85% 0.138 39.0)",
+          "oklch(95% 0.138 39.0)"
+        ],
+        "twin": "accent-dark"
       },
-      "ground-dark": {
+      "ivory-dark": {
         "role": "neutral",
-        "displayName": "Warm Paper (dark)",
-        "canonical": "#14130f",
-        "oklch": "oklch(18.6% 0.008 95.5)",
+        "displayName": "Warm Ivory (dark)",
+        "canonical": "#141413",
+        "oklch": "oklch(19.1% 0.002 106.6)",
         "scheme": "dark",
+        "cssVar": "--bg",
         "tonalRamp": [
-          "oklch(15% 0.008 95.5)",
-          "oklch(26% 0.008 95.5)",
-          "oklch(38% 0.008 95.5)",
-          "oklch(50% 0.008 95.5)",
-          "oklch(62% 0.008 95.5)",
-          "oklch(74% 0.008 95.5)",
-          "oklch(85% 0.008 95.5)",
-          "oklch(95% 0.008 95.5)"
-        ]
+          "oklch(15% 0.002 106.6)",
+          "oklch(26% 0.002 106.6)",
+          "oklch(38% 0.002 106.6)",
+          "oklch(50% 0.002 106.6)",
+          "oklch(62% 0.002 106.6)",
+          "oklch(74% 0.002 106.6)",
+          "oklch(85% 0.002 106.6)",
+          "oklch(95% 0.002 106.6)"
+        ],
+        "twinOf": "ivory"
       },
-      "band-dark": {
+      "oat-surface-dark": {
         "role": "neutral",
-        "displayName": "Rust Wash (dark)",
-        "canonical": "#2a1f17",
-        "oklch": "oklch(25.0% 0.022 57.5)",
+        "displayName": "Oat Surface (dark)",
+        "canonical": "#1f1e1d",
+        "oklch": "oklch(23.6% 0.002 67.7)",
         "scheme": "dark",
+        "cssVar": "--surface",
         "tonalRamp": [
-          "oklch(15% 0.022 57.5)",
-          "oklch(26% 0.022 57.5)",
-          "oklch(38% 0.022 57.5)",
-          "oklch(50% 0.022 57.5)",
-          "oklch(62% 0.022 57.5)",
-          "oklch(74% 0.022 57.5)",
-          "oklch(85% 0.022 57.5)",
-          "oklch(95% 0.022 57.5)"
-        ]
+          "oklch(15% 0.002 67.7)",
+          "oklch(26% 0.002 67.7)",
+          "oklch(38% 0.002 67.7)",
+          "oklch(50% 0.002 67.7)",
+          "oklch(62% 0.002 67.7)",
+          "oklch(74% 0.002 67.7)",
+          "oklch(85% 0.002 67.7)",
+          "oklch(95% 0.002 67.7)"
+        ],
+        "twinOf": "oat-surface"
       },
-      "ink-dark": {
+      "oat-surface-2-dark": {
         "role": "neutral",
-        "displayName": "Desk Ink (dark)",
-        "canonical": "#ede9e0",
-        "oklch": "oklch(93.5% 0.013 86.8)",
+        "displayName": "Oat Surface 2 (dark)",
+        "canonical": "#30302e",
+        "oklch": "oklch(30.8% 0.004 106.6)",
         "scheme": "dark",
+        "cssVar": "--surface-2",
         "tonalRamp": [
-          "oklch(15% 0.013 86.8)",
-          "oklch(26% 0.013 86.8)",
-          "oklch(38% 0.013 86.8)",
-          "oklch(50% 0.013 86.8)",
-          "oklch(62% 0.013 86.8)",
-          "oklch(74% 0.013 86.8)",
-          "oklch(85% 0.013 86.8)",
-          "oklch(95% 0.013 86.8)"
-        ]
-      },
-      "ink-2-dark": {
-        "role": "neutral",
-        "displayName": "Faded Ink (dark)",
-        "canonical": "#b4afa2",
-        "oklch": "oklch(75.4% 0.019 89.4)",
-        "scheme": "dark",
-        "tonalRamp": [
-          "oklch(15% 0.019 89.4)",
-          "oklch(26% 0.019 89.4)",
-          "oklch(38% 0.019 89.4)",
-          "oklch(50% 0.019 89.4)",
-          "oklch(62% 0.019 89.4)",
-          "oklch(74% 0.019 89.4)",
-          "oklch(85% 0.019 89.4)",
-          "oklch(95% 0.019 89.4)"
-        ]
-      },
-      "ink-3-dark": {
-        "role": "neutral",
-        "displayName": "Pencil Grey (dark)",
-        "canonical": "#8a8578",
-        "oklch": "oklch(61.7% 0.020 89.4)",
-        "scheme": "dark",
-        "tonalRamp": [
-          "oklch(15% 0.020 89.4)",
-          "oklch(26% 0.020 89.4)",
-          "oklch(38% 0.020 89.4)",
-          "oklch(50% 0.020 89.4)",
-          "oklch(62% 0.020 89.4)",
-          "oklch(74% 0.020 89.4)",
-          "oklch(85% 0.020 89.4)",
-          "oklch(95% 0.020 89.4)"
-        ]
+          "oklch(15% 0.004 106.6)",
+          "oklch(26% 0.004 106.6)",
+          "oklch(38% 0.004 106.6)",
+          "oklch(50% 0.004 106.6)",
+          "oklch(62% 0.004 106.6)",
+          "oklch(74% 0.004 106.6)",
+          "oklch(85% 0.004 106.6)",
+          "oklch(95% 0.004 106.6)"
+        ],
+        "twinOf": "oat-surface-2"
       },
       "line-dark": {
         "role": "neutral",
-        "displayName": "Paper Rule (dark)",
-        "canonical": "#2c2a24",
-        "oklch": "oklch(28.5% 0.011 91.7)",
+        "displayName": "Hairline (dark)",
+        "canonical": "#262624",
+        "oklch": "oklch(26.8% 0.004 106.6)",
         "scheme": "dark",
+        "cssVar": "--line",
         "tonalRamp": [
-          "oklch(15% 0.011 91.7)",
-          "oklch(26% 0.011 91.7)",
-          "oklch(38% 0.011 91.7)",
-          "oklch(50% 0.011 91.7)",
-          "oklch(62% 0.011 91.7)",
-          "oklch(74% 0.011 91.7)",
-          "oklch(85% 0.011 91.7)",
-          "oklch(95% 0.011 91.7)"
-        ]
+          "oklch(15% 0.004 106.6)",
+          "oklch(26% 0.004 106.6)",
+          "oklch(38% 0.004 106.6)",
+          "oklch(50% 0.004 106.6)",
+          "oklch(62% 0.004 106.6)",
+          "oklch(74% 0.004 106.6)",
+          "oklch(85% 0.004 106.6)",
+          "oklch(95% 0.004 106.6)"
+        ],
+        "twinOf": "line"
       },
-      "line-2-dark": {
+      "line-strong-dark": {
         "role": "neutral",
-        "displayName": "Pencil Rule (dark)",
-        "canonical": "#403d34",
-        "oklch": "oklch(36.0% 0.016 91.7)",
+        "displayName": "Hairline Strong (dark)",
+        "canonical": "#3d3d3a",
+        "oklch": "oklch(35.9% 0.005 106.7)",
         "scheme": "dark",
+        "cssVar": "--line-2",
         "tonalRamp": [
-          "oklch(15% 0.016 91.7)",
-          "oklch(26% 0.016 91.7)",
-          "oklch(38% 0.016 91.7)",
-          "oklch(50% 0.016 91.7)",
-          "oklch(62% 0.016 91.7)",
-          "oklch(74% 0.016 91.7)",
-          "oklch(85% 0.016 91.7)",
-          "oklch(95% 0.016 91.7)"
-        ]
+          "oklch(15% 0.005 106.7)",
+          "oklch(26% 0.005 106.7)",
+          "oklch(38% 0.005 106.7)",
+          "oklch(50% 0.005 106.7)",
+          "oklch(62% 0.005 106.7)",
+          "oklch(74% 0.005 106.7)",
+          "oklch(85% 0.005 106.7)",
+          "oklch(95% 0.005 106.7)"
+        ],
+        "twinOf": "line-strong"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#faf9f5",
+        "oklch": "oklch(98.2% 0.005 95.1)",
+        "scheme": "dark",
+        "cssVar": "--text",
+        "tonalRamp": [
+          "oklch(15% 0.005 95.1)",
+          "oklch(26% 0.005 95.1)",
+          "oklch(38% 0.005 95.1)",
+          "oklch(50% 0.005 95.1)",
+          "oklch(62% 0.005 95.1)",
+          "oklch(74% 0.005 95.1)",
+          "oklch(85% 0.005 95.1)",
+          "oklch(95% 0.005 95.1)"
+        ],
+        "twinOf": "ink"
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "canonical": "#e8e6dc",
+        "oklch": "oklch(92.4% 0.014 97.5)",
+        "scheme": "dark",
+        "cssVar": "--text-2",
+        "tonalRamp": [
+          "oklch(15% 0.014 97.5)",
+          "oklch(26% 0.014 97.5)",
+          "oklch(38% 0.014 97.5)",
+          "oklch(50% 0.014 97.5)",
+          "oklch(62% 0.014 97.5)",
+          "oklch(74% 0.014 97.5)",
+          "oklch(85% 0.014 97.5)",
+          "oklch(95% 0.014 97.5)"
+        ],
+        "twinOf": "ink-2"
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink 3 (dark)",
+        "canonical": "#b0aea5",
+        "oklch": "oklch(75.0% 0.013 96.5)",
+        "scheme": "dark",
+        "cssVar": "--text-3",
+        "tonalRamp": [
+          "oklch(15% 0.013 96.5)",
+          "oklch(26% 0.013 96.5)",
+          "oklch(38% 0.013 96.5)",
+          "oklch(50% 0.013 96.5)",
+          "oklch(62% 0.013 96.5)",
+          "oklch(74% 0.013 96.5)",
+          "oklch(85% 0.013 96.5)",
+          "oklch(95% 0.013 96.5)"
+        ],
+        "twinOf": "ink-3"
+      },
+      "ink-4-dark": {
+        "role": "neutral",
+        "displayName": "Ink 4 (dark)",
+        "canonical": "#9c9a92",
+        "oklch": "oklch(68.6% 0.012 95.2)",
+        "scheme": "dark",
+        "cssVar": "--text-4",
+        "tonalRamp": [
+          "oklch(15% 0.012 95.2)",
+          "oklch(26% 0.012 95.2)",
+          "oklch(38% 0.012 95.2)",
+          "oklch(50% 0.012 95.2)",
+          "oklch(62% 0.012 95.2)",
+          "oklch(74% 0.012 95.2)",
+          "oklch(85% 0.012 95.2)",
+          "oklch(95% 0.012 95.2)"
+        ],
+        "twinOf": "ink-4"
+      },
+      "clay-dark": {
+        "role": "primary",
+        "displayName": "Clay (dark)",
+        "canonical": "#d97757",
+        "oklch": "oklch(67.2% 0.131 38.8)",
+        "scheme": "dark",
+        "cssVar": "--clay",
+        "tonalRamp": [
+          "oklch(15% 0.131 38.8)",
+          "oklch(26% 0.131 38.8)",
+          "oklch(38% 0.131 38.8)",
+          "oklch(50% 0.131 38.8)",
+          "oklch(62% 0.131 38.8)",
+          "oklch(74% 0.131 38.8)",
+          "oklch(85% 0.131 38.8)",
+          "oklch(95% 0.131 38.8)"
+        ],
+        "twinOf": "clay"
+      },
+      "clay-tint-dark": {
+        "role": "primary",
+        "displayName": "Clay Tint (dark)",
+        "canonical": "#3a2a23",
+        "oklch": "oklch(30.1% 0.027 44.7)",
+        "scheme": "dark",
+        "cssVar": "--clay-tint",
+        "tonalRamp": [
+          "oklch(15% 0.027 44.7)",
+          "oklch(26% 0.027 44.7)",
+          "oklch(38% 0.027 44.7)",
+          "oklch(50% 0.027 44.7)",
+          "oklch(62% 0.027 44.7)",
+          "oklch(74% 0.027 44.7)",
+          "oklch(85% 0.027 44.7)",
+          "oklch(95% 0.027 44.7)"
+        ],
+        "twinOf": "clay-tint"
+      },
+      "clay-ink-dark": {
+        "role": "primary",
+        "displayName": "Clay Ink (dark)",
+        "canonical": "#eda587",
+        "oklch": "oklch(78.4% 0.095 43.5)",
+        "scheme": "dark",
+        "cssVar": "--clay-ink",
+        "tonalRamp": [
+          "oklch(15% 0.095 43.5)",
+          "oklch(26% 0.095 43.5)",
+          "oklch(38% 0.095 43.5)",
+          "oklch(50% 0.095 43.5)",
+          "oklch(62% 0.095 43.5)",
+          "oklch(74% 0.095 43.5)",
+          "oklch(85% 0.095 43.5)",
+          "oklch(95% 0.095 43.5)"
+        ],
+        "twinOf": "clay-ink"
       },
       "accent-dark": {
         "role": "primary",
-        "displayName": "Apricot Ember",
-        "canonical": "#e8996b",
-        "oklch": "oklch(75.2% 0.113 50.5)",
+        "displayName": "Figure Accent (dark)",
+        "canonical": "#e08a6c",
+        "oklch": "oklch(71.7% 0.114 39.9)",
         "scheme": "dark",
+        "cssVar": "--accent",
         "tonalRamp": [
-          "oklch(15% 0.113 50.5)",
-          "oklch(26% 0.113 50.5)",
-          "oklch(38% 0.113 50.5)",
-          "oklch(50% 0.113 50.5)",
-          "oklch(62% 0.113 50.5)",
-          "oklch(74% 0.113 50.5)",
-          "oklch(85% 0.113 50.5)",
-          "oklch(95% 0.113 50.5)"
-        ]
+          "oklch(15% 0.114 39.9)",
+          "oklch(26% 0.114 39.9)",
+          "oklch(38% 0.114 39.9)",
+          "oklch(50% 0.114 39.9)",
+          "oklch(62% 0.114 39.9)",
+          "oklch(74% 0.114 39.9)",
+          "oklch(85% 0.114 39.9)",
+          "oklch(95% 0.114 39.9)"
+        ],
+        "twinOf": "accent"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Wordmark",
-        "purpose": "The Readery wordmark only."
+        "displayName": "Display",
+        "purpose": "Posts page title; article title from 48rem."
+      },
+      "display-phone": {
+        "displayName": "Display (phone)",
+        "purpose": "Article title below 48rem; lead post headline."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Home lead line from 48rem."
+      },
+      "lead-phone": {
+        "displayName": "Lead (phone)",
+        "purpose": "Home lead line below 48rem."
       },
       "headline": {
-        "displayName": "Day Heading",
-        "purpose": "Sticky day headings."
+        "displayName": "Headline",
+        "purpose": "Day headings, list heading, article h2."
       },
       "title": {
-        "displayName": "Entry Title",
-        "purpose": "Entry titles; the page's primary action."
+        "displayName": "Title",
+        "purpose": "Entry titles, post-row headlines, article h3."
       },
-      "title-compact": {
-        "displayName": "Compact Title",
-        "purpose": "Maybe items inside a fold, in Faded Ink."
+      "title-small": {
+        "displayName": "Title small",
+        "purpose": "Tool-news panel title; compact entries at 600."
       },
-      "numeral": {
-        "displayName": "Heat Numeral",
-        "purpose": "Margin place count, two places."
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Article description under the title."
       },
-      "numeral-hot": {
-        "displayName": "Hot Numeral",
-        "purpose": "Margin place count at three places or more."
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Article body."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Base text."
       },
-      "row": {
-        "displayName": "Tool Row",
-        "purpose": "Tool-band rows."
-      },
       "label": {
         "displayName": "Label",
-        "purpose": "Tool band heading and fold summaries."
-      },
-      "meta": {
-        "displayName": "Meta",
-        "purpose": "Site and chips line under a title; colophon."
+        "purpose": "Nav pills, fold summaries."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Chip labels and tool kind labels."
+        "purpose": "Pills, dates, colophon."
       },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Dates, freshness stamp, counts; digits only, tabular."
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Lowercase readery in the header."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Inline and block code; platform stack."
       }
     },
-    "fonts": [
-      {
-        "name": "IBM Plex Sans KR",
-        "cssVariable": "--font-sans",
-        "weights": [
-          400,
-          600
-        ],
-        "provider": "google",
-        "fallbacks": [
-          "sans-serif"
-        ]
-      },
-      {
-        "name": "Source Serif 4",
-        "cssVariable": "--font-serif",
-        "weights": "600 700",
-        "provider": "fontsource",
-        "fallbacks": [],
-        "note": "No Hangul; Hangul falls through to Nanum Myeongjo."
-      },
-      {
-        "name": "Nanum Myeongjo",
-        "cssVariable": "--font-serif-ko",
-        "weights": [
-          700
-        ],
-        "provider": "google",
-        "fallbacks": [
-          "serif"
-        ]
-      },
-      {
-        "name": "IBM Plex Mono",
-        "cssVariable": "--font-mono",
-        "weights": [
-          400
-        ],
-        "provider": "fontsource",
-        "fallbacks": [],
-        "note": "Digits only."
-      }
-    ],
     "shadows": [],
-    "focus": {
-      "value": "2px solid var(--accent)",
-      "offset": "3px",
-      "radius": "2px",
-      "purpose": "Links and disclosure summaries."
-    },
     "motion": [
       {
         "name": "ease-fold",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Fold chevron turn and content fade."
-      },
-      {
-        "name": "duration-fold",
-        "value": "200ms",
-        "purpose": "Fold open/close; removed under prefers-reduced-motion."
+        "purpose": "Fold chevron rotation and fold content fade, 200ms; removed under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "wide",
+        "name": "wide-edge",
         "value": "48rem",
-        "purpose": "Margin column 3rem to 5rem; page edge 0.75rem to 2rem."
+        "purpose": "Side edge 2rem; lead 32px; article title 40px; post-row thumbnail 13rem at 16:10."
+      },
+      {
+        "name": "lead-post-split",
+        "value": "52rem",
+        "purpose": "Lead post cover and text side by side."
+      },
+      {
+        "name": "home-two-column",
+        "value": "60rem",
+        "purpose": "Days left, sticky 18.5rem tool-news panel right."
       }
-    ]
+    ],
+    "focusRing": {
+      "value": "2px solid var(--clay); outline-offset: 3px; border-radius: 6px",
+      "purpose": "All links and summaries."
+    },
+    "readMark": {
+      "hidden": "background and color both var(--bg) (opaque, never transparent)",
+      "visited": "background var(--surface-2), color var(--text-3)",
+      "forcedColors": "display: none",
+      "titleVisited": "color var(--text-3)"
+    },
+    "cover": {
+      "source": "src/cover.ts",
+      "seed": "FNV-1a over slug, then mulberry32",
+      "viewBox": "800 450",
+      "palettes": [
+        {
+          "name": "clay",
+          "ground": "#f3e4dc",
+          "floor": "#ead3c7",
+          "objects": [
+            "#d97757",
+            "#e3dacc",
+            "#3d3d3a"
+          ]
+        },
+        {
+          "name": "cactus",
+          "ground": "#e3ede8",
+          "floor": "#d2e1da",
+          "objects": [
+            "#7fa79a",
+            "#f0eee6",
+            "#d97757"
+          ]
+        },
+        {
+          "name": "iris",
+          "ground": "#e9e7fb",
+          "floor": "#dbd7f6",
+          "objects": [
+            "#6f61c8",
+            "#faf9f5",
+            "#d97757"
+          ]
+        },
+        {
+          "name": "oat",
+          "ground": "#ece6dc",
+          "floor": "#e0d7c9",
+          "objects": [
+            "#b0aea5",
+            "#d97757",
+            "#3d3d3a"
+          ]
+        },
+        {
+          "name": "fig",
+          "ground": "#f4e4ea",
+          "floor": "#ead2db",
+          "objects": [
+            "#c46686",
+            "#f0eee6",
+            "#5e5d59"
+          ]
+        },
+        {
+          "name": "sky",
+          "ground": "#e5effd",
+          "floor": "#d3e3fb",
+          "objects": [
+            "#4b8df0",
+            "#faf9f5",
+            "#d97757"
+          ]
+        }
+      ],
+      "shapes": [
+        "box",
+        "cylinder",
+        "sphere",
+        "cone"
+      ],
+      "objects": "2 or 3; a small sphere sometimes stacked on a box or cylinder (p 0.45)",
+      "shading": "linear gradient light (mix 35% white) to dark (mix 28% black); sphere radial gradient",
+      "shadow": "blurred ellipses, #000 at 0.14 opacity, feGaussianBlur width/160"
+    },
+    "fontSource": "src/assets/fonts/pretendard (vendored Pretendard Variable dynamic subset, OFL)",
+    "codeThemes": {
+      "light": "github-light",
+      "dark": "github-dark",
+      "ground": "var(--surface)"
+    }
   },
   "components": [
     {
-      "name": "Source Chip",
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Header: lowercase wordmark left, the two sections as pills right; current page in oat surface 2.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-wordmark\" href=\"#\">readery</a><nav class=\"ds-nav\" aria-label=\"사이트\"><a href=\"#\" aria-current=\"page\">목록</a><a href=\"#\">글</a></nav></header>",
+      "css": ".ds-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-family:\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;color:var(--text,#141413)} .ds-wordmark{font:800 1.25rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;letter-spacing:-0.03em;color:inherit;text-decoration:none} .ds-nav{display:flex;gap:0.25rem} .ds-nav a{display:inline-flex;align-items:center;min-height:2.25rem;padding:0 0.875rem;border-radius:999px;color:var(--text-3,#5e5d59);font:600 0.9375rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;text-decoration:none} .ds-nav a:hover{background:var(--surface,#f0eee6);color:var(--text,#141413)} .ds-nav a[aria-current=\"page\"]{background:var(--surface-2,#e8e6dc);color:var(--text,#141413)} .ds-nav a:focus-visible,.ds-wordmark:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Pill",
       "kind": "chip",
-      "refersTo": "source-chip",
-      "description": "Hairline-outlined link to a discussion thread; a feed's own name stays plain text.",
-      "html": "<p class=\"ds-meta\"><span>royfish.dev</span><a class=\"ds-chip\" href=\"#\">Hacker News</a><a class=\"ds-chip\" href=\"#\">GeekNews</a><span class=\"ds-plain\">NAVER D2</span></p>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;margin:0;color:var(--ink-3);font:400 0.8125rem/1.5 var(--sans);background:var(--ground);padding:1rem;} .ds-chip{display:inline-flex;align-items:center;min-height:1.5rem;padding:0 0.5rem;border:1px solid var(--line-2);border-radius:4px;color:var(--ink-2);font-size:0.75rem;white-space:nowrap;text-decoration:none;} .ds-chip:hover{border-color:var(--accent);color:var(--ink);} .ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-plain{white-space:nowrap;} .ds-plain::before{content:'\\00B7';margin-right:0.375rem;}"
+      "refersTo": "pill",
+      "description": "Plain rounded label: thread links and work periods.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Hacker News</a> <span class=\"ds-pill\">2026년 11월의 작업</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;border-radius:999px;background:var(--surface,#f0eee6);color:var(--text-3,#5e5d59);font:500 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;white-space:nowrap;text-decoration:none} a.ds-pill:hover{background:var(--surface-2,#e8e6dc);color:var(--text,#141413)} a.ds-pill:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px}"
     },
     {
-      "name": "Entry Row",
+      "name": "Clay Pill",
+      "kind": "chip",
+      "refersTo": "pill-clay",
+      "description": "Item seen in two places: tinted clay pill above the title.",
+      "html": "<span class=\"ds-pill-clay\">2곳에서 화제</span>",
+      "css": ".ds-pill-clay{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;border-radius:999px;background:var(--clay-tint,#f5e1d8);color:var(--clay-ink,#9a4527);font:600 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Hot Pill",
+      "kind": "chip",
+      "refersTo": "pill-hot",
+      "description": "Item seen in three or more places: solid clay pill.",
+      "html": "<span class=\"ds-pill-hot\">3곳에서 화제</span>",
+      "css": ".ds-pill-hot{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;border-radius:999px;background:var(--clay,#d97757);color:#141413;font:700 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Entry Row with Read Mark",
       "kind": "custom",
-      "refersTo": "entry-title",
-      "description": "One kept item: heat numeral in the margin, serif title and meta line in the column.",
-      "html": "<ol class=\"ds-entries\"><li class=\"ds-entry\"><span class=\"ds-places ds-hot\"><span class=\"ds-n\">3</span>곳</span><div class=\"ds-body\"><a class=\"ds-title\" href=\"#\">Fingerprints are the new cookies</a><p class=\"ds-meta\"><span>royfish.dev</span><a class=\"ds-chip\" href=\"#\">Hacker News</a></p></div></li><li class=\"ds-entry\"><span class=\"ds-places\"><span class=\"ds-n\">2</span>곳</span><div class=\"ds-body\"><a class=\"ds-title\" href=\"#\">What's Wrong with GitHub</a><p class=\"ds-meta\"><span>gnu.org</span><a class=\"ds-chip\" href=\"#\">Lobsters</a></p></div></li></ol>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-entries{list-style:none;margin:0;padding:0 1rem;background:var(--ground);color:var(--ink);font:400 1rem/1.6 var(--sans);} .ds-entry{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);align-items:baseline;} .ds-body{padding-block:0.875rem;min-width:0;} .ds-entry+.ds-entry .ds-body{border-top:1px solid var(--line);} .ds-places{color:var(--accent);font-weight:600;font-size:0.75rem;text-align:right;padding-right:0.75rem;white-space:nowrap;} .ds-n{font:600 1.375rem/1 var(--serif);margin-right:0.0625rem;} .ds-hot .ds-n{font-size:1.875rem;font-weight:700;} .ds-title{display:block;color:inherit;text-decoration:none;font:600 1.0625rem/1.45 var(--serif);letter-spacing:-0.005em;text-underline-offset:0.2em;text-decoration-thickness:1px;} .ds-title:hover{text-decoration-line:underline;text-decoration-color:var(--accent);} .ds-title:visited{color:var(--ink-2);} .ds-title:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;margin:0.5rem 0 0;color:var(--ink-3);font-size:0.8125rem;line-height:1.5;} .ds-chip{display:inline-flex;align-items:center;min-height:1.5rem;padding:0 0.5rem;border:1px solid var(--line-2);border-radius:4px;color:var(--ink-2);font-size:0.75rem;text-decoration:none;} .ds-chip:hover{border-color:var(--accent);color:var(--ink);}"
+      "refersTo": "read-mark-visited",
+      "description": "A day's item: place pill, bold title link holding the 읽음 mark (ground-painted until :visited), site and thread pills.",
+      "html": "<ol class=\"ds-entries\"><li class=\"ds-entry\"><span class=\"ds-pill-clay\">2곳에서 화제</span><a class=\"ds-entry-title\" href=\"#\">Fingerprints are the new cookies<span class=\"ds-read\" aria-hidden=\"true\">읽음</span></a><p class=\"ds-meta\"><span>royfish.dev</span><a class=\"ds-pill\" href=\"#\">Hacker News</a><a class=\"ds-pill\" href=\"#\">GeekNews</a></p></li></ol>",
+      "css": ".ds-entries{list-style:none;margin:0;padding:0;font-family:\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;color:var(--text,#141413)} .ds-entry{position:relative;padding-block:1.25rem;border-bottom:1px solid var(--line,#e8e6dc)} .ds-entry .ds-pill-clay{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;margin-bottom:0.5rem;border-radius:999px;background:var(--clay-tint,#f5e1d8);color:var(--clay-ink,#9a4527);font:600 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif} .ds-entry-title{display:block;padding-right:3.75rem;color:inherit;text-decoration:none;font:700 1.25rem/1.45 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;letter-spacing:-0.02em} .ds-entry-title:hover{text-decoration:underline;text-decoration-color:var(--line-2,#d1cfc5);text-underline-offset:0.22em} .ds-entry-title:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px} .ds-read{position:absolute;top:1.4375rem;right:0;padding:0.25rem 0.5rem;border-radius:999px;background:var(--bg,#faf9f5);color:var(--bg,#faf9f5);font:600 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;pointer-events:none;user-select:none} .ds-entry-title:visited{color:var(--text-3,#5e5d59)} .ds-entry-title:visited .ds-read{background:var(--surface-2,#e8e6dc);color:var(--text-3,#5e5d59)} @media (forced-colors: active){.ds-read{display:none}} .ds-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;margin:0.625rem 0 0;color:var(--text-4,#73726c);font-size:0.9375rem} .ds-pill{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;border-radius:999px;background:var(--surface,#f0eee6);color:var(--text-3,#5e5d59);font:500 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;text-decoration:none}"
     },
     {
-      "name": "Tool Band",
+      "name": "Tool-news Panel",
       "kind": "card",
-      "refersTo": "tool-band",
-      "description": "Full-bleed Rust Wash region for the reader's tool news; margin dates in mono.",
-      "html": "<section class=\"ds-band\"><h2 class=\"ds-band-title\">도구 소식</h2><ul class=\"ds-tools\"><li class=\"ds-tool\"><time class=\"ds-date\">10.10</time><a class=\"ds-tool-link\" href=\"#\"><span class=\"ds-tool-name\">Deno</span> is joining Cloudflare</a><span class=\"ds-kind\">블로그</span></li><li class=\"ds-tool\"><time class=\"ds-date\">10.08</time><a class=\"ds-tool-link\" href=\"#\"><span class=\"ds-tool-name\">Playwright</span> 1.64.0</a><span class=\"ds-kind\">릴리스</span></li></ul></section>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-band{background:var(--band);padding:0.875rem 1rem 0.5rem;font:400 1rem/1.6 var(--sans);} .ds-band-title{margin:0;padding:0 0 0.375rem var(--margin);color:var(--accent);font-size:0.875rem;font-weight:600;line-height:1.4;} .ds-tools{list-style:none;margin:0;padding:0;} .ds-tool{display:grid;grid-template-columns:var(--margin) minmax(0,1fr) auto;align-items:baseline;padding-block:0.375rem;font-size:0.9375rem;line-height:1.45;} .ds-date{font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:0.75rem;text-align:right;padding-right:0.75rem;} .ds-tool-link{color:var(--ink-2);text-decoration:none;text-underline-offset:0.2em;} .ds-tool-link:hover{text-decoration-line:underline;text-decoration-color:var(--accent);} .ds-tool-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-tool-name{color:var(--ink);font-weight:600;} .ds-kind{color:var(--ink-2);font-size:0.75rem;white-space:nowrap;padding-left:0.75rem;}"
+      "refersTo": "panel",
+      "description": "Grey panel with tool news rows and a fold; sticky in a right column from 60rem.",
+      "html": "<aside class=\"ds-panel\"><h2>도구 소식</h2><ul><li><a href=\"#\"><b>Deno</b> is joining Cloudflare</a><span>10.10 · 블로그</span></li><li><a href=\"#\"><b>Playwright</b> 1.64.0</a><span>10.08 · 릴리스</span></li></ul><details><summary><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg>5개 더</summary></details></aside>",
+      "css": ".ds-panel{padding:1.25rem 1.25rem 0.75rem;border-radius:16px;background:var(--surface,#f0eee6);font-family:\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;max-width:18.5rem} .ds-panel h2{margin:0 0 0.5rem;font:700 1.0625rem/1.4 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;color:var(--text,#141413)} .ds-panel ul{list-style:none;margin:0;padding:0} .ds-panel li{display:grid;gap:0.125rem;padding-block:0.625rem} .ds-panel li+li{border-top:1px solid var(--line,#e8e6dc)} .ds-panel li a{color:var(--text-2,#3d3d3a);font-size:0.9375rem;line-height:1.5;text-decoration:none} .ds-panel li a:hover{color:var(--text,#141413)} .ds-panel b{color:var(--text,#141413)} .ds-panel li span{color:var(--text-3,#5e5d59);font-size:0.8125rem} .ds-panel summary{display:inline-flex;align-items:center;gap:0.375rem;min-height:2.75rem;color:var(--text-3,#5e5d59);font:600 0.9375rem/1.4 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;list-style:none;cursor:pointer} .ds-panel summary::-webkit-details-marker{display:none} .ds-panel summary:hover{color:var(--text,#141413)} .ds-panel summary:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px} .ds-panel svg{width:0.75rem;height:0.75rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate 200ms cubic-bezier(0.2,0.8,0.2,1)} .ds-panel details[open] svg{rotate:90deg}"
     },
     {
-      "name": "Day Heading",
-      "kind": "nav",
-      "refersTo": "day-heading",
-      "description": "Sticky serif day heading with its mono count over a hairline.",
-      "html": "<h2 class=\"ds-day\"><time>10월 12일 (월)</time><span class=\"ds-count\">45개</span></h2>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-day{position:sticky;top:0;display:flex;align-items:baseline;gap:0.625rem;margin:0;padding:0.625rem 0 0.625rem var(--margin);background:var(--ground);border-bottom:1px solid var(--line);color:var(--ink);font:600 1.25rem/1.3 var(--serif);letter-spacing:-0.01em;} .ds-count{font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:0.75rem;font-weight:400;letter-spacing:0;}"
+      "name": "Post Row with Cover",
+      "kind": "card",
+      "refersTo": "cover-thumb",
+      "description": "Posts list row: period pill, bold headline, two-line description, date; generated cover thumbnail on the right.",
+      "html": "<a class=\"ds-post-row\" href=\"#\"><div><span class=\"ds-pill\">2026년 10~11월의 작업</span><h3>화면 2천 장짜리 안전망부터 만들었어요</h3><p class=\"ds-desc\">렌더 결과 글자 비교와 화면 사진 비교를 CI 관문에 걸었어요.</p><p class=\"ds-date\">2026년 11월 5일</p></div><span class=\"ds-cover\"><svg viewBox=\"0 0 800 450\" aria-hidden=\"true\"><rect width=\"800\" height=\"450\" fill=\"#f3e4dc\"/><rect y=\"320\" width=\"800\" height=\"130\" fill=\"#ead3c7\"/><ellipse cx=\"300\" cy=\"322\" rx=\"90\" ry=\"16\" fill=\"#000\" opacity=\"0.1\"/><path d=\"M220 230v90a70 22 0 0 0 140 0v-90z\" fill=\"#d97757\"/><ellipse cx=\"290\" cy=\"230\" rx=\"70\" ry=\"22\" fill=\"#e8a089\"/><circle cx=\"500\" cy=\"262\" r=\"58\" fill=\"#3d3d3a\"/></svg></span></a>",
+      "css": ".ds-post-row{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:2rem;align-items:center;padding-block:1.5rem;border-bottom:1px solid var(--line,#e8e6dc);color:var(--text,#141413);text-decoration:none;font-family:\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif} .ds-post-row h3{margin:0.625rem 0 0;font:700 1.25rem/1.45 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;letter-spacing:-0.02em} .ds-post-row:hover h3{text-decoration:underline;text-decoration-color:var(--line-2,#d1cfc5)} .ds-post-row:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px} .ds-desc{margin:0.375rem 0 0;color:var(--text-3,#5e5d59);font-size:0.9375rem;line-height:1.6} .ds-date{margin:0.5rem 0 0;color:var(--text-4,#73726c);font-size:0.8125rem} .ds-pill{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 0.625rem;border-radius:999px;background:var(--surface,#f0eee6);color:var(--text-3,#5e5d59);font:500 0.8125rem/1 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif} .ds-cover{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:var(--surface,#f0eee6)} .ds-cover svg{display:block;width:100%;height:100%}"
     },
     {
-      "name": "Fold",
-      "kind": "button",
-      "refersTo": "fold-summary",
-      "description": "Native disclosure for secondary lists: chevron turn and opacity fade, no height animation.",
-      "html": "<details class=\"ds-fold\"><summary><svg class=\"ds-chev\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg>애매한 글 3개</summary><p class=\"ds-quiet\">Folded items appear here.</p></details>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-fold{background:var(--ground);border-top:1px solid var(--line);font:400 1rem/1.6 var(--sans);} .ds-fold summary{display:flex;align-items:center;gap:0.375rem;min-height:2.75rem;padding-left:var(--margin);color:var(--ink-2);font-size:0.875rem;font-weight:600;list-style:none;cursor:pointer;} .ds-fold summary::-webkit-details-marker{display:none;} .ds-fold summary:hover{color:var(--ink);} .ds-fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-chev{width:0.75rem;height:0.75rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate 200ms cubic-bezier(0.2,0.8,0.2,1);} .ds-fold[open] .ds-chev{rotate:90deg;} .ds-fold::details-content{opacity:0;transition:opacity 200ms cubic-bezier(0.2,0.8,0.2,1),content-visibility 200ms allow-discrete;} .ds-fold[open]::details-content{opacity:1;} .ds-quiet{margin:0;padding:1rem 0 1rem var(--margin);color:var(--ink-2);font-size:0.875rem;} @media (prefers-reduced-motion:reduce){.ds-chev,.ds-fold::details-content{transition:none;}}"
-    },
-    {
-      "name": "Masthead",
-      "kind": "nav",
-      "refersTo": null,
-      "description": "Serif wordmark left, mono freshness stamp right, baseline-aligned.",
-      "html": "<header class=\"ds-mast\"><h1 class=\"ds-word\">Readery</h1><p class=\"ds-stamp\"><time>10월 12일 12:48</time> 수집</p></header>",
-      "css": ":host{--ground:#f5f3ef;--band:#f5e6dc;--ink:#1a1916;--ink-2:#5c594f;--ink-3:#726e65;--line:#e2ddd2;--line-2:#cfc8b8;--accent:#9a4a1f;--serif:'Source Serif 4','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',sans-serif;--num:'IBM Plex Mono','IBM Plex Sans KR',sans-serif;--margin:3rem;} .ds-mast{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.25rem 1rem 1rem;background:var(--ground);color:var(--ink);} .ds-word{margin:0;font:700 1.625rem/1 var(--serif);letter-spacing:-0.015em;} .ds-stamp{margin:0;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:0.75rem;color:var(--ink-3);}"
+      "name": "Article Prose",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Reading column: clay-underlined links, oat code block and quote with 12px corners, inline code with 6px.",
+      "html": "<div class=\"ds-prose\"><h2>원인을 찾다</h2><p>서버가 <a href=\"#\">메모리를 다 쓰고</a> 죽던 원인은 <code>Promise</code> 기록이었어요.</p><pre><code>const p = new Promise(() =&gt; {});</code></pre><blockquote><p>요청이 없는데도 메모리가 늘었다.</p></blockquote></div>",
+      "css": ".ds-prose{max-width:42.5rem;color:var(--text-2,#3d3d3a);font:400 1.0625rem/1.85 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;letter-spacing:-0.005em} .ds-prose h2{margin:0 0 1rem;color:var(--text,#141413);font:700 1.5rem/1.4 \"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", sans-serif;letter-spacing:-0.025em} .ds-prose p{margin:0 0 1.25rem} .ds-prose a{color:var(--text,#141413);text-decoration:underline;text-decoration-color:var(--clay,#d97757);text-decoration-thickness:1.5px;text-underline-offset:0.22em} .ds-prose a:hover{color:var(--clay-ink,#9a4527)} .ds-prose a:focus-visible{outline:2px solid var(--clay-ink,#9a4527);outline-offset:3px;border-radius:6px} .ds-prose pre{margin:1.5rem 0;padding:1.125rem 1.25rem;overflow-x:auto;border-radius:12px;background:var(--surface,#f0eee6);font-size:0.9375rem;line-height:1.65} .ds-prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.88em} .ds-prose pre code{font-size:inherit} .ds-prose :not(pre)>code{padding:0.125em 0.375em;border-radius:6px;background:var(--surface,#f0eee6);color:var(--text,#141413)} .ds-prose blockquote{margin:1.5rem 0;padding:1rem 1.25rem;border-radius:12px;background:var(--surface,#f0eee6);color:var(--text-3,#5e5d59)} .ds-prose blockquote>:last-child{margin-bottom:0}"
     }
   ],
   "narrative": {
-    "northStar": "The Reading Desk",
-    "overview": "Readery is a sheet of warm paper with a margin, not a dashboard. Each item sits in a single reading column holding only its title and its sources; the reason it earned a place (seen in N places, a tool release, a date) is written in a left margin, the way a reader annotates a page. The column stays quiet so that titles are the loudest thing on screen.\n\nThe world is flat and tonal. Depth comes from one rust-tinted band and from hairline rules, never from cards or shadows. Rust (the single accent) owns whole regions and the margin numerals instead of being sprinkled on controls. Three type voices divide the work: a serif for what you read, a Korean sans for labels and rows, a mono for figures only. Light and dark both follow the system, with a dark palette that keeps the same roles on a near-black warm ground.\n\nDensity is calm and finishable: generous row padding (0.875rem), small quiet metadata, and anything secondary (more tool news, maybe items) folded behind a disclosure rather than shown.",
+    "northStar": "Bold rows on warm ivory",
+    "overview": "Readery reads like a Toss tech-blog list set on Anthropic's newsroom ground: big, heavy Korean titles in one sans face, long calm rows separated by hairlines, a grey panel for side information, and small rounded pills for every label. The ground is a warm ivory with warm greys; one clay accent marks what deserves a second look. Nothing floats, nothing glows; depth comes from tone (ivory, then oat surface, then a darker oat) and from the code-generated still-life covers on the owner's articles.\n\nDensity is generous but finishable: the home page is a daily list you can get to the end of, the posts page is a lead post plus thumbnail rows, and an article is a single 680px reading column. Hierarchy is carried almost entirely by size and weight (Pretendard 700 at 20 to 40px against 400 body text) and by the grey ramp, not by colour or decoration.\n\nThe owner rejected magazine/editorial imitation, dark grounds with neon accents, overly decorative ornament, the earlier cream-paper serif look with terracotta, and the steel card-catalog look. Light and dark follow the system setting; every role has a dark twin.",
     "keyCharacteristics": [
-      "Warm paper ground with near-black warm ink, three ink steps, two hairline steps, one rust accent.",
-      "A fixed left margin column (3rem, 5rem from 48rem) that holds reasons and figures; the column holds titles.",
-      "Serif titles and headings (Source Serif 4 for Latin, Nanum Myeongjo for Hangul).",
-      "Hairlines and a single tinted band for structure; no cards, no shadows.",
-      "Read state shown by visited titles fading, with no script."
+      "Warm ivory ground and warm greys; clay as the single accent.",
+      "One face, Pretendard, set bold and tight for titles; no serif anywhere.",
+      "Rounded pills (999px) for navigation and every small label; 16px panels; 12px tiles.",
+      "Flat: no box shadows; tone and hairlines separate things.",
+      "Post covers are generated in code from the slug: same slug, same picture.",
+      "Visited items show a quiet 읽음 pill and fade their title."
     ],
     "rules": [
       {
-        "name": "The Rust Owns Regions Rule",
-        "body": "The accent appears as a whole region (the tool band in Rust Wash) or as the margin's reason marks (heat numerals, the band heading), plus interaction state (hover underline, focus ring, chip hover border). It is never a button fill, a badge, or a decorative stripe.",
+        "name": "The One Clay Rule",
+        "body": "Clay is the only accent. It appears as a tinted pill (two places), a solid pill (three or more), the underline of article links, the focus ring, and inside covers and the favicon. Never introduce a second accent hue in chrome.",
         "section": "colors"
       },
       {
-        "name": "The Paired Palette Rule",
-        "body": "Every color role has a dark twin and pages follow `prefers-color-scheme`; a new color is added as a pair or not at all.",
+        "name": "The Twin Rule",
+        "body": "Every colour role has a dark twin under `prefers-color-scheme: dark`; the system picks, there is no toggle. A new role ships with both values or not at all.",
         "section": "colors"
       },
       {
-        "name": "The Three Voices Rule",
-        "body": "Serif for what is read (wordmark, day headings, titles, heat numerals), sans for labels and rows, mono for digits only. Never set Hangul prose or labels in the mono.",
+        "name": "The One Face Rule",
+        "body": "Pretendard is the only face; code uses the platform monospace stack. No serif, no second display face, no web-font service: the font is vendored and imported by the base layout.",
         "section": "typography"
       },
       {
-        "name": "The Keep-All Rule",
-        "body": "Body text uses `word-break: keep-all` with `overflow-wrap: anywhere`, so Korean breaks between words and long URLs or names still wrap.",
+        "name": "The Weight Carries It Rule",
+        "body": "Hierarchy comes from size and weight on the fixed scale; numbers use tabular figures. Do not add colour, caps, or letter-spaced labels to create hierarchy.",
         "section": "typography"
       },
       {
-        "name": "The Margin Holds the Reason Rule",
-        "body": "Why an item is here (place count, date) goes in the margin column, right-aligned against the content edge; the content column holds only the title and its sources.",
+        "name": "The Finishable List Rule",
+        "body": "Content is rows separated by hairlines, never a card grid. External items get no thumbnails; only the owner's posts carry covers.",
         "section": "layout"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Structure is drawn with 1px rules and tonal regions only. No cards, no boxed containers, no shadows.",
+        "name": "The No Lift Rule",
+        "body": "Panels, pills and covers sit on the ground. Hover changes tone or adds an underline; it never raises.",
         "section": "elevation"
+      },
+      {
+        "name": "The Visited Ink Rule",
+        "body": "The 읽음 pill sits inside the title link so `:visited` can style it. Hidden, it is painted the opaque ground colour (background and text both ivory), because browsers keep the unvisited alpha: transparency would leak. Visited, it becomes an oat-surface-2 pill with ink-3 text at the row's top right, and the title fades to ink-3. Under forced colours the mark is removed entirely.",
+        "section": "components"
+      },
+      {
+        "name": "The Same Slug Rule",
+        "body": "A cover is a pure function of its slug. Extend the palettes or shapes to grow the vocabulary; never hand-pick, upload, or generate an image for a post.",
+        "section": "components"
       }
     ],
     "dos": [
-      "**Do** put an item's reason (place count, date) in the left margin column and keep the content column to title plus sources.",
-      "**Do** set titles, day headings and heat numerals in Source Serif 4 with Nanum Myeongjo carrying Hangul.",
-      "**Do** use IBM Plex Mono with tabular numerals for dates and counts only.",
-      "**Do** mark structure with 1px Paper Rule hairlines and the single Rust Wash band.",
-      "**Do** give every color a dark twin and follow the system scheme.",
-      "**Do** fold secondary lists behind a native disclosure with the 200ms opacity fade and chevron turn.",
-      "**Do** keep tappable labels at least 1.5rem tall and disclosure summaries at least 2.75rem tall."
+      "**Do** follow the system colour scheme and give every new colour role a dark twin.",
+      "**Do** keep clay as the only accent: tinted pill for two places, solid from three, article link underlines, focus ring.",
+      "**Do** keep the `--accent` custom property name; published SVG figures read it.",
+      "**Do** set titles in Pretendard 700 on the 13 / 15 / 17 / 20 / 24 / 32 / 40 scale, with the lead at 24px on phones and 32px from 48rem and the article title at 32px on phones and 40px from 48rem.",
+      "**Do** hide the unvisited read mark by painting it the opaque ground colour and remove it under forced colours.",
+      "**Do** generate post covers from the slug with `src/cover.ts`."
     ],
     "donts": [
-      "**Don't** use cards, boxed containers or shadows for any surface.",
-      "**Don't** use Burnt Rust as a fill for buttons, badges or decoration; it marks reasons and interaction state.",
-      "**Don't** set Hangul labels or prose in IBM Plex Mono.",
-      "**Don't** animate the height of folds; fade the content instead.",
-      "**Don't** render a feed's own name as a chip; chips are for discussion threads that link somewhere."
+      "**Don't** imitate a magazine or editorial layout.",
+      "**Don't** use a dark ground with neon accents.",
+      "**Don't** add overly decorative ornament.",
+      "**Don't** bring back the cream-paper, serif and terracotta look, or the steel card-catalog look.",
+      "**Don't** use a serif or a second face.",
+      "**Don't** use box shadows or card grids; don't put thumbnails on external items.",
+      "**Don't** use image files, stock or AI-generated imagery, or an image service for covers."
     ]
   }
 }

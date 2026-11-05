@@ -1,10 +1,13 @@
 ---
-// The frame every page shares: head, fonts, design tokens, masthead. Pages put their own rules in their own <style>.
-import { Font } from "astro:assets";
+// The frame every page shares: head, the one face, design tokens, and the site header (wordmark + two sections).
+// Pages put their own rules in their own <style>.
+import "../assets/fonts/pretendard/pretendard.css";
 
 type Props = { title: string; description: string };
 const { title, description } = Astro.props;
-const home = Astro.url.pathname === "/";
+const path = Astro.url.pathname;
+const home = path === "/";
+const inPosts = path.startsWith("/posts");
 ---
 
 <html lang="ko">
@@ -13,95 +16,146 @@ const home = Astro.url.pathname === "/";
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f3ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Font cssVariable="--font-sans" />
-    <Font cssVariable="--font-serif" preload />
-    <Font cssVariable="--font-serif-ko" />
-    <Font cssVariable="--font-mono" />
   </head>
   <body>
-    <header class="masthead">
-      <div class="wrap">
-        <h1 class="wordmark">{home ? "Readery" : <a href="/">Readery</a>}</h1>
-        <slot name="masthead" />
-      </div>
+    <header class="site-head wrap">
+      {home ? <h1 class="wordmark">readery</h1> : <p class="wordmark"><a href="/">readery</a></p>}
+      <nav class="sections" aria-label="사이트">
+        <a href="/" aria-current={home ? "page" : undefined}>목록</a>
+        <a href="/posts/" aria-current={inPosts ? "page" : undefined}>글</a>
+      </nav>
     </header>
     <slot />
   </body>
 </html>
 
 <style is:global>
+  /*
+    Warm ivory ground and warm greys; clay is the one accent and appears as tinted pills and in post covers.
+    Every role has a dark twin; the system scheme picks.
+  */
   :root {
-    --ground: #f5f3ef;
-    --band: #f5e6dc;
-    --ink: #1a1916;
-    --ink-2: #5c594f;
-    --ink-3: #726e65;
-    --line: #e2ddd2;
-    --line-2: #cfc8b8;
-    --accent: #9a4a1f;
-    --serif: var(--font-serif), var(--font-serif-ko);
-    --num: var(--font-mono), var(--font-sans);
-    --margin: 3rem;
-    --edge: 0.75rem;
+    --bg: #faf9f5;
+    --surface: #f0eee6;
+    --surface-2: #e8e6dc;
+    --line: #e8e6dc;
+    --line-2: #d1cfc5;
+    --text: #141413;
+    --text-2: #3d3d3a;
+    --text-3: #5e5d59;
+    --text-4: #73726c;
+    --clay: #d97757;
+    --clay-tint: #f5e1d8;
+    --clay-ink: #9a4527;
+    --accent: #c6613f; /* figures inside posts draw their highlights with var(--accent) */
+
+    --fs-13: 0.8125rem;
+    --fs-15: 0.9375rem;
+    --fs-17: 1.0625rem;
+    --fs-20: 1.25rem;
+    --fs-24: 1.5rem;
+    --fs-32: 2rem;
+    --fs-40: 2.5rem;
+
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Pretendard Variable", monospace;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --edge: 1.25rem;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #14130f;
-      --band: #2a1f17;
-      --ink: #ede9e0;
-      --ink-2: #b4afa2;
-      --ink-3: #8a8578;
-      --line: #2c2a24;
-      --line-2: #403d34;
-      --accent: #e8996b;
+      --bg: #141413;
+      --surface: #1f1e1d;
+      --surface-2: #30302e;
+      --line: #262624;
+      --line-2: #3d3d3a;
+      --text: #faf9f5;
+      --text-2: #e8e6dc;
+      --text-3: #b0aea5;
+      --text-4: #9c9a92;
+      --clay-tint: #3a2a23;
+      --clay-ink: #eda587;
+      --accent: #e08a6c;
       color-scheme: dark;
     }
   }
   @media (min-width: 48rem) {
-    :root { --margin: 5rem; --edge: 2rem; }
+    :root { --edge: 2rem; }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scrollbar-color: color-mix(in srgb, var(--ink-3) 55%, var(--ground)) var(--ground);
+    background: var(--bg);
+    scrollbar-color: var(--line-2) var(--bg);
   }
   body {
     margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font: 400 1rem/1.6 var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem/1.6 var(--sans);
+    font-synthesis: none;
     word-break: keep-all;
     overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: var(--band); color: var(--ink); }
-  a { color: inherit; text-decoration: none; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-line: underline; text-decoration-color: var(--accent); }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  code { font-family: var(--num); font-size: 0.875em; }
-  .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--clay-tint); color: var(--text); }
+  a { color: inherit; text-decoration: none; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--clay-ink); outline-offset: 3px; border-radius: 6px; }
+  code { font-family: var(--mono); font-size: 0.88em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .wrap {
-    max-width: 46rem;
+    max-width: calc(64rem + 2 * var(--edge));
     margin-inline: auto;
-    padding-inline: max(var(--edge), env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right), var(--edge));
+    padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
   }
 
-  .masthead .wrap {
+  /* Header: lowercase wordmark on the left, the two sections as pills on the right. */
+  .site-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding-top: max(1.25rem, env(safe-area-inset-top));
-    padding-bottom: 1rem;
+    padding-bottom: 1.25rem;
   }
-  .wordmark { margin: 0; font: 700 1.625rem/1 var(--serif); letter-spacing: -0.015em; }
-  .wordmark a:hover { text-decoration: none; color: var(--accent); }
-  .stamp { margin: 0; font-size: 0.75rem; color: var(--ink-3); }
+  .wordmark { margin: 0; font: 800 var(--fs-20)/1 var(--sans); letter-spacing: -0.03em; }
+  .sections { display: flex; gap: 0.25rem; }
+  .sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 999px;
+    color: var(--text-3);
+    font: 600 var(--fs-15)/1 var(--sans);
+  }
+  .sections a:hover { background: var(--surface); color: var(--text); }
+  .sections a[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+
+  /* A small rounded label: thread links, periods, places seen. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: 0 0.625rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-3);
+    font: 500 var(--fs-13)/1 var(--sans);
+    white-space: nowrap;
+  }
+  a.pill:hover { background: var(--surface-2); color: var(--text); }
+  .pill.clay { background: var(--clay-tint); color: var(--clay-ink); font-weight: 600; }
+  .pill.hot { background: var(--clay); color: #141413; font-weight: 700; }
+
+  .cover { display: block; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+  .cover svg { display: block; width: 100%; height: 100%; }
 </style>

@@ -1,268 +1,326 @@
 ---
 name: Readery
-description: A personal reading desk for the day's tech writing, filtered by the reader's own interests.
+description: A daily, interest-filtered list of tech writing plus the owner's own articles, set as bold Korean rows on a warm ivory ground.
 colors:
-  ground: "#f5f3ef"
-  band: "#f5e6dc"
-  ink: "#1a1916"
-  ink-2: "#5c594f"
-  ink-3: "#726e65"
-  line: "#e2ddd2"
-  line-2: "#cfc8b8"
-  accent: "#9a4a1f"
-  ground-dark: "#14130f"
-  band-dark: "#2a1f17"
-  ink-dark: "#ede9e0"
-  ink-2-dark: "#b4afa2"
-  ink-3-dark: "#8a8578"
-  line-dark: "#2c2a24"
-  line-2-dark: "#403d34"
-  accent-dark: "#e8996b"
+  ivory: "#faf9f5"
+  oat-surface: "#f0eee6"
+  oat-surface-2: "#e8e6dc"
+  line: "#e8e6dc"
+  line-strong: "#d1cfc5"
+  ink: "#141413"
+  ink-2: "#3d3d3a"
+  ink-3: "#5e5d59"
+  ink-4: "#73726c"
+  clay: "#d97757"
+  clay-tint: "#f5e1d8"
+  clay-ink: "#9a4527"
+  accent: "#c6613f"
+  ivory-dark: "#141413"
+  oat-surface-dark: "#1f1e1d"
+  oat-surface-2-dark: "#30302e"
+  line-dark: "#262624"
+  line-strong-dark: "#3d3d3a"
+  ink-dark: "#faf9f5"
+  ink-2-dark: "#e8e6dc"
+  ink-3-dark: "#b0aea5"
+  ink-4-dark: "#9c9a92"
+  clay-dark: "#d97757"
+  clay-tint-dark: "#3a2a23"
+  clay-ink-dark: "#eda587"
+  accent-dark: "#e08a6c"
 typography:
   display:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "1.625rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2.5rem"
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.015em"
-  headline:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.035em"
+  display-phone:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.32
+    letterSpacing: "-0.035em"
+  lead:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
     lineHeight: 1.3
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "1.0625rem"
-    fontWeight: 600
-    lineHeight: 1.45
-    letterSpacing: "-0.005em"
-  title-compact:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1.45
-  numeral:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "1.375rem"
-    fontWeight: 600
-    lineHeight: 1
-  numeral-hot:
-    fontFamily: "Source Serif 4, Nanum Myeongjo, serif"
-    fontSize: "1.875rem"
+    letterSpacing: "-0.03em"
+  lead-phone:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1
+    lineHeight: 1.35
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.45
+    letterSpacing: "-0.02em"
+  title-small:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.4
+  lede:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "-0.01em"
+  prose:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.85
+    letterSpacing: "-0.005em"
   body:
-    fontFamily: "IBM Plex Sans KR, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-  row:
-    fontFamily: "IBM Plex Sans KR, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.45
   label:
-    fontFamily: "IBM Plex Sans KR, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 600
-    lineHeight: 1.4
-  meta:
-    fontFamily: "IBM Plex Sans KR, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1
   caption:
-    fontFamily: "IBM Plex Sans KR, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-  figure:
-    fontFamily: "IBM Plex Mono, IBM Plex Sans KR, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    fontFeature: "tnum"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    lineHeight: 1
+  wordmark:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  mono:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, Pretendard Variable, monospace"
+    fontSize: "0.88em"
 rounded:
-  focus: "2px"
-  chip: "4px"
+  inline: "6px"
+  tile: "12px"
+  panel: "16px"
+  pill: "999px"
 spacing:
-  hair: "0.375rem"
-  tight: "0.625rem"
-  row: "0.875rem"
-  section: "1.25rem"
-  day: "1.75rem"
-  edge: "0.75rem"
+  edge-phone: "1.25rem"
   edge-wide: "2rem"
-  margin: "3rem"
-  margin-wide: "5rem"
-  column: "46rem"
+  row: "1.25rem"
+  row-compact: "0.875rem"
+  post-row: "1.5rem"
+  day-gap: "2.5rem"
+  section-gap: "3.5rem"
 components:
-  source-chip:
-    textColor: "{colors.ink-2}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.chip}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
-  source-chip-hover:
-    textColor: "{colors.ink}"
-  tool-band:
-    backgroundColor: "{colors.band}"
-    textColor: "{colors.ink-2}"
-    typography: "{typography.row}"
-    padding: "0.875rem 0 0.5rem"
-  day-heading:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    typography: "{typography.headline}"
-    padding: "0.625rem 0 0.625rem 3rem"
-  entry-title:
-    textColor: "{colors.ink}"
-    typography: "{typography.title}"
-  entry-title-visited:
-    textColor: "{colors.ink-2}"
-  heat-numeral:
-    textColor: "{colors.accent}"
-    typography: "{typography.numeral}"
-  heat-numeral-hot:
-    textColor: "{colors.accent}"
-    typography: "{typography.numeral-hot}"
-  fold-summary:
-    textColor: "{colors.ink-2}"
+  nav-pill:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-3}"
     typography: "{typography.label}"
-    height: "2.75rem"
+    rounded: "{rounded.pill}"
+    padding: "0 14px"
+    height: "36px"
+  nav-pill-hover:
+    backgroundColor: "{colors.oat-surface}"
+    textColor: "{colors.ink}"
+  nav-pill-current:
+    backgroundColor: "{colors.oat-surface-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+  pill:
+    backgroundColor: "{colors.oat-surface}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px"
+    height: "26px"
+  pill-hover:
+    backgroundColor: "{colors.oat-surface-2}"
+    textColor: "{colors.ink}"
+  pill-clay:
+    backgroundColor: "{colors.clay-tint}"
+    textColor: "{colors.clay-ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px"
+    height: "26px"
+  pill-hot:
+    backgroundColor: "{colors.clay}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px"
+    height: "26px"
+  read-mark-visited:
+    backgroundColor: "{colors.oat-surface-2}"
+    textColor: "{colors.ink-3}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    padding: "4px 8px"
+  panel:
+    backgroundColor: "{colors.oat-surface}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.panel}"
+    padding: "20px 20px 12px"
+  code-block:
+    backgroundColor: "{colors.oat-surface}"
+    rounded: "{rounded.tile}"
+    padding: "18px 20px"
+  quote:
+    backgroundColor: "{colors.oat-surface}"
+    textColor: "{colors.ink-3}"
+    rounded: "{rounded.tile}"
+    padding: "16px 20px"
+  cover:
+    backgroundColor: "{colors.oat-surface}"
+    rounded: "{rounded.panel}"
+  cover-thumb:
+    rounded: "{rounded.tile}"
+    width: "13rem"
 ---
 
 # Design System: Readery
 
 ## Overview
 
-**Creative North Star: "The Reading Desk"**
+**Creative North Star: "Bold rows on warm ivory"**
 
-Readery is a sheet of warm paper with a margin, not a dashboard. Each item sits in a single reading column holding only its title and its sources; the reason it earned a place (seen in N places, a tool release, a date) is written in a left margin, the way a reader annotates a page. The column stays quiet so that titles are the loudest thing on screen.
+Readery reads like a Toss tech-blog list set on Anthropic's newsroom ground: big, heavy Korean titles in one sans face, long calm rows separated by hairlines, a grey panel for side information, and small rounded pills for every label. The ground is a warm ivory with warm greys; one clay accent marks what deserves a second look. Nothing floats, nothing glows; depth comes from tone (ivory, then oat surface, then a darker oat) and from the code-generated still-life covers on the owner's articles.
 
-The world is flat and tonal. Depth comes from one rust-tinted band and from hairline rules, never from cards or shadows. Rust (the single accent) owns whole regions and the margin numerals instead of being sprinkled on controls. Three type voices divide the work: a serif for what you read, a Korean sans for labels and rows, a mono for figures only. Light and dark both follow the system, with a dark palette that keeps the same roles on a near-black warm ground.
+Density is generous but finishable: the home page is a daily list you can get to the end of, the posts page is a lead post plus thumbnail rows, and an article is a single 680px reading column. Hierarchy is carried almost entirely by size and weight (Pretendard 700 at 20 to 40px against 400 body text) and by the grey ramp, not by colour or decoration.
 
-Density is calm and finishable: generous row padding (0.875rem), small quiet metadata, and anything secondary (more tool news, maybe items) folded behind a disclosure rather than shown.
+The owner rejected magazine/editorial imitation, dark grounds with neon accents, overly decorative ornament, the earlier cream-paper serif look with terracotta, and the steel card-catalog look. Light and dark follow the system setting; every role has a dark twin.
 
 **Key Characteristics:**
-- Warm paper ground with near-black warm ink, three ink steps, two hairline steps, one rust accent.
-- A fixed left margin column (3rem, 5rem from 48rem) that holds reasons and figures; the column holds titles.
-- Serif titles and headings (Source Serif 4 for Latin, Nanum Myeongjo for Hangul).
-- Hairlines and a single tinted band for structure; no cards, no shadows.
-- Read state shown by visited titles fading, with no script.
+- Warm ivory ground and warm greys; clay as the single accent.
+- One face, Pretendard, set bold and tight for titles; no serif anywhere.
+- Rounded pills (999px) for navigation and every small label; 16px panels; 12px tiles.
+- Flat: no box shadows; tone and hairlines separate things.
+- Post covers are generated in code from the slug: same slug, same picture.
+- Visited items show a quiet 읽음 pill and fade their title.
 
 ## Colors
 
-A warm, low-chroma paper-and-ink palette with one burnt-rust accent; the dark scheme mirrors every role.
+A warm ivory-and-oat neutral ramp carries everything; clay appears only where an item has earned attention.
 
 ### Primary
-- **Burnt Rust** (accent; dark: Apricot Ember, accent-dark): the heat numerals in the margin, the tool band's heading, link-hover underlines, the focus ring, and the hover border of source chips. It marks reasons and attention, never surfaces.
+- **Clay** (`clay`): solid fill of the hot pill (an item seen in three or more places), and the underline colour of links inside articles. Its dark twin is the same value.
+- **Clay Tint** (`clay-tint`) with **Clay Ink** (`clay-ink`): the tinted pill for an item seen in two places, and the text selection colour (tint). Clay ink is also the hover colour of article links.
+- **Figure Accent** (`accent`): reserved for inline SVG figures inside published posts, which draw with `currentColor` plus `var(--accent, …)`. The CSS custom property name `--accent` is permanent; renaming it breaks figures already published.
 
 ### Neutral
-- **Warm Paper** (ground; dark: ground-dark): page background, and the backing of the sticky day heading so rows scroll under it cleanly. Also the browser theme color.
-- **Rust Wash** (band; dark: band-dark): the full-bleed tool-news band and the text selection highlight. The only tinted region on the page.
-- **Desk Ink** (ink; dark: ink-dark): titles, tool names, the wordmark and day headings.
-- **Faded Ink** (ink-2; dark: ink-2-dark): visited titles, tool-row text, margin dates, chip labels, fold summaries, quiet notes, colophon links.
-- **Pencil Grey** (ink-3; dark: ink-3-dark): the freshness stamp, day counts, entry metadata, colophon text. The quietest legible step (4.58:1 on Warm Paper).
-- **Paper Rule** (line; dark: line-dark): hairlines between entries, under the day heading, above the maybe fold and the colophon.
-- **Pencil Rule** (line-2; dark: line-2-dark): the chip outline and the colophon link underline; one step firmer than Paper Rule because it outlines something tappable.
+- **Ivory** (`ivory`): the page ground and the `theme-color`; also the paint of the hidden read mark.
+- **Oat Surface** (`oat-surface`): the tool-news panel, plain pills, code blocks, quotes, inline code, cover backing, nav hover.
+- **Oat Surface 2** (`oat-surface-2`): current nav pill, pill hover, visited read mark.
+- **Line** (`line`) and **Line Strong** (`line-strong`): row hairlines and heading rules; strong is for hover underlines and the scrollbar thumb.
+- **Ink 1 to 4** (`ink`, `ink-2`, `ink-3`, `ink-4`): titles; body and prose; ledes, secondary text, visited titles; dates, counts, metadata.
 
 ### Named Rules
-**The Rust Owns Regions Rule.** The accent appears as a whole region (the tool band in Rust Wash) or as the margin's reason marks (heat numerals, the band heading), plus interaction state (hover underline, focus ring, chip hover border). It is never a button fill, a badge, or a decorative stripe.
+**The One Clay Rule.** Clay is the only accent. It appears as a tinted pill (two places), a solid pill (three or more), the underline of article links (with its darker ink as the focus ring), and inside covers and the favicon. Never introduce a second accent hue in chrome.
 
-**The Paired Palette Rule.** Every color role has a dark twin and pages follow `prefers-color-scheme`; a new color is added as a pair or not at all.
+**The Twin Rule.** Every colour role has a dark twin under `prefers-color-scheme: dark`; the system picks, there is no toggle. A new role ships with both values or not at all.
 
 ## Typography
 
-**Display Font:** Source Serif 4 (600-700; Hangul falls through to Nanum Myeongjo 700, then serif)
-**Body Font:** IBM Plex Sans KR (400, 600; with sans-serif)
-**Label/Mono Font:** IBM Plex Mono (400; figures only, Hangul beside it falls through to IBM Plex Sans KR)
+**Display / Body Font:** Pretendard Variable (vendored dynamic subset, with -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif fallbacks)
+**Mono Font:** the platform monospace stack (ui-monospace, SFMono-Regular, Menlo, Consolas), falling back to Pretendard for Hangul.
 
-**Character:** A bookish serif for everything the reader reads, set against a plain, legible Korean sans for the apparatus around it, with a mono that appears only where digits must align.
+**Character:** Toss-like bold Korean sans: heavy weights, tight negative tracking on headings, `word-break: keep-all` so Hangul breaks at word boundaries.
 
 ### Hierarchy
-- **Display** (700, 1.625rem, 1): the Readery wordmark only.
-- **Headline** (600, 1.25rem, 1.3): sticky day headings, with the day's count beside them in the figure style.
-- **Title** (600, 1.0625rem, 1.45, `text-wrap: pretty`): entry titles, the primary action of the page. Compact variant (0.9375rem, Faded Ink) for maybe items inside a fold.
-- **Numeral** (600, 1.375rem, 1; 700, 1.875rem when hot): the serif count in the margin's "N곳" heat mark, in Burnt Rust.
-- **Body** (400, 1rem, 1.6): the base; colophon and notes step down from it.
-- **Row** (400, 0.9375rem, 1.45): tool-band rows, tool name in 600 Desk Ink, the rest in Faded Ink.
-- **Label** (600, 0.875rem): the tool band heading and fold summaries.
-- **Meta** (400, 0.8125rem, 1.5): source site and chips line under a title; colophon.
-- **Caption** (400, 0.75rem): chip labels and tool kind labels.
-- **Figure** (IBM Plex Mono 400, 0.75rem, tabular numerals): dates, the freshness stamp, counts.
+The size scale is fixed at 13 / 15 / 17 / 20 / 24 / 32 / 40px (`--fs-*`).
+- **Display** (700, 40px, 1.2 to 1.32, -0.035em): the posts page title and the article title from 48rem.
+- **Display phone** (700, 32px): the article title below 48rem; also the lead post headline.
+- **Lead** (700, 32px from 48rem, 24px on phones, -0.03em, balanced): the home page's one-line lead.
+- **Headline** (700, 24px, 1.35): day headings, the 전체 글 list heading, article h2.
+- **Title** (700, 20px, 1.45, -0.02em): entry titles, post-row headlines, article h3. Compact (maybe) entries drop to 17px / 600 in ink-2.
+- **Lede** (400, 20px, 1.6): the article description under the title.
+- **Prose** (400, 17px, 1.85): article body, in ink-2.
+- **Body** (400, 16px, 1.6): base text.
+- **Label** (600, 15px): nav pills, fold summaries; 15px also carries metadata and counts at 500/400.
+- **Caption** (500, 13px): pills, dates, colophon.
+- **Wordmark** (800, 20px, -0.03em): lowercase "readery".
 
 ### Named Rules
-**The Three Voices Rule.** Serif for what is read (wordmark, day headings, titles, heat numerals), sans for labels and rows, mono for digits only. Never set Hangul prose or labels in the mono.
+**The One Face Rule.** Pretendard is the only face; code uses the platform monospace stack. No serif, no second display face, no web-font service: the font is vendored and imported by the base layout.
 
-**The Keep-All Rule.** Body text uses `word-break: keep-all` with `overflow-wrap: anywhere`, so Korean breaks between words and long URLs or names still wrap.
+**The Weight Carries It Rule.** Hierarchy comes from size and weight on the fixed scale; numbers use tabular figures. Do not add colour, caps, or letter-spaced labels to create hierarchy.
 
 ## Layout
 
-A single centered column (max 46rem) with a left margin column inside it. Every row is a two- or three-track grid: margin (3rem, 5rem from 48rem), content (`minmax(0, 1fr)`), and, in the tool band, a trailing kind label. Headings, fold summaries, quiet notes and colophon lines indent by the same margin so all reading text shares one left edge; only margin marks sit left of it.
+One content width: 64rem plus a side edge of 1.25rem on phones and 2rem from 48rem, respecting safe-area insets. The header is a single row: wordmark left, pill nav right, 1.25rem above and below.
 
-Page edge padding is 0.75rem on phones and 2rem from 48rem, extended by safe-area insets. The tool band and its tint run full-bleed while its rows stay on the column grid. The one breakpoint is 48rem.
+- **Home:** a single column on phones (lead, tool-news panel, days). From 60rem a two-column grid: days on the left, an 18.5rem tool-news panel sticky 1.5rem from the top on the right, 3.5rem apart; the lead spans both.
+- **Days and rows:** a 24px day heading with a hairline under it; entries 1.25rem top and bottom with a hairline between; 2.5rem between days.
+- **Posts:** a 40px title, then the lead post (cover first on phones; cover and text side by side at 1.15fr / 1fr with 2.5rem gap from 52rem), then 3.5rem down to the list: rows with text left and a thumbnail right (6.5rem at 4:3 on phones, 13rem at 16:10 from 48rem).
+- **Article:** a 42.5rem (680px) reading column: meta row, title, lede, a 16:9 cover 2rem below, prose 2.5rem below that, a back-to-list pill 3.5rem after the end.
 
-Vertical rhythm: 0.375rem between small items (meta gaps, tool rows, band heading), 0.625rem for headings and compact rows, 0.875rem for entry rows, 1.25rem for masthead and colophon openings, 1.75rem before each day. Day headings are sticky at the top of the viewport.
-
-### Named Rules
-**The Margin Holds the Reason Rule.** Why an item is here (place count, date) goes in the margin column, right-aligned against the content edge; the content column holds only the title and its sources.
+**The Finishable List Rule.** Content is rows separated by hairlines, never a card grid. External items get no thumbnails; only the owner's posts carry covers.
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere. Depth is conveyed by one tonal region (the Rust Wash tool band against Warm Paper) and by 1px hairlines in Paper Rule. The sticky day heading separates from scrolling rows with its opaque Warm Paper backing and its bottom hairline, not with a shadow.
+Flat. There is no `box-shadow` anywhere. Depth is tonal: ivory ground, oat surface for panels and code, darker oat for current and hover states, and 1px hairlines between rows. The only shadow in the system is painted inside the generated covers (a blurred ellipse under each object at 14% black), which belongs to the illustration, not the interface.
 
-### Named Rules
-**The Hairline Rule.** Structure is drawn with 1px rules and tonal regions only. No cards, no boxed containers, no shadows.
+**The No Lift Rule.** Panels, pills and covers sit on the ground. Hover changes tone or adds an underline; it never raises.
 
 ## Shapes
 
-Square by default: regions, rows and headings have no corners at all. The only rounding is small and functional: 4px on source chips and 2px on focus outlines. Entry dividers start at the content edge, not the page edge, so the margin column reads as open space; the day heading's rule spans the full column.
+Soft and rounded. Pills are fully rounded (999px) for navigation, labels, thread links, the read mark and the back link. Panels and large covers use 16px corners; code blocks, quotes, article images and row thumbnails use 12px; inline code and the focus ring use 6px. Rules are 1px hairlines; there are no outlined boxes. Fold chevrons are a small inline SVG stroke that rotates 90 degrees when open.
 
 ## Components
 
-### Source Chips
-Hairline-outlined labels for discussion threads, quiet until touched.
-- **Style:** transparent fill, 1px Pencil Rule outline, 4px corners, Faded Ink text at 0.75rem, `0 0.5rem` padding, at least 1.5rem tall for touch.
-- **State:** hover turns the outline Burnt Rust and the text Desk Ink, no underline. Focus uses the global focus ring.
-- **Plain variant:** a feed's own name with no thread link is plain text, preceded by a middle-dot separator, never a chip.
+### Navigation
+Two sections, 목록 and 글, as pills (36px tall, 14px side padding, 15px / 600). Default ink-3 on nothing; hover oat surface and ink; current page marked with `aria-current` in oat surface 2 and ink. The wordmark is the home link (and the page h1 on home).
 
-### Entry Row (signature)
-- **Structure:** margin mark, then title (Title style, Desk Ink) and a wrapping meta line (site name, then chips) 0.5rem below.
-- **Dividers:** a Paper Rule hairline above every entry after the first, within the content column.
-- **Visited:** titles fade to Faded Ink (Pencil Grey in the compact list), a per-device read state with no script.
-- **Hover:** underline in Burnt Rust, 1px, offset 0.2em.
+### Pills
+- **Plain:** oat surface, ink-3, 13px / 500, 26px tall. Thread links (Hacker News, GeekNews) and work periods. Linked pills darken to oat surface 2 on hover.
+- **Clay (tinted):** clay tint with clay ink, 600: an item seen in two places, above its title.
+- **Hot (solid):** clay with ink, 700: an item seen in three or more places.
 
-### Heat Numeral (signature)
-The serif count in the margin, Burnt Rust, followed by "곳" in the sans at 600. Shown only when an item was seen in two or more places; at three or more it grows to 1.875rem and 700. A screen-reader suffix completes "N곳에서 화제".
+Pills above a title carry data (a place count or a work period), never a section name.
 
-### Tool Band
-Full-bleed Rust Wash region at the top of the page. A Label-style heading in Burnt Rust, then rows of margin date (figure style), tool name plus text, and a trailing kind label at 0.75rem. Visited rows fade the tool name to Faded Ink.
+### Tool-news panel
+Oat surface, 16px corners, 20px padding (12px at the bottom). A 17px bold title, then rows: tool name bold in ink, the change in ink-2 at 15px, then date and kind at 13px; hairlines between rows; extra tools fold under "N개 더".
 
-### Day Heading
-Sticky, Warm Paper backing, Headline style, Paper Rule bottom hairline, the day's count beside it in the figure style at 0.75rem Pencil Grey.
+### Entry row and read mark
+A row: optional place pill, the 20px bold title linking to the original (with 3.75rem right padding), then the site and thread pills at 15px ink-4.
 
-### Fold (disclosure)
-- **Style:** a native disclosure whose summary is Label style in Faded Ink, at least 2.75rem tall, indented to the margin, led by a 0.75rem stroked chevron (1.6 stroke, round caps).
-- **States:** hover raises the summary to Desk Ink; open turns the chevron 90 degrees and fades the content in, both 200ms on `cubic-bezier(0.2, 0.8, 0.2, 1)`; reduced motion removes both transitions. Height is not animated.
-- **Maybe variant:** a Paper Rule hairline above, compact entries inside.
+**The Visited Ink Rule.** The 읽음 pill sits inside the title link so `:visited` can style it. Hidden, it is painted the opaque ground colour (background and text both ivory), because browsers keep the unvisited alpha: transparency would leak. Visited, it becomes an oat-surface-2 pill with ink-3 text at the row's top right, and the title fades to ink-3. Under forced colours the mark is removed entirely.
+
+### Folds
+Native `details` with an SVG chevron, 15px / 600 ink-3 summary, 44px tall target; content fades in over 200ms on `cubic-bezier(0.2, 0.8, 0.2, 1)`; motion is removed under reduced-motion.
+
+### Generated cover
+A deterministic still life drawn as inline SVG at build time from the slug (FNV-1a then mulberry32), so it needs no image file and no image service. The vocabulary: six palettes of pale ground and floor with three object colours (clay, cactus, iris, oat, fig, pale sky); two or three objects chosen from block, cylinder, sphere and cone, lit with a light-to-dark gradient; sometimes a small sphere stacked on a block or cylinder; a soft blurred floor shadow. 800×450 viewBox; lead and article covers at 16:9 with 16px corners, thumbnails with 12px. The favicon is drawn in the same language.
+
+**The Same Slug Rule.** A cover is a pure function of its slug. Extend the palettes or shapes to grow the vocabulary; never hand-pick, upload, or generate an image for a post.
+
+### Article prose
+17px / 1.85 in ink-2; h2 24px and h3 20px in ink. Links in ink with a 1.5px clay underline, clay ink on hover. Code blocks on oat surface with 12px corners and 15px text, Shiki light/dark themes picked by the system scheme. Inline code on oat surface with 6px corners. Quotes are oat-surface panels in ink-3. Tables scroll horizontally with hairline rows.
 
 ### Focus
-2px solid Burnt Rust outline, 3px offset, 2px corners, on links and disclosure summaries.
+Every link and summary shows a 2px Clay Ink outline (`--clay-ink`), 3px offset, 6px corners. Plain clay is 2.96:1 on ivory, under the 3:1 non-text minimum, so the ring takes the darker ink of the same hue.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put an item's reason (place count, date) in the left margin column and keep the content column to title plus sources.
-- **Do** set titles, day headings and heat numerals in Source Serif 4 with Nanum Myeongjo carrying Hangul.
-- **Do** use IBM Plex Mono with tabular numerals for dates and counts only.
-- **Do** mark structure with 1px Paper Rule hairlines and the single Rust Wash band.
-- **Do** give every color a dark twin and follow the system scheme.
-- **Do** fold secondary lists behind a native disclosure with the 200ms opacity fade and chevron turn.
-- **Do** keep tappable labels at least 1.5rem tall and disclosure summaries at least 2.75rem tall.
+- **Do** follow the system colour scheme and give every new colour role a dark twin.
+- **Do** keep clay as the only accent: tinted pill for two places, solid from three, article link underlines, and its darker ink as the focus ring.
+- **Do** keep the `--accent` custom property name; published SVG figures read it.
+- **Do** set titles in Pretendard 700 on the 13 / 15 / 17 / 20 / 24 / 32 / 40 scale, with the lead at 24px on phones and 32px from 48rem and the article title at 32px on phones and 40px from 48rem.
+- **Do** hide the unvisited read mark by painting it the opaque ground colour and remove it under forced colours.
+- **Do** generate post covers from the slug with `src/cover.ts`.
 
 ### Don't:
-- **Don't** use cards, boxed containers or shadows for any surface.
-- **Don't** use Burnt Rust as a fill for buttons, badges or decoration; it marks reasons and interaction state.
-- **Don't** set Hangul labels or prose in IBM Plex Mono.
-- **Don't** animate the height of folds; fade the content instead.
-- **Don't** render a feed's own name as a chip; chips are for discussion threads that link somewhere.
+- **Don't** imitate a magazine or editorial layout.
+- **Don't** use a dark ground with neon accents.
+- **Don't** add overly decorative ornament.
+- **Don't** bring back the cream-paper, serif and terracotta look, or the steel card-catalog look.
+- **Don't** use a serif or a second face.
+- **Don't** use box shadows or card grids; don't put thumbnails on external items.
+- **Don't** use image files, stock or AI-generated imagery, or an image service for covers.

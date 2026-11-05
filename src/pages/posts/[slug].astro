@@ -1,7 +1,9 @@
 ---
 // One of our own articles. Only rows D1 marks published reach the build (src/content.config.ts).
+// Head (period, title, lede, date), the generated cover, then the body in one reading column.
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Cover from "../../components/Cover.astro";
 import { periodLabel } from "../../../scripts/lib/period.ts";
 
 export async function getStaticPaths() {
@@ -18,42 +20,71 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "l
   <main class="wrap">
     <article class="post">
       <header class="post-head">
-        {post.data.period && <p class="post-period">{periodLabel(post.data.period)}의 작업</p>}
+        <p class="post-meta">
+          {post.data.period && <span class="pill">{periodLabel(post.data.period)}의 작업</span>}
+          <time datetime={post.data.publishedAt}>{dateFormat.format(new Date(post.data.publishedAt))}</time>
+        </p>
         <h1 class="post-title">{post.data.title}</h1>
         {post.data.description && <p class="post-lede">{post.data.description}</p>}
-        <p class="stamp num"><time datetime={post.data.publishedAt}>{dateFormat.format(new Date(post.data.publishedAt))}</time> 게시</p>
       </header>
+      <Cover slug={post.id} class="post-cover" />
       <div class="prose"><Content /></div>
+      <nav class="post-foot" aria-label="글 목록"><a class="pill" href="/posts/">글 목록으로</a></nav>
     </article>
   </main>
 </Base>
 
 <style is:global>
-  .post { padding-top: 1.75rem; padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
-  .post-head { margin-left: var(--margin); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-  .post-period { margin: 0 0 0.375rem; color: var(--accent); font-size: 0.8125rem; font-weight: 600; }
-  .post-title { margin: 0 0 0.5rem; font: 700 1.625rem/1.25 var(--serif); letter-spacing: -0.015em; text-wrap: pretty; }
-  .post-lede { margin: 0 0 0.75rem; max-width: 36rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+  .post { max-width: 42.5rem; margin-inline: auto; padding: 1.5rem 0 max(4rem, env(safe-area-inset-bottom)); }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin: 0; color: var(--text-4); font-size: var(--fs-15); font-variant-numeric: tabular-nums; }
+  .post-title { margin: 1rem 0 0; font: 700 var(--fs-32)/1.32 var(--sans); letter-spacing: -0.035em; text-wrap: balance; }
+  .post-lede { margin: 1rem 0 0; color: var(--text-3); font-size: var(--fs-20); line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
+  @media (min-width: 48rem) {
+    .post-title { font-size: var(--fs-40); }
+  }
+  .post-cover { margin: 2rem 0 0; aspect-ratio: 16 / 9; }
 
-  /* Markdown output: a reading column, one measure wide. */
-  .prose { margin-left: var(--margin); max-width: 36rem; padding-top: 1.25rem; font-size: 1.0625rem; line-height: 1.75; }
+  /* Markdown output: one reading column. */
+  .prose { padding-top: 2.5rem; color: var(--text-2); font-size: var(--fs-17); line-height: 1.85; letter-spacing: -0.005em; }
   .prose > :first-child { margin-top: 0; }
-  .prose h2 { margin: 2.25rem 0 0.75rem; font: 600 1.25rem/1.3 var(--serif); letter-spacing: -0.01em; }
-  .prose h3 { margin: 1.75rem 0 0.5rem; font: 600 1.0625rem/1.45 var(--serif); letter-spacing: -0.005em; }
-  .prose p, .prose ul, .prose ol, .prose table, .prose figure { margin: 0 0 1rem; }
-  .prose a { text-decoration-line: underline; text-decoration-color: var(--line-2); }
-  .prose a:hover { text-decoration-color: var(--accent); }
-  .prose strong { font-weight: 600; }
+  .prose h2 { margin: 3.5rem 0 1rem; color: var(--text); font: 700 var(--fs-24)/1.4 var(--sans); letter-spacing: -0.025em; text-wrap: balance; }
+  .prose h3 { margin: 2.25rem 0 0.625rem; color: var(--text); font: 700 var(--fs-20)/1.45 var(--sans); letter-spacing: -0.02em; }
+  .prose p, .prose ul, .prose ol, .prose table, .prose figure { margin: 0 0 1.25rem; }
+  .prose a { color: var(--text); text-decoration-line: underline; text-decoration-color: var(--clay); text-decoration-thickness: 1.5px; }
+  .prose a:hover { color: var(--clay-ink); }
+  .prose strong { color: var(--text); font-weight: 700; }
   .prose ul, .prose ol { padding-left: 1.25rem; }
-  .prose li { margin-bottom: 0.25rem; }
-  .prose blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--line-2); color: var(--ink-2); }
-  .prose pre { margin: 1rem 0; padding: 0.875rem 1rem; overflow-x: auto; border-radius: 4px; font-size: 0.8125rem; line-height: 1.55; }
-  .prose :not(pre) > code { padding: 0.1em 0.3em; border-radius: 3px; background: var(--band); }
-  .prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
-  .prose figure { margin: 1.75rem 0; }
-  .prose figcaption { margin-top: 0.75rem; color: var(--ink-3); font-size: 0.8125rem; text-align: center; }
-  .prose table { border-collapse: collapse; font-size: 0.9375rem; }
-  .prose th, .prose td { padding: 0.375rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .prose th { font-weight: 600; }
-  .prose hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
+  .prose li { margin-bottom: 0.375rem; }
+  .prose li::marker { color: var(--text-4); }
+  .prose blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--surface); color: var(--text-3); }
+  .prose blockquote > :last-child { margin-bottom: 0; }
+
+  /* Code: both Shiki themes ride as variables; the scheme picks one, the ground is ours. */
+  .prose pre {
+    margin: 1.5rem 0;
+    padding: 1.125rem 1.25rem;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    background: var(--surface) !important;
+    font-size: var(--fs-15);
+    line-height: 1.65;
+    tab-size: 2;
+  }
+  .prose pre code { font-size: inherit; }
+  .astro-code span { color: var(--shiki-light); }
+  @media (prefers-color-scheme: dark) {
+    .astro-code span { color: var(--shiki-dark); }
+  }
+  .prose :not(pre) > code { padding: 0.125em 0.375em; border-radius: 6px; background: var(--surface); color: var(--text); }
+
+  .prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .prose figure { margin: 2.25rem 0; }
+  .prose figcaption { margin-top: 0.875rem; color: var(--text-4); font-size: var(--fs-15); line-height: 1.55; text-align: center; }
+
+  .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--fs-15); line-height: 1.6; }
+  .prose th, .prose td { padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .prose th { color: var(--text); font-weight: 700; white-space: nowrap; }
+  .prose hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--line); }
+
+  .post-foot { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 </style>

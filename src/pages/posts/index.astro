@@ -1,8 +1,10 @@
 ---
 // Our own articles, ordered by when the work happened (newest first), then by publish date.
+// The newest leads with a large cover; the rest are rows with a thumbnail. Covers are generated from the slug.
 // In `npm run dev:drafts` the local drafts are listed too.
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Cover from "../../components/Cover.astro";
 import { periodLabel } from "../../../scripts/lib/period.ts";
 
 const workKey = (p: { data: { period?: { start: string; end: string }; publishedAt: string } }) =>
@@ -10,23 +12,52 @@ const workKey = (p: { data: { period?: { start: string; end: string }; published
 const posts = (await getCollection("posts")).sort(
   (a, b) => workKey(b).localeCompare(workKey(a)) || b.data.publishedAt.localeCompare(a.data.publishedAt),
 );
+const [lead, ...rest] = posts;
 const dateFormat = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" });
 ---
 
 <Base title="글 — Readery" description="직접 겪고 푼 문제를 정리한 글">
-  <main class="wrap">
-    <h2 class="posts-title">글</h2>
-    {posts.length > 0 ? (
-      <ol class="post-list">
-        {posts.map((p) => (
-          <li class="post-item">
-            {p.data.period && <p class="post-period">{periodLabel(p.data.period)}의 작업</p>}
-            <a class="post-link" href={`/posts/${p.id}/`}>{p.data.title}</a>
-            {p.data.description && <p class="post-desc">{p.data.description}</p>}
-            <p class="stamp num"><time datetime={p.data.publishedAt}>{dateFormat.format(new Date(p.data.publishedAt))}</time> 게시</p>
-          </li>
-        ))}
-      </ol>
+  <main class="wrap shelf">
+    <header class="shelf-head">
+      <h1 class="shelf-title">글</h1>
+      <p class="shelf-lede">직접 겪고 푼 문제를 정리했어요.</p>
+    </header>
+
+    {lead ? (
+      <>
+        <article class="lead-post">
+          <a class="lead-link" href={`/posts/${lead.id}/`}>
+            <Cover slug={lead.id} id={`lead-${lead.id}`} class="lead-cover" />
+            <div class="lead-text">
+              {lead.data.period && <span class="pill">{periodLabel(lead.data.period)}의 작업</span>}
+              <h2 class="lead-headline">{lead.data.title}</h2>
+              {lead.data.description && <p class="lead-desc">{lead.data.description}</p>}
+              <p class="post-date"><time datetime={lead.data.publishedAt}>{dateFormat.format(new Date(lead.data.publishedAt))}</time></p>
+            </div>
+          </a>
+        </article>
+
+        {rest.length > 0 && (
+          <section aria-labelledby="all-posts">
+            <h2 class="list-title" id="all-posts">전체 글 <span class="list-count">{posts.length}</span></h2>
+            <ol class="post-list">
+              {rest.map((p) => (
+                <li>
+                  <a class="post-row" href={`/posts/${p.id}/`}>
+                    <div class="post-text">
+                      {p.data.period && <span class="pill">{periodLabel(p.data.period)}의 작업</span>}
+                      <h3 class="post-headline">{p.data.title}</h3>
+                      {p.data.description && <p class="post-desc">{p.data.description}</p>}
+                      <p class="post-date"><time datetime={p.data.publishedAt}>{dateFormat.format(new Date(p.data.publishedAt))}</time></p>
+                    </div>
+                    <Cover slug={p.id} id={`row-${p.id}`} class="row-cover" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </>
     ) : (
       <p class="quiet-posts">아직 공개한 글이 없어요.</p>
     )}
@@ -34,12 +65,50 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "l
 </Base>
 
 <style is:global>
-  .posts-title { margin: 1.75rem 0 0; padding: 0 0 0.625rem var(--margin); border-bottom: 1px solid var(--line); font: 600 1.25rem/1.3 var(--serif); letter-spacing: -0.01em; }
-  .post-list { list-style: none; margin: 0; padding: 0 0 max(3rem, env(safe-area-inset-bottom)); }
-  .post-item { margin-left: var(--margin); padding-block: 1rem; max-width: 36rem; }
-  .post-item + .post-item { border-top: 1px solid var(--line); }
-  .post-period { margin: 0 0 0.25rem; color: var(--accent); font-size: 0.8125rem; font-weight: 600; }
-  .post-link { display: block; font: 600 1.0625rem/1.45 var(--serif); letter-spacing: -0.005em; text-wrap: pretty; }
-  .post-desc { margin: 0.375rem 0 0.5rem; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
-  .quiet-posts { margin: 0; padding: 1rem 0 1rem var(--margin); color: var(--ink-2); font-size: 0.875rem; }
+  .shelf { padding-bottom: max(4rem, env(safe-area-inset-bottom)); }
+  .shelf-head { padding-block: 1.5rem 2rem; }
+  .shelf-title { margin: 0; font: 700 var(--fs-40)/1.2 var(--sans); letter-spacing: -0.035em; }
+  .shelf-lede { margin: 0.5rem 0 0; color: var(--text-3); font-size: var(--fs-17); }
+
+  /* The newest post: cover and text side by side when there is room, cover first on phones. */
+  .lead-link { display: grid; gap: 1.25rem; }
+  .lead-cover { aspect-ratio: 16 / 9; }
+  .lead-text { align-self: center; }
+  .lead-headline { margin: 0.75rem 0 0; font: 700 var(--fs-32)/1.3 var(--sans); letter-spacing: -0.03em; text-wrap: balance; }
+  .lead-desc { margin: 0.75rem 0 0; color: var(--text-3); font-size: var(--fs-17); line-height: 1.65; text-wrap: pretty; }
+  .lead-link:hover .lead-headline { text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 2px; }
+  @media (min-width: 52rem) {
+    .lead-link { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; }
+  }
+
+  .list-title { display: flex; align-items: baseline; gap: 0.5rem; margin: 3.5rem 0 0; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font: 700 var(--fs-24)/1.35 var(--sans); letter-spacing: -0.02em; }
+  .list-count { color: var(--text-4); font-size: var(--fs-15); font-weight: 500; }
+  .post-list { list-style: none; margin: 0; padding: 0; }
+  .post-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-cover { aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
+  .post-headline { margin: 0.625rem 0 0; font: 700 var(--fs-20)/1.45 var(--sans); letter-spacing: -0.02em; text-wrap: pretty; }
+  .post-row:hover .post-headline { text-decoration: underline; text-decoration-color: var(--line-2); }
+  .post-desc {
+    display: -webkit-box;
+    margin: 0.375rem 0 0;
+    overflow: hidden;
+    color: var(--text-3);
+    font-size: var(--fs-15);
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .post-date { margin: 0.5rem 0 0; color: var(--text-4); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  @media (min-width: 48rem) {
+    .post-row { grid-template-columns: minmax(0, 1fr) 13rem; gap: 2rem; }
+    .row-cover { aspect-ratio: 16 / 10; }
+  }
+  .quiet-posts { margin: 0; color: var(--text-3); font-size: var(--fs-15); }
 </style>
