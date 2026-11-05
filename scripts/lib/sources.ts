@@ -7,8 +7,9 @@ export type Raw = { source: string; url: string; title: string; description?: st
 const UA = { "user-agent": "readery/0.1 (+https://github.com/oyobbeb/readery)" };
 const DAY = 86_400_000;
 
-// At most 8 requests in flight, and one retry on a network error: 65 at once made some fail with
-// "fetch failed" on a home network. HTTP errors and timeouts are not retried.
+// At most 8 requests in flight. A network error or a 5xx is tried up to 3 times, 1 s apart: 65 at once made some fail
+// with "fetch failed" on a home network, and Medium's feeds answer 503/504 about half the time and fine on the next try.
+// Other HTTP errors (a 403 is a decision, not a hiccup) and timeouts are not retried.
 let inFlight = 0;
 const waiting: (() => void)[] = [];
 export async function get(url: string, ms = 20_000, headers: Record<string, string> = {}) {
@@ -18,11 +19,12 @@ export async function get(url: string, ms = 20_000, headers: Record<string, stri
     for (let attempt = 1; ; attempt++) {
       try {
         const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(ms) });
-        if (!res.ok) throw new Error(`${res.status} ${url}`);
-        return await res.text();
+        if (res.ok) return await res.text();
+        if (res.status < 500 || attempt >= 3) throw new Error(`${res.status} ${url}`);
       } catch (e) {
-        if (attempt >= 2 || !(e instanceof TypeError)) throw e;
+        if (attempt >= 3 || !(e instanceof TypeError)) throw e;
       }
+      await new Promise((r) => setTimeout(r, 1000));
     }
   } finally {
     inFlight--;
