@@ -1,17 +1,15 @@
-// Hourly collector, shared by every reader: sources → canonical items → dedupe → data/items/YYYY-MM.jsonl.
+// Hourly collector, shared by every reader: sources → canonical items → dedupe → the items table.
 // Whether an item is worth a reader's time is judge.ts's call, per reader.
 import { sources } from "../readery.config.ts";
 import { canonical, itemId } from "./lib/canonical.ts";
 import { fetchSource, geekNewsTarget } from "./lib/sources.ts";
-import { loadItems, monthOf, saveItems, type Item } from "./lib/store.ts";
+import { loadItems, saveItems, type Item } from "./lib/store.ts";
 
 const WINDOW = 7 * 86_400_000; // an older post seen for the first time is history, not news
 const hangul = (s: string) => (s.match(/[가-힣]/g)?.length ?? 0) / Math.max(1, s.replace(/\s/g, "").length);
 
 // ---------- what we already have ----------
-const months = loadItems();
-const known = new Map<string, Item>();
-for (const items of months.values()) for (const it of items) known.set(it.id, it);
+const known = new Map((await loadItems()).map((it) => [it.id, it]));
 const seenVia = new Set([...known.values()].flatMap((it) => Object.values(it.via)));
 
 // ---------- fetch ----------
@@ -26,7 +24,7 @@ for (const r of raws) if (r.source === "geeknews" && r.via && !seenVia.has(r.via
 const libraryOf: Record<string, string | undefined> = Object.fromEntries(sources.map((s) => [s.id, s.library]));
 const now = new Date();
 const fresh: Item[] = [];
-const dirty = new Set<string>();
+const changed = new Set<Item>();
 let merged = 0;
 for (const r of raws) {
   let url: string;
@@ -39,7 +37,7 @@ for (const r of raws) {
       // First seen on HN, now in a tool's own feed: it is that tool's news.
       old.library ??= libraryOf[r.source];
       merged++;
-      if (!fresh.includes(old)) dirty.add(monthOf(old));
+      changed.add(old);
     }
     continue;
   }
@@ -60,16 +58,11 @@ for (const r of raws) {
   };
   known.set(id, item);
   fresh.push(item);
+  changed.add(item);
 }
 
 // ---------- write ----------
-for (const it of fresh) {
-  const m = monthOf(it);
-  if (!months.has(m)) months.set(m, []);
-  months.get(m)!.push(it);
-  dirty.add(m);
-}
-saveItems(months, dirty);
+await saveItems([...changed]);
 
 console.log(
   `sources ${sources.length - failed.length}/${sources.length} · raw ${raws.length} · new ${fresh.length} · merged ${merged}` +

@@ -1,6 +1,6 @@
 // What the home page shows one reader: tool news on top, then the latest days of items the filter kept.
 import { sources } from "../readery.config.ts";
-import { loadItems, loadJudgments, loadUsers, type Item, type Judgment } from "../scripts/lib/store.ts";
+import { hasDb, loadItems, loadJudgments, loadUsers, type Item, type Judgment } from "../scripts/lib/store.ts";
 
 export type Mention = { name: string; url?: string }; // url only where it leads somewhere new: a discussion thread
 export type Entry = { id: string; url: string; title: string; site: string; places: number; mentions: Mention[] };
@@ -64,8 +64,11 @@ export function digest(items: Item[], judgments: Map<string, Judgment>): Digest 
   return { updatedAt, tools, days, dropped };
 }
 
-export function loadDigest(userId: string) {
-  const user = loadUsers().find((u) => u.id === userId);
-  if (!user) throw new Error(`no data/users/${userId}/profile.json`);
-  return { ...digest([...loadItems().values()].flat(), loadJudgments(userId)), interests: user.profile.interests.map((t) => t.ko) };
+// Without D1 credentials the page builds empty, so a clone still builds (like the posts).
+export async function loadDigest(userId: string) {
+  if (!hasDb()) return { ...digest([], new Map()), interests: [] as string[] };
+  const [users, items, judgments] = await Promise.all([loadUsers(), loadItems(), loadJudgments(userId)]);
+  const user = users.find((u) => u.id === userId);
+  if (!user) throw new Error(`no profile for ${userId} in D1 (pnpm run profile push)`);
+  return { ...digest(items, judgments), interests: user.profile.interests.map((t) => t.ko) };
 }

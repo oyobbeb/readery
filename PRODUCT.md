@@ -43,7 +43,7 @@ Name: Readery (read + -ery, "a place for reading"). Interface language: Korean. 
 
 ## Evidence on Hand
 
-Real collected items in `data/items/*.jsonl` (~450) and the owner's judgments in `data/users/me/judgments/`. No summaries, testimonials or usage numbers exist; do not fabricate them.
+Real collected items (~450) and the owner's judgments, kept in D1 (`scripts/lib/store.ts`). No summaries, testimonials or usage numbers exist; do not fabricate them.
 
 ## Product Principles
 

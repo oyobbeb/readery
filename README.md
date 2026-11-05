@@ -31,7 +31,7 @@ pnpm pilot:eval   # 캐시된 판정으로 다시 채점한다. 관심사를 바
 # .env 와 Workers Builds 빌드 변수: READERY_CF_ACCOUNT_ID, READERY_D1_TOKEN(D1), READERY_D1_ID
 #   (CLOUDFLARE_API_TOKEN 이라는 이름은 쓰지 않는다 — wrangler 가 배포 인증으로 읽는 이름이다)
 # .env 에만: READERY_DEPLOY_HOOK (Workers Builds 배포 훅 주소)
-pnpm post init               # 데이터베이스와 posts·post_revisions 표를 만든다 (READERY_D1_ID 를 출력)
+pnpm post init               # 데이터베이스와 표(글·모은 글·취향·판정)를 만든다 (READERY_D1_ID 를 출력)
 pnpm post push drafts/x.md   # 초안 올리기. front matter: title, description(부제), slug(기본 파일 이름),
                                    # period(작업 시기 2026-07 또는 2026-07~2026-09, 게시일과 별도로 표시)
 pnpm post pull x             # 내려받기 → drafts/x.md (drafts/ 는 git 이 무시한다), --rev N 이면 그 이력
@@ -39,4 +39,17 @@ pnpm post history x          # 올릴 때마다 남는 수정 이력
 pnpm post list
 pnpm post publish x          # 다음 빌드부터 공개. unpublish 로 되돌린다
 pnpm dev:drafts                 # drafts/*.md 도 /posts/<slug> 로 띄워 미리 본다 (로컬에서만)
+```
+
+## 모은 글과 취향
+
+모은 글(`items`), 내 취향(`profile_revisions`), 글마다의 판정(`judgments`)도 같은 D1에 둔다. 읽고 쓰는 곳은 `scripts/lib/store.ts` 하나다. 취향은 고칠 때마다 한 줄씩 쌓여 이력이 된다.
+
+```bash
+pnpm collect              # 소스에서 새 글을 모은다
+pnpm judge                # 아직 판정 없는 글을 Jev로 판정한다
+pnpm run profile          # 지금 취향
+pnpm run profile pull     # drafts/profile.json 으로 내려받아 고친 뒤
+pnpm run profile push     # 올리면 바뀐 것만 이력에 남고, 사이트를 다시 빌드한다
+pnpm run profile history  # 취향 업데이트 이력
 ```

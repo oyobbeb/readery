@@ -1,4 +1,4 @@
-// The source catalog every reader draws from. Per-reader settings live in data/users/<id>/profile.json.
+// The source catalog every reader draws from. Per-reader settings live in D1 (scripts/lib/store.ts, `pnpm run profile`).
 
 // `library` names the tool a source reports on; readers who follow it get every item, unfiltered.
 export type Source = { id: string; name: string; library?: string } & (

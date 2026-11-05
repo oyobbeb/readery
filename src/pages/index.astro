@@ -4,7 +4,7 @@ import ToolRow from "../components/ToolRow.tsx";
 import Base from "../layouts/Base.astro";
 import { loadDigest } from "../digest.ts";
 
-const { updatedAt, tools, days, dropped, interests } = loadDigest("me");
+const { updatedAt, tools, days, dropped, interests } = await loadDigest("me");
 
 const dayName = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short", timeZone: "UTC" });
 const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Seoul" });

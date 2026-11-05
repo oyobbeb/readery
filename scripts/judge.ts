@@ -1,4 +1,4 @@
-// Per-reader interest filter, run after collect.ts: every item a reader has no verdict on yet → data/users/<id>/judgments.
+// Per-reader interest filter, run after collect.ts: every item a reader has no verdict on yet → the judgments table.
 // Items of a tool the reader follows pass without Jev, including old items that later showed up in that tool's own feed.
 import { sources } from "../readery.config.ts";
 import { JUNK, itemState, keywordHit, relevanceScore, route, type Route } from "./lib/llm/judgments.ts";
@@ -10,22 +10,20 @@ async function pool<T>(xs: T[], n: number, fn: (x: T) => Promise<void>) {
   await Promise.all(Array.from({ length: n }, async () => { while (next < xs.length) await fn(xs[next++]); }));
 }
 
-const items = [...loadItems().values()].flat();
+const items = await loadItems();
 const nameOf = Object.fromEntries(sources.map((s) => [s.id, s.name]));
 
-for (const user of loadUsers()) {
-  const judgments = loadJudgments(user.id);
+for (const user of await loadUsers()) {
+  const judgments = await loadJudgments(user.id);
   const follows = new Set(user.profile.follows);
   const pending: Item[] = [];
-  let subscribed = 0;
+  const changed: Judgment[] = [];
   for (const it of items) {
     if (it.library && follows.has(it.library)) {
-      if (judgments.get(it.id)?.by !== "subscribed") {
-        judgments.set(it.id, { id: it.id, by: "subscribed", route: "pass" });
-        subscribed++;
-      }
+      if (judgments.get(it.id)?.by !== "subscribed") changed.push({ id: it.id, by: "subscribed", route: "pass" });
     } else if (!judgments.has(it.id)) pending.push(it);
   }
+  const subscribed = changed.length;
 
   // Jev judges each item once (design S from the pilot: one relevance Score + junk Noul).
   // After 3 failures in a row, or past a 60 s budget, the rest fall back to keywords.
@@ -51,11 +49,10 @@ for (const user of loadUsers()) {
     }
     // ponytail: keyword verdicts stay; re-judge them with Jev on a later run if fallbacks become common.
     j ??= { id: it.id, by: "keyword", route: keywordHit(user.profile, `${it.title} ${it.description ?? ""}`) ? "pass" : "maybe" };
-    judgments.set(it.id, j);
     fresh.push(j);
   });
 
-  saveJudgments(user.id, judgments, items);
+  await saveJudgments(user.id, [...changed, ...fresh]);
   const count = (k: Route) => fresh.filter((j) => j.route === k).length;
   console.log(
     `${user.id}: judged ${fresh.length} · jev ${fresh.filter((j) => j.by === "jev").length} · subscribed ${subscribed}` +

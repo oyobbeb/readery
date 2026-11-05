@@ -1,6 +1,6 @@
 // Our own articles, kept in D1 like a headless CMS: drafts and published posts both live there (the repo is public,
 // so nothing about a post goes through git). The site build reads the published rows.
-//   pnpm post init                 create the database (prints READERY_D1_ID for .env) and the tables
+//   pnpm post init                 create the database (prints READERY_D1_ID for .env) and every table, posts and store.ts's
 //   pnpm post push drafts/x.md     upsert a post from a file: front matter `title`, `description` (부제),
 //                                        `period` (작업 시기, YYYY-MM[~YYYY-MM]), `slug` (default: file name);
 //                                        status stays what it was; every change is kept as a revision
@@ -14,6 +14,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { configured, createDatabase, envFrom, query, requestRebuild } from "./lib/d1.ts";
 import { parse, stringify } from "./lib/frontmatter.ts";
 import { parsePeriod } from "./lib/period.ts";
+import { SCHEMA as STORE_SCHEMA } from "./lib/store.ts";
 
 type Post = { slug: string; title: string; description: string | null; period: string | null; status: "draft" | "published"; body_md: string; updated_at: string; published_at: string | null };
 type Revision = { id: number; slug: string; title: string; description: string | null; period: string | null; body_md: string; created_at: string };
@@ -59,8 +60,8 @@ switch (cmd) {
       env.databaseId = await createDatabase(env, "readery");
       console.log(`created database readery\nadd to .env:\nREADERY_D1_ID=${env.databaseId}`);
     }
-    for (const sql of SCHEMA) await query(env, sql);
-    console.log("posts and post_revisions tables ready");
+    for (const sql of [...SCHEMA, ...STORE_SCHEMA]) await query(env, sql);
+    console.log("tables ready: posts, post_revisions, items, profile_revisions, judgments");
     break;
   }
   case "push": {
