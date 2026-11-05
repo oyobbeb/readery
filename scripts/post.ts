@@ -1,13 +1,13 @@
 // Our own articles, kept in D1 like a headless CMS: drafts and published posts both live there (the repo is public,
 // so nothing about a post goes through git). The site build reads the published rows.
-//   npm run post -- init                 create the database (prints READERY_D1_ID for .env) and the tables
-//   npm run post -- push drafts/x.md     upsert a post from a file: front matter `title`, `description` (부제),
+//   pnpm post init                 create the database (prints READERY_D1_ID for .env) and the tables
+//   pnpm post push drafts/x.md     upsert a post from a file: front matter `title`, `description` (부제),
 //                                        `period` (작업 시기, YYYY-MM[~YYYY-MM]), `slug` (default: file name);
 //                                        status stays what it was; every change is kept as a revision
-//   npm run post -- pull <slug> [dir] [--rev N]   write the post (or revision N) back to <dir>/<slug>.md (default drafts/)
-//   npm run post -- history <slug>       list its revisions
-//   npm run post -- list
-//   npm run post -- publish <slug> | unpublish <slug>
+//   pnpm post pull <slug> [dir] [--rev N]   write the post (or revision N) back to <dir>/<slug>.md (default drafts/)
+//   pnpm post history <slug>       list its revisions
+//   pnpm post list
+//   pnpm post publish <slug> | unpublish <slug>
 // When live content changes (publish, unpublish, push of a published post) the Workers Builds deploy hook is called.
 import { basename, join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

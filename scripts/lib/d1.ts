@@ -30,7 +30,7 @@ async function call<T>(env: D1Env, path: string, body: unknown): Promise<T> {
 
 // Rows of the last statement in `sql`.
 export async function query<Row>(env: D1Env, sql: string, params: (string | number | null)[] = []): Promise<Row[]> {
-  if (!env.databaseId) throw new Error("set READERY_D1_ID (run `npm run post -- init` to create the database)");
+  if (!env.databaseId) throw new Error("set READERY_D1_ID (run `pnpm post init` to create the database)");
   const result = await call<{ results: Row[] }[]>(env, `/d1/database/${env.databaseId}/query`, { sql, params });
   return result.at(-1)?.results ?? [];
 }
