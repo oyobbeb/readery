@@ -28,8 +28,10 @@ export type ProfileRevision = { id: number; profile: ReaderProfile; createdAt: s
 
 // The database as one function, so a test can hand in a local SQLite instead of D1.
 export type Db = <Row>(sql: string, params?: (string | number | null)[]) => Promise<Row[]>;
-export const d1: Db = (sql, params) => query(envFrom(), sql, params);
-export const hasDb = () => configured(envFrom());
+// Scripts get .env through node --env-file; Astro's dev server puts it in import.meta.env only (as src/content.config.ts does).
+const env = () => envFrom({ ...process.env, ...(import.meta as { env?: Record<string, string> }).env });
+export const d1: Db = (sql, params) => query(env(), sql, params);
+export const hasDb = () => configured(env());
 
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS items (
