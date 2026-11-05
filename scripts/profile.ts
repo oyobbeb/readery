@@ -8,37 +8,19 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { envFrom, requestRebuild } from "./lib/d1.ts";
-import { loadProfileRevisions, loadUsers, saveProfile, type ReaderProfile } from "./lib/store.ts";
+import { PROFILE_LISTS, loadProfileRevisions, loadUsers, profileChanges, saveProfile, type ReaderProfile } from "./lib/store.ts";
 
 const USER = "me";
 const [cmd, file = "drafts/profile.json"] = process.argv.slice(2);
 
 const current = async () => (await loadUsers()).find((u) => u.id === USER)?.profile;
 
-// "관심사 +1 · 키워드 +3 −1": what one update changed, list by list.
-const LISTS = [
-  ["관심사", (p: ReaderProfile) => p.interests.map((t) => t.ko)],
-  ["관심 없음", (p: ReaderProfile) => p.notInterested.map((t) => t.ko)],
-  ["도구", (p: ReaderProfile) => p.follows],
-  ["키워드", (p: ReaderProfile) => p.keywords],
-] as const;
-function changes(before: ReaderProfile | undefined, after: ReaderProfile) {
-  return LISTS.flatMap(([name, of]) => {
-    const old = new Set(before ? of(before) : []);
-    const now = new Set(of(after));
-    const added = [...now].filter((x) => !old.has(x));
-    const removed = [...old].filter((x) => !now.has(x));
-    if (!before) return [`${name} ${now.size}`];
-    return added.length || removed.length ? [`${name}${added.length ? ` +${added.join(", +")}` : ""}${removed.length ? ` −${removed.join(", −")}` : ""}`] : [];
-  });
-}
-
 switch (cmd) {
   case undefined:
   case "show": {
     const p = await current();
     if (!p) throw new Error(`no profile yet: pnpm run profile push <file>`);
-    for (const [name, of] of LISTS) console.log(`${name} (${of(p).length}): ${of(p).join(", ")}`);
+    for (const [name, of] of PROFILE_LISTS) console.log(`${name} (${of(p).length}): ${of(p).join(", ")}`);
     break;
   }
   case "pull": {
@@ -59,13 +41,13 @@ switch (cmd) {
       console.log("no change");
       break;
     }
-    console.log(`updated (revision ${id}): ${changes(before, p).join(" · ") || "순서만 바뀜"}`);
+    console.log(`updated (revision ${id}): ${profileChanges(before, p).join(" · ") || "순서만 바뀜"}`);
     console.log(await requestRebuild(envFrom()));
     break;
   }
   case "history": {
     const revs = await loadProfileRevisions(USER);
-    revs.forEach((r, i) => console.log(`${String(r.id).padStart(4)} ${r.createdAt.slice(0, 16)}  ${changes(revs[i + 1]?.profile, r.profile).join(" · ") || "순서만 바뀜"}`));
+    revs.forEach((r, i) => console.log(`${String(r.id).padStart(4)} ${r.createdAt.slice(0, 16)}  ${profileChanges(revs[i + 1]?.profile, r.profile).join(" · ") || "순서만 바뀜"}`));
     if (revs.length === 0) console.log("no revisions");
     break;
   }

@@ -1,5 +1,5 @@
 ---
-// The frame every page shares: head, the one face, design tokens, and the site header (wordmark + two sections).
+// The frame every page shares: head, the one face, design tokens, and the site header (wordmark + three sections).
 // Pages put their own rules in their own <style>.
 import "../assets/fonts/pretendard/pretendard.css";
 
@@ -8,6 +8,7 @@ const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const home = path === "/";
 const inPosts = path.startsWith("/posts");
+const inTaste = path.startsWith("/me");
 ---
 
 <html lang="ko">
@@ -26,6 +27,7 @@ const inPosts = path.startsWith("/posts");
       <nav class="sections" aria-label="사이트">
         <a href="/" aria-current={home ? "page" : undefined}>목록</a>
         <a href="/posts/" aria-current={inPosts ? "page" : undefined}>글</a>
+        <a href="/me/" aria-current={inTaste ? "page" : undefined}>취향</a>
       </nav>
     </header>
     <slot />
@@ -117,7 +119,7 @@ const inPosts = path.startsWith("/posts");
     padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
   }
 
-  /* Header: lowercase wordmark on the left, the two sections as pills on the right. */
+  /* Header: lowercase wordmark on the left, the sections as pills on the right. */
   .site-head {
     display: flex;
     align-items: center;

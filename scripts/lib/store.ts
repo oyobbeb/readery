@@ -122,6 +122,24 @@ export async function saveProfile(user: string, profile: ReaderProfile, createdA
   return added?.id;
 }
 
+// "관심사 +1 · 키워드 +3 −1": what one update changed, list by list.
+export const PROFILE_LISTS = [
+  ["관심사", (p: ReaderProfile) => p.interests.map((t) => t.ko)],
+  ["관심 없음", (p: ReaderProfile) => p.notInterested.map((t) => t.ko)],
+  ["도구", (p: ReaderProfile) => p.follows],
+  ["키워드", (p: ReaderProfile) => p.keywords],
+] as const;
+export function profileChanges(before: ReaderProfile | undefined, after: ReaderProfile) {
+  return PROFILE_LISTS.flatMap(([name, of]) => {
+    const old = new Set(before ? of(before) : []);
+    const now = new Set(of(after));
+    const added = [...now].filter((x) => !old.has(x));
+    const removed = [...old].filter((x) => !now.has(x));
+    if (!before) return [`${name} ${now.size}`];
+    return added.length || removed.length ? [`${name}${added.length ? ` +${added.join(", +")}` : ""}${removed.length ? ` −${removed.join(", −")}` : ""}`] : [];
+  });
+}
+
 export async function loadJudgments(user: string, db = d1): Promise<Map<string, Judgment>> {
   const rows = await db<Record<string, string | number | null>>(
     `SELECT item_id AS id, judged_by AS "by", route, model, relevance, junk FROM judgments WHERE user_id = ?`,
