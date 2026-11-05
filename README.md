@@ -53,3 +53,5 @@ pnpm run profile pull     # drafts/profile.json 으로 내려받아 고친 뒤
 pnpm run profile push     # 올리면 바뀐 것만 이력에 남고, 사이트를 다시 빌드한다
 pnpm run profile history  # 취향 업데이트 이력
 ```
+
+GitHub Actions(`.github/workflows/collect.yml`)가 매시 17분에 `collect` → `judge` 를 돌리고, 새 판정이 있으면 배포 훅으로 사이트를 다시 빌드한다. 저장소 Actions secrets 에 `READERY_CF_ACCOUNT_ID`, `READERY_D1_TOKEN`, `READERY_D1_ID`, `READERY_DEPLOY_HOOK`, `TYPESAFE_API_KEY` 가 있어야 한다. 공개 저장소는 60일 동안 활동이 없으면 GitHub 가 예약 실행을 멈춘다.

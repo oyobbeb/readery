@@ -1,6 +1,7 @@
 // Per-reader interest filter, run after collect.ts: every item a reader has no verdict on yet → the judgments table.
 // Items of a tool the reader follows pass without Jev, including old items that later showed up in that tool's own feed.
 import { sources } from "../readery.config.ts";
+import { envFrom, requestRebuild } from "./lib/d1.ts";
 import { JUNK, itemState, keywordHit, relevanceScore, route, type Route } from "./lib/llm/judgments.ts";
 import { judge } from "./lib/llm/typesafe.ts";
 import { loadItems, loadJudgments, loadUsers, saveJudgments, type Item, type Judgment } from "./lib/store.ts";
@@ -12,6 +13,7 @@ async function pool<T>(xs: T[], n: number, fn: (x: T) => Promise<void>) {
 
 const items = await loadItems();
 const nameOf = Object.fromEntries(sources.map((s) => [s.id, s.name]));
+let verdicts = 0;
 
 for (const user of await loadUsers()) {
   const judgments = await loadJudgments(user.id);
@@ -53,9 +55,14 @@ for (const user of await loadUsers()) {
   });
 
   await saveJudgments(user.id, [...changed, ...fresh]);
+  verdicts += changed.length + fresh.length;
   const count = (k: Route) => fresh.filter((j) => j.route === k).length;
   console.log(
     `${user.id}: judged ${fresh.length} · jev ${fresh.filter((j) => j.by === "jev").length} · subscribed ${subscribed}` +
       ` · pass ${count("pass")} / maybe ${count("maybe")} / drop ${count("drop")}`,
   );
 }
+
+// The home page lists judged items only, so a new verdict is what makes a rebuild worth it.
+// ponytail: an item merely seen in one more place (collect's `merged`) waits for the next verdict to show.
+if (verdicts) console.log(await requestRebuild(envFrom()));
