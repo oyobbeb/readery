@@ -11,14 +11,13 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
 ---
 
 <Base title="Readery" description="관심사로 걸러 모은 오늘의 기술 글">
-  <main class="wrap home">
-    <div class="intro">
-      <p class="lead">관심사로 걸러 모은 오늘의 기술 글</p>
-      {updatedAt && <p class="stamp"><time datetime={updatedAt}>{stamp.format(new Date(updatedAt))}</time> 수집</p>}
-    </div>
+  <p class="tagline" slot="tagline">
+    관심사로 걸러 모은 오늘의 기술 글{updatedAt && <> · <time datetime={updatedAt}>{stamp.format(new Date(updatedAt))}</time> 수집</>}
+  </p>
 
+  <main class="wrap column home">
     {tools.top.length > 0 && (
-      <aside class="tools" aria-labelledby="tools-title">
+      <section class="tools" aria-labelledby="tools-title">
         <h2 class="tools-title" id="tools-title">도구 소식</h2>
         <ul class="tool-list">{tools.top.map((t) => <ToolRow news={t} />)}</ul>
         {tools.more.length > 0 && (
@@ -27,7 +26,7 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
             <ul class="tool-list">{tools.more.map((t) => <ToolRow news={t} />)}</ul>
           </details>
         )}
-      </aside>
+      </section>
     )}
 
     <div class="feed">
@@ -57,105 +56,76 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
     </div>
   </main>
 
-  <footer class="colophon wrap">
+  <footer class="colophon wrap column">
     <p>{interests.join(" · ")}에 맞는 글만 골랐어요. 이 {days.length}일 동안 관심 밖으로 본 글 {dropped}개는 숨겼어요.</p>
     <p>고르는 기준은 <a href="/me/">취향</a>에서, 만드는 코드는 <a href="https://github.com/oyobbeb/readery">GitHub 저장소</a>에서 볼 수 있어요.</p>
   </footer>
 </Base>
 
 <style is:global>
-  /* Phones: intro, tool news, then the days. Wide: the days on the left, tool news in a sticky panel on the right. */
-  .home { display: grid; gap: 1.5rem; padding-bottom: 2rem; }
-  @media (min-width: 60rem) {
-    .home { grid-template-columns: minmax(0, 1fr) 18.5rem; column-gap: 3.5rem; align-items: start; }
-    .intro { grid-column: 1 / -1; }
-    .feed { grid-column: 1; grid-row: 2; }
-    .tools { grid-column: 2; grid-row: 2; position: sticky; top: 1.5rem; }
-  }
+  /* One column at every width: tool news, then the days. */
+  .home { display: grid; gap: 3rem; padding-top: 2.5rem; padding-bottom: 2rem; }
 
-  .intro { padding-top: 1.5rem; }
-  .lead { margin: 0; font: 700 var(--fs-24)/1.35 var(--sans); letter-spacing: -0.03em; text-wrap: balance; }
-  @media (min-width: 48rem) {
-    .lead { font-size: var(--fs-32); line-height: 1.3; }
-  }
-  .stamp { margin: 0.5rem 0 0; color: var(--text-4); font-size: var(--fs-15); font-variant-numeric: tabular-nums; }
-
-  .tools { padding: 1.25rem 1.25rem 0.75rem; border-radius: var(--radius); background: var(--surface); }
-  .tools-title { margin: 0 0 0.5rem; font: 700 var(--fs-17)/1.4 var(--sans); }
+  .tools-title { margin: 0 0 0.25rem; color: var(--text-3); font: 700 var(--fs-13)/1.4 var(--sans); letter-spacing: 0.06em; }
   .tool-list { list-style: none; margin: 0; padding: 0; }
-  .tool { display: grid; gap: 0.125rem; padding-block: 0.625rem; }
-  .tool + .tool { border-top: 1px solid var(--line); }
+  .tool { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.125rem 1rem; padding-block: 0.6875rem; border-bottom: 1px solid var(--line); }
   .tool-link { color: var(--text-2); font-size: var(--fs-15); line-height: 1.5; }
-  .tool-link:hover { color: var(--text); }
-  .tool-name { color: var(--text); font-weight: 700; }
+  .tool-link:hover { color: var(--text); text-decoration-line: underline; text-decoration-color: var(--line-2); }
+  .tool-name { margin-right: 0.375rem; color: var(--text); font-weight: 700; }
   .tool-link:visited .tool-name { color: var(--text-3); }
-  .tool-meta { color: var(--text-3); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .tool-meta { margin-left: auto; color: var(--text-4); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tools .fold summary { margin-top: 0.25rem; }
 
-  .day + .day { margin-top: 2.5rem; }
+  .day + .day { margin-top: 3.5rem; }
   .day-title {
     display: flex;
     align-items: baseline;
-    gap: 0.625rem;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin: 0;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--line);
-    font: 700 var(--fs-24)/1.35 var(--sans);
-    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--text);
+    font: 700 var(--fs-24)/1.3 var(--serif);
+    letter-spacing: -0.015em;
   }
-  .day-count { color: var(--text-4); font-size: var(--fs-15); font-weight: 500; letter-spacing: 0; }
+  @media (min-width: 48rem) {
+    .day-title { font-size: var(--fs-26); }
+  }
+  .day-count { color: var(--text-4); font: 500 var(--fs-15)/1 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
   .entries { list-style: none; margin: 0; padding: 0; }
-  .entry { position: relative; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-  .places { margin-bottom: 0.5rem; }
+  .entry { position: relative; padding-block: 1.375rem; border-bottom: 1px solid var(--line); }
+  .places { display: block; margin-bottom: 0.375rem; color: var(--accent); font: 700 var(--fs-13)/1.4 var(--sans); letter-spacing: 0.02em; }
   .entry-title {
     display: block;
-    padding-right: 3.75rem;
-    font: 700 var(--fs-20)/1.45 var(--sans);
-    letter-spacing: -0.02em;
+    font: 700 var(--fs-20)/1.45 var(--serif);
+    letter-spacing: -0.01em;
     text-wrap: pretty;
   }
-  .entry-title:hover { text-decoration-line: underline; text-decoration-color: var(--line-2); }
+  @media (min-width: 48rem) {
+    .entry-title { font-size: var(--fs-21); }
+  }
+  .entry-title:hover { text-decoration-line: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1.5px; }
 
-  /*
-    The read mark sits at the row's top right, painted in the ground colour until :visited inks it. Browsers keep
-    the unvisited alpha, so the hidden state must be an opaque colour equal to the ground, never transparent.
-  */
-  .read-mark {
-    position: absolute;
-    top: 1.375rem;
-    right: 0;
-    padding: 0.25rem 0.5rem;
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--bg);
-    font: 600 var(--fs-13)/1 var(--sans);
-    user-select: none;
-    pointer-events: none;
-  }
-  .entry:has(.places) .read-mark { top: 1.4375rem; }
   .entry-title:visited { color: var(--text-3); }
-  .entry-title:visited .read-mark { background: var(--surface-2); color: var(--text-3); }
-  @media (forced-colors: active) {
-    .read-mark { display: none; }
-  }
 
   .entry-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-    margin: 0.625rem 0 0;
+    align-items: baseline;
+    gap: 0.25rem 0;
+    margin: 0.5rem 0 0;
     color: var(--text-4);
     font-size: var(--fs-15);
   }
-  .site { margin-right: 0.25rem; }
-  .plain { font-size: var(--fs-13); white-space: nowrap; }
-  .plain::before { content: "·"; margin-right: 0.375rem; }
+  .thread { white-space: nowrap; }
+  .thread::before { content: "·"; margin-inline: 0.4375rem; color: var(--text-4); }
+  a.thread { color: var(--text-3); }
+  a.thread:hover { color: var(--text); text-decoration-line: underline; }
 
-  .compact .entry { padding-block: 0.875rem; }
-  .compact .entry-title { font-size: var(--fs-17); font-weight: 600; color: var(--text-2); }
-  .compact .entry-meta { margin-top: 0.375rem; }
-  .compact .read-mark { top: 0.875rem; }
+  .compact .entry { padding-block: 0.9375rem; }
+  .compact .entry-title { color: var(--text-2); font-size: var(--fs-17); }
+  .compact .entry-meta { margin-top: 0.3125rem; font-size: var(--fs-13); }
 
   .fold summary {
     display: inline-flex;
@@ -163,7 +133,7 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
     gap: 0.375rem;
     min-height: 2.75rem;
     color: var(--text-3);
-    font: 600 var(--fs-15)/1.4 var(--sans);
+    font: 500 var(--fs-15)/1.4 var(--sans);
     list-style: none;
     cursor: pointer;
   }
@@ -189,8 +159,9 @@ const stamp = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", 
     font-size: var(--fs-13);
     line-height: 1.7;
   }
-  .colophon p { margin: 0 0 0.25rem; max-width: 40rem; }
+  .colophon p { margin: 0 0 0.25rem; }
   .colophon a { color: var(--text-3); text-decoration-line: underline; text-decoration-color: var(--line-2); }
+  .colophon a:hover { color: var(--text); }
 
   @media (prefers-reduced-motion: reduce) {
     .chev, .fold::details-content { transition: none; }
