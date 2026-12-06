@@ -1,49 +1,65 @@
 ---
 name: Readery
-description: A newsletter's pages for one reader's filtered tech reading and the owner's own essays, with white paper, near-black ink, hairlines, serif headlines and one deep green.
+description: A Toss-like product feed and personal wiki for one reader's filtered tech reading, with a white ground, cool greys, rounded grey panels, fully round pills, bold Pretendard and one blue.
 colors:
   bg: "#ffffff"
-  surface: "#f6f6f4"
-  surface-2: "#ececea"
-  line: "#e6e6e6"
-  line-2: "#cfcfcf"
-  text: "#1c1c1c"
-  text-2: "#3a3a3a"
-  text-3: "#5c5c5c"
-  text-4: "#6e6e6e"
-  accent: "#2f5d50"
-  accent-tint: "#e3eee9"
-  accent-ink: "#244a40"
+  surface: "#f2f4f6"
+  surface-2: "#e5e8eb"
+  line: "#f2f4f6"
+  line-2: "#e5e8eb"
+  text: "#191f28"
+  text-2: "#333d4b"
+  text-3: "#4e5968"
+  text-4: "#626d7a"
+  accent: "#2563df"
+  accent-tint: "#e8f0fe"
+  accent-ink: "#1b55c9"
 typography:
   wordmark:
-    fontFamily: "Noto Serif KR, Nanum Myeongjo, AppleMyungjo, serif"
-    fontSize: "2.25rem"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Noto Serif KR, Nanum Myeongjo, AppleMyungjo, serif"
-    fontSize: "2.625rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2rem"
     fontWeight: 700
     lineHeight: 1.3
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.03em"
+  doc-title:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2.375rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.03em"
   section-title:
-    fontFamily: "Noto Serif KR, Nanum Myeongjo, AppleMyungjo, serif"
-    fontSize: "1.625rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: "-0.015em"
+    lineHeight: 1.35
+    letterSpacing: "-0.02em"
   item-title:
-    fontFamily: "Noto Serif KR, Nanum Myeongjo, AppleMyungjo, serif"
-    fontSize: "1.3125rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.1875rem"
     fontWeight: 700
     lineHeight: 1.45
-    letterSpacing: "-0.01em"
-  prose:
-    fontFamily: "Noto Serif KR, Nanum Myeongjo, AppleMyungjo, serif"
+    letterSpacing: "-0.02em"
+  panel-title:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 700
+    lineHeight: 1.4
+  lede:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 400
-    lineHeight: 1.85
+    lineHeight: 1.7
+  prose:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.8
   body:
     fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1rem"
@@ -58,66 +74,136 @@ typography:
     fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
-    lineHeight: 1.4
+    lineHeight: 1
+  stat:
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
+    fontFeature: "tnum"
   code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, Pretendard Variable, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.65
 rounded:
-  none: "0"
-  bar: "2px"
-  inline-code: "4px"
-  code: "6px"
+  inner: "6px"
+  row: "16px"
+  panel: "20px"
+  pill: "999px"
 spacing:
   edge-phone: "20px"
   edge-wide: "32px"
   column: "720px"
-  post-column: "680px"
-  row: "22px"
-  section: "56px"
+  wrap: "1024px"
+  header: "64px"
+  row: "16px 20px"
+  section: "40px"
+  day: "48px"
 components:
-  section-tab:
+  nav-pill:
     textColor: "{colors.text-3}"
     typography: "{typography.meta}"
-    height: "44px"
-  section-tab-active:
+    rounded: "{rounded.pill}"
+    padding: "0 14px"
+    height: "40px"
+  nav-pill-active:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-  day-heading:
-    textColor: "{colors.text}"
-    typography: "{typography.section-title}"
-    padding: "0 0 12px"
-  entry-places:
-    textColor: "{colors.accent}"
+  pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-3}"
     typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px"
+    height: "26px"
+  pill-hover:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.text}"
+  pill-blue:
+    backgroundColor: "{colors.accent-tint}"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px"
+    height: "26px"
+  chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-2}"
+    typography: "{typography.meta}"
+    rounded: "{rounded.pill}"
+    padding: "0 14px"
+    height: "36px"
+  chip-interest:
+    backgroundColor: "{colors.accent-tint}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
+    height: "44px"
+  keyword-pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-3}"
+    typography: "{typography.meta}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "40px"
+  keyword-pill-active:
+    backgroundColor: "{colors.accent-tint}"
+    textColor: "{colors.accent-ink}"
+  grey-panel:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.panel}"
+    padding: "24px"
+  feed-row:
+    textColor: "{colors.text}"
+    rounded: "{rounded.row}"
+    padding: "16px 20px"
+  feed-row-hover:
+    backgroundColor: "{colors.surface}"
   entry-title:
     textColor: "{colors.text}"
     typography: "{typography.item-title}"
   entry-title-visited:
-    textColor: "{colors.text-3}"
-  quiet-label:
     textColor: "{colors.text-4}"
-    typography: "{typography.label}"
+  wiki-card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.panel}"
+    padding: "24px"
+  wiki-card-hover:
+    backgroundColor: "{colors.surface-2}"
+  wikilink:
+    textColor: "{colors.accent}"
+  wikilink-missing:
+    textColor: "{colors.text-4}"
+  link-preview:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text-3}"
+    rounded: "{rounded.row}"
+    padding: "18px 20px"
+    width: "340px"
   code-block:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
     typography: "{typography.code}"
-    rounded: "{rounded.code}"
+    rounded: "{rounded.row}"
     padding: "18px 20px"
   inline-code:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.inline-code}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.inner}"
     padding: "0.125em 0.375em"
   stat-tile:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    padding: "14px 0 0"
+    rounded: "{rounded.panel}"
+    padding: "20px 22px"
+  data-track:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
+    height: "10px"
   data-bar:
     backgroundColor: "{colors.accent}"
-    rounded: "{rounded.bar}"
-    height: "10px"
-  data-track:
-    backgroundColor: "{colors.surface-2}"
-    rounded: "{rounded.bar}"
+    rounded: "{rounded.pill}"
     height: "10px"
 ---
 
@@ -125,152 +211,177 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Newsletter Front Page"**
+**Creative North Star: "The Calm Product Feed"**
 
-Readery is set like a reader's own publication: one centred masthead, one reading column, titles set as headlines in a Korean serif, and nothing else on the page asking for attention. The owner chose this world on 2026-11-26 (mockup A, "Substack 결") to replace the ivory-and-clay look, which read as AI-made. The page is white paper with near-black ink. Grey hairlines separate rows, and a full-ink rule sits under each section heading. One deep green appears only where it explains something.
+Readery is laid out like a well-made product app, not a publication. A plain header carries the wordmark on the left and three pills on the right. Below it, one column holds bold sans headlines, grey rounded panels and rows that light up grey under the pointer. The owner pinned this Toss-like world on 2026-12-03 for the whole site ("사이트 전체"), starting from the wiki mockup "Readery 위키 — 토스 결". It replaced the Substack front page of 2026-11-26, and the posts section was retired for a wiki in the same change. The page is white with cool, slightly blue greys. One blue marks what is a link, a keyword, or the reason an item is here.
 
-Density is a newspaper's, not a dashboard's. Rows are separated by space and a hairline, never by boxes. Lists of names are set as running text, and folded content waits behind a plain text toggle with a small chevron. Every colour role has a dark twin, and the system colour scheme picks between them. No theme switch exists.
+Density is an app feed's: generous rows, rounded grey grounds for grouping, and fully round pills for counts, keywords and status. Grouping comes from a tonal step (white, then grey panel, then a darker grey on hover), not from lines or shadows. The only floating layer is the wiki hover card, and it is the only element with a shadow. Every colour role has a dark twin, and the system colour scheme picks between them. No theme switch exists.
 
-The owner refused tinted grounds, pills, rounded panels and side columns, and those refusals bind every surface.
+The owner refused a serif, newsletter chrome built from ruled headings, a side column and decorative imagery. Those refusals bind every surface.
 
 **Key Characteristics:**
-- White ground, near-black ink, neutral greys; no warm or tinted paper.
-- Noto Serif KR for the wordmark, headings, item titles, article prose and stat figures; Pretendard for all interface text.
-- Hairline rows and full-ink heading rules instead of cards, panels or shadows.
-- A single 45rem column on every page; articles narrow to 42.5rem.
-- One deep green, used sparingly.
-- Light and dark twins for every role, chosen by the system.
+- White ground, cool blue-greys, one blue; dark twins chosen by the system.
+- Pretendard for everything, bold and tightly tracked in headings; mono only inside code.
+- Rounded grey panels (20px) and rounded hover rows (16px) for grouping; pills fully round.
+- A single 45rem column on every page, under a 64rem header.
+- Flat at rest; one soft shadow, only on the floating link preview.
+- Every text colour holds 4.5:1 on both white and the grey surface.
 
 ## Colors
 
-A monochrome newsprint palette with one deep green, mirrored by a dark twin for every role.
+A cool Toss-style grey ramp on white with a single working blue, mirrored by a dark twin for every role.
 
 ### Primary
-- **Press Green** (accent): marks why an item is here ("N곳에서 화제"), underlines links inside article prose, and fills the data marks on 취향 (bars, histogram bins). Inline SVG figures in posts draw their highlights with it. Dark twin #8cc4b2.
-- **Green Tint** (accent-tint): text selection and the histogram's pass band. Dark twin #1d302a.
-- **Green Ink** (accent-ink): the focus outline, prose link hover, and text set on the green tint. Dark twin #a8d6c7.
+- **Signal Blue** (accent): wiki links, ordinary links inside wiki prose, "문서 열기 →" in the hover card, the focus outline, and every data mark (bars, histogram bins, highlights inside wiki figures). It was darkened from the Toss-ish #2b6cf0 (4.23:1 on the grey surface) to its current value (4.85:1) so that blue text stays legible on grey panels. Dark twin #5b9bff.
+- **Blue Wash** (accent-tint): the ground of blue pills ("N곳에서 화제", keyword pills, interest chips, the current keyword), text selection, and the histogram's pass band. Dark twin #1d2a44.
+- **Deep Blue** (accent-ink): text on Blue Wash (5.75:1). Dark twin #8dbaff.
 
 ### Neutral
-- **Paper** (bg): the only page ground. Dark twin #141414.
-- **Proof Grey** (surface): the ground under code blocks and inline code, the placeholder ground behind covers, and the histogram's drop band. Dark twin #1e1e1e.
-- **Track Grey** (surface-2): the empty track behind data bars. Dark twin #2a2a2a.
-- **Hairline** (line): row separators, the masthead's bottom edge, the hairlines around the post meta, table cell rules, colophon tops. Dark twin #2a2a2a.
-- **Strong Hairline** (line-2): the underline colour for hover on titles and quiet links, and the scrollbar. Dark twin #3d3d3d.
-- **Ink** (text): body text, titles, the full-ink heading rules, the active tab underline, the blockquote rule. Dark twin #ececec.
-- **Ink 2** (text-2): secondary prose such as quotes, tool-news lines, compact (maybe) titles and word lists. Dark twin #d4d4d4.
-- **Ink 3** (text-3): ledes, inactive tabs, thread links, fold toggles, and visited titles. Dark twin #a9a9a9.
-- **Ink 4** (text-4): meta lines, counts, dates, captions and quiet labels. Dark twin #949494.
+- **White** (bg): the page ground, and the hover card's ground in light mode. Dark twin #17171c.
+- **Toss Grey** (surface): the system's main grouping material. It forms the tool-news panel, 요약 panel, backlinks panel, updates panel, stat tiles, wiki cards, row hover grounds, current nav pill, grey pills and chips, code grounds, blockquotes, table header cells, data tracks and the histogram's drop band. Dark twin #202027.
+- **Pressed Grey** (surface-2): hover on grey pills, keyword pills and wiki cards, a step darker than the ground they sit on. It is also the hover card's ground in dark mode. Dark twin #2c2c35.
+- **Hairline** (line): the header's bottom edge, table cell rules, the 취향 colophon top. In light mode it equals Toss Grey, so it disappears on a grey panel. Dark twin #26262d.
+- **Panel Rule** (line-2): dividers between rows inside a grey panel (tool news), table and hover-card outlines, the home colophon top, the dashed outline of the 2단계 placeholder, the underline of missing wiki links and colophon links, and the scrollbar. Dark twin #34343d.
+- **Ink** (text): headings, titles, strong text, hovered nav and links. Dark twin #f9fafb.
+- **Ink 2** (text-2): wiki prose body, tool-news lines, compact (maybe) titles, chips, values in data rows. Dark twin #e5e8eb.
+- **Ink 3** (text-3): ledes, inactive nav pills, grey pill text, thread links, fold toggles, summaries in cards and rows, figure notes. Dark twin #b0b8c1.
+- **Ink 4** (text-4): stamps, meta lines, dates, counts, aliases, captions, colophons, visited titles and missing wiki links. It was darkened from Toss grey600 #6b7684 (4.19:1 on the grey surface) to its current value (4.78:1). Dark twin #8b95a1.
 
 ### Named Rules
-**The One Green Rule.** Green appears only for "N곳에서 화제", link underlines inside article prose, and data marks (bars, histogram bins, figure highlights), plus the focus outline and selection tint as interaction states. It is never a heading colour, a button fill, a background panel or decoration.
+**The One Blue Rule.** Blue means "this is a link, a keyword, or why this is here", plus data marks, focus and selection. It is never a heading colour, a panel fill, a button slab or decoration. A blue ground only appears as the pale Blue Wash under a pill or chip.
 
-**The White Ground Rule.** The page ground is pure white (#141414 in dark). Grey fills are reserved for code, data tracks and the area behind a cover; a section, card or callout never gets a tinted ground.
+**The Grey-Safe Rule.** Any colour used for text must reach 4.5:1 on Toss Grey as well as on White, because most text eventually sits inside a grey panel. That is why the accent and Ink 4 sit darker than their Toss originals. New text colours are checked against the grey, not just against the page.
 
 **The Twin Rule.** Every colour role ships a light and a dark value in the same custom property, and the system scheme picks. Components reference roles, never literal hex, so a new surface inherits dark mode for free.
 
 ## Typography
 
-**Display Font:** Noto Serif KR (with Nanum Myeongjo, AppleMyungjo, serif), loaded at 400 and 700 from Google Fonts
-**Body Font:** Pretendard Variable (self-hosted, with -apple-system, Apple SD Gothic Neo, Malgun Gothic)
+**Display Font:** Pretendard Variable (self-hosted, with Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic)
+**Body Font:** Pretendard Variable, the same stack
 **Label/Mono Font:** ui-monospace stack, for code only
 
-**Character:** A printed-essay serif carries everything a reader reads as content, and a neutral Korean grotesque carries everything that operates the page. The pairing reads as a publication, not an app.
+**Character:** One Korean grotesque does all the work. Hierarchy comes from weight (700 to 800 against 400 to 500) and tight negative tracking on headings, the way a product app sets its titles. All text uses `word-break: keep-all`, so Korean wraps at word boundaries.
 
 ### Hierarchy
-- **Wordmark** (700, 32px on phones and 36px at 48rem and up on home, 24px elsewhere, -0.02em): "readery", centred in the masthead.
-- **Headline** (700, 42px at 48rem and up, 32px on phones, line-height 1.3): article titles; page titles on 글 and 취향 use 32px.
-- **Section title** (700, 26px at 48rem and up, 24px on phones, line-height 1.3): day headings, the archive heading and 취향 block titles, always over a full-ink rule with a Pretendard count at 15px Ink 4 on the right.
-- **Item title** (700, 21px at 48rem and up, 20px on phones, line-height 1.45): digest items and archive rows. Compact (maybe) items drop to 17px in Ink 2.
-- **Prose** (400, 19px at 48rem and up, 17px on phones, line-height 1.85): article body. Prose h2 is 26/24px and h3 is 21/20px, both serif 700.
-- **Body** (Pretendard 400, 16px, 1.6): interface default. Ledes are Pretendard at 17px (20px/19px on the article page) in Ink 3.
-- **Meta** (Pretendard 15px): meta lines, tabs, fold toggles, table text and captions.
-- **Label** (Pretendard 500, 13px): quiet labels, dates in archive rows, tool-news meta and colophons. "N곳에서 화제" is this size in 700 and green.
+- **Wordmark** (800, 20px, -0.03em): "readery", top left in the header, always linking home.
+- **Headline** (700, 32px at 48rem and up and 26px on phones, line-height 1.3, -0.03em, balanced): the home headline. Page titles on 위키 and 취향 use 32px at every width.
+- **Document title** (700, 38px at 48rem and up and 32px on phones, -0.03em, balanced): wiki documents.
+- **Section title** (700, 22px, line-height 1.35, -0.02em): day headings, wiki index sections and 취향 blocks. A count follows as a grey pill or as 15px 500 Ink 4 text.
+- **Item title** (700, 19px, line-height 1.45, -0.02em): feed entries, wiki cards and document rows. Compact (maybe) entries drop to 17px 600 in Ink 2.
+- **Panel title** (700, 17px, line-height 1.4): headings inside grey panels (도구 소식, 취향 업데이트) and figure titles. The 요약 and backlinks headings shrink to 15px 700.
+- **Lede** (400, 19px at 48rem and up and 17px on phones, line-height 1.65 to 1.7, Ink 3): one-line summaries under a title.
+- **Prose** (400, 17px, line-height 1.8, Ink 2): wiki body. Prose h2 is 26px 700 and h3 is 20px 700, both in Ink.
+- **Body** (400, 16px, 1.6): interface default.
+- **Meta** (15px): meta lines, stamps, nav pills, fold toggles (600), table text and captions.
+- **Label** (500, 13px): pills, tool-news meta, dates in rows, colophons.
+- **Stat** (700, 32px, -0.03em, tabular): the figure in a stat tile.
 
 ### Named Rules
-**The Two Voices Rule.** Serif is for what is read (wordmark, headings, titles, article prose, stat figures); Pretendard is for what is operated or annotated (tabs, meta, counts, captions, tables, toggles). Mono appears only inside code. A third face is never introduced.
+**The One Face Rule.** Pretendard is the only face. Mono appears only inside code, and a serif never returns, not even for the wordmark or long prose.
 
-**The Tabular Figures Rule.** Dates, counts, stat values and data labels use tabular numerals so columns of figures do not jitter.
+**The Tabular Figures Rule.** Stamps, dates, counts, stat values and data labels use tabular numerals so columns of figures do not jitter.
 
 ## Layout
 
-Each page is a single centred column: the content column is 45rem (720px) plus the page edge on each side. The edge is 1.25rem on phones and 2rem from 48rem up, and it respects safe-area insets. The article itself narrows to 42.5rem (680px). The masthead spans the wider 64rem wrap but centres its contents. No page uses a side column at any width; 취향 stacks its blocks, update log and statistics in the same single column.
+Each page is one centred column of 45rem (720px) plus the page edge on each side. The edge is 1.25rem on phones and 2rem from 48rem up, and it respects safe-area insets. The header spans a wider 64rem wrap, with the wordmark on the left and the nav pills on the right in a row at least 64px tall. No page has a side column at any width. 취향 stacks its blocks, its update panel and its statistics in the same column.
 
-Vertical rhythm is set by row padding and section gaps rather than by containers. Digest rows use 22px of vertical padding (15px when compact), archive rows 24px, and day sections are 56px apart. Prose blocks are 22px apart, with 52px above an h2. Only the data on 취향 uses a grid: stat tiles auto-fit at a 10rem minimum and figures at 26rem. Source bars put name, bar and value on one line from 40rem up. Tap targets for tabs and fold toggles are at least 44px tall.
+Hoverable rows (feed entries and wiki document rows) bleed 1.25rem past the column on each side, so their rounded hover ground extends beyond the text edge while the text stays aligned with everything else. Inside the column, grids exist only for repeated tiles: stat tiles auto-fit at a 10rem minimum, wiki cards at 14rem and 취향 figures at 26rem. From 40rem up, source bars put name, bar and value on one line. Below 48rem, tool-news rows stack the meta under the line.
+
+Rhythm: page tops are 40 to 48px below the header, top-level sections on home and the wiki index are 40px apart, days are 48px apart, and 취향 blocks are 44px apart. Feed rows pad 16px by 20px (12px vertically when compact) and document rows 18px by 20px. Panels pad 20 to 24px. Prose paragraphs are 20px apart, with 52px above an h2.
 
 ### Named Rules
-**The One Column Rule.** Everything sits in one reading column at every width. Wider screens get more margin, not more columns.
+**The One Column Rule.** Everything sits in one 45rem column at every width. Wider screens get more margin, not more columns.
+
+**The Bleed Row Rule.** A row that lights up on hover pulls out by its own padding (1.25rem) so its grey ground frames the text without shifting it out of line.
 
 ## Elevation & Depth
 
-The system is flat. No box-shadow exists anywhere in the UI. Depth and grouping come from three kinds of line: a 1px Hairline between rows, a 1px full-Ink rule under section headings and table headers, and two hairlines bracketing the article meta line. The only soft shadow is inside the generated cover illustrations, where it belongs to the picture, not to the interface.
+The system is flat and tonal. Grouping is a step in grey: White page, Toss Grey panel, Pressed Grey on hover. Grey panels sit on White and white pills sit on grey panels (backlinks). Lines are secondary. A Panel Rule divides rows inside a panel and a faint Hairline closes the header, but no heading stands on a rule. One shadow exists, and it belongs to the only element that floats: the wiki link preview. In dark mode a shadow barely reads, so the card also lifts its ground to Pressed Grey.
+
+### Shadow Vocabulary
+- **Floating card** (`box-shadow: 0 10px 30px rgba(25, 31, 40, 0.14)`; dark `0 10px 30px rgba(0, 0, 0, 0.5)`): the link preview only.
 
 ### Named Rules
-**The Hairline Rule.** Rows are separated by a 1px hairline and space, never by boxes, shadows or alternating fills.
+**The Tonal Step Rule.** Depth at rest is a change of grey, never a shadow. A shadow means the element floats above the page and will go away.
 
-**The Ink Rule Rule.** A section heading stands on a 1px rule in full ink. The same ink line marks a table header and the left edge of a blockquote. Nothing else gets a full-ink line.
+**The Raised-In-Dark Rule.** Anything that floats also changes its ground in dark mode (to Pressed Grey), because the shadow alone disappears on a dark page.
 
 ## Shapes
 
-Corners are square. Covers, thumbnails, stat tiles, rows and the masthead all have square corners. Rounding is functional and small: 6px on code blocks and on images inside article prose, 4px on inline code, 2px on data bars and tracks, and 2px on the focus outline. Inline code uses clone box-decoration so its rounded ground survives a line break.
+Soft, consistent rounding in three sizes plus the full round. Panels, stat tiles and wiki cards use 20px. Rows, code blocks, blockquotes, tables, prose images, histogram bands and the hover card use 16px. Inline code and histogram bin tops use 6px. Pills, chips, nav items, data tracks and data bars are fully round (999px). Tables are outlined in Panel Rule with 16px corners and shrink to their content instead of stretching to the column (they scroll sideways when too wide). Inline code clones its rounded ground across line breaks. A dashed Panel Rule outline at 20px marks a feature that does not exist yet (the 2단계 placeholder on 취향).
 
 ### Named Rules
-**The Square Corner Rule.** Anything that frames content has square corners. Only code grounds (6px and 4px) and data bars (2px) round, and they stay small.
+**The Full Round Rule.** Anything label-sized or navigational is fully round: nav items, pills, chips, keyword pills, count pills and data bars. Nothing small gets a 4 to 8px "almost pill".
 
 ## Components
 
-### Masthead and Sections
-The masthead is a publication nameplate, not an app bar. The serif wordmark is centred, the home page adds an optional Ink 3 tagline (with collection time), and the three sections 목록 / 글 / 취향 sit below as text tabs 2rem apart. Tabs are Pretendard 500 at 15px in Ink 3, at least 44px tall, and turn Ink on hover. The current tab gets a 2px Ink underline. One Hairline closes the masthead. The wordmark links home except on home, where it is the h1.
+### Header and Nav Pills
+A plain app bar. The wordmark sits on the left. On the right are 목록 / 위키 / 취향 as fully round pills, 40px tall with 14px side padding, in Pretendard 500 15px Ink 3. Hover gives a Toss Grey ground with Ink text. The current section keeps that ground and steps to 700. A Hairline closes the header. The row wraps on narrow screens.
 
-### Digest Item
-The digest's signature row. A serif item title links to the original article and opens it in a new tab. Under it, a Pretendard meta line at 15px in Ink 4 gives the site, then discussion threads as Ink 3 text links separated by middle dots. Items seen in more than one place carry "N곳에서 화제" in green 13px 700 Pretendard, which currently sits on its own line above the title (placement pending; see Do's and Don'ts). Hovering the title underlines it in Strong Hairline at 1.5px. A visited title turns Ink 3, and that is the whole read state. Maybe items are listed compact inside a fold.
+### Pills
+The system's small label: fully round, 26px tall, 10px side padding, Pretendard 500 13px, no wrap.
+- **Grey** (Toss Grey, Ink 3): status and other names, such as "초안 Claude", "2단계에서 생겨요" and backlinks. As a link it darkens to Pressed Grey with Ink text on hover. Inside a grey panel it flips to a White ground.
+- **Blue** (Blue Wash, Deep Blue): a keyword, or why an item is here ("N곳에서 화제"). As a link it turns Signal Blue on hover.
+- **Count pill**: day headings carry their count as a grey pill with tabular figures.
+
+### Chips and Keyword Pills
+Bigger pill-shaped lists. On 취향, interests are 44px Blue Wash chips in 17px 700 Deep Blue. Things the reader is not interested in are 36px grey chips in 15px 500 Ink 2, and followed tools are 32px grey chips at 14px. On the wiki index, keyword pills are 40px grey links with a 13px Ink 4 count inside. They darken on hover, and the current keyword (or 전체) turns Blue Wash with Deep Blue 700 text and count.
+
+### Grey Panels
+A Toss Grey block with 20px corners and 20 to 24px padding that groups one thing: 도구 소식 on home, 요약 at the top of a wiki document, 이 문서를 가리키는 문서 at its end, 취향 업데이트, and each stat tile. Headings inside are panel titles. Rows inside are divided by Panel Rule.
+
+### Feed Entry
+The home feed's signature row. The whole row is one link to the original article: a stretched pseudo-element covers the row, and thread links sit above it so they stay clickable. Items seen in more than one place carry a blue "N곳에서 화제" pill above the title. Next comes the 19px 700 title, then a 15px Ink 4 meta line: the site, then discussion threads as Ink 3 links separated by middle dots, which underline and turn Ink on hover. On pointer devices the row takes a Toss Grey ground with 16px corners on hover. A visited title turns Ink 4, and that is the whole read state. Maybe items are listed compact inside a fold.
 
 ### Tool-News Row
-Plain rows with a Hairline under each. The tool name is in Ink 700 and the change is in Ink 2 at 15px. A right-aligned 13px Ink 4 meta shows the date (MM.DD) and the kind (릴리스, 새 API 문서, 블로그) with tabular figures. The meta wraps under the line on narrow screens. When visited, the tool name greys to Ink 3. The block's heading 도구 소식 is a small 13px Pretendard 700 label in Ink 3.
+Rows inside the 도구 소식 panel, divided by Panel Rule. The tool name is in Ink 700 and the change in Ink 2 at 15px. A 13px Ink 4 meta gives the date (MM.DD) and kind (릴리스, 새 API 문서, 블로그) in tabular figures. It is right-aligned from 48rem up and stacks under the line on phones. A visited tool name greys to Ink 3.
 
 ### Fold
-A native disclosure set as text: a 15px Ink 3 toggle at least 44px tall with a 12px stroked chevron that rotates 90 degrees over 200ms (cubic-bezier(0.2, 0.8, 0.2, 1)). The contents fade in over the same 200ms. Motion is removed under reduced motion. No box, no border and no button chrome.
+A native disclosure set as text: a 15px 600 Ink 3 toggle at least 44px tall, with a 12px stroked chevron that rotates 90 degrees over 200ms (cubic-bezier(0.2, 0.8, 0.2, 1)). The contents fade in over the same 200ms. Motion is removed under reduced motion. It has no box and no button chrome.
 
-### Article
-Under the masthead, the serif headline, Ink 3 lede and meta line come in that order. The meta line holds the work period and date, separated by middle dots and bracketed by hairlines. A 16:9 cover follows, then serif prose. Prose links are underlined in green at 1px and turn Green Ink on hover. Blockquotes are indented 20px behind a 1px Ink rule and set in Ink 2. Code blocks sit on Proof Grey with 6px corners, Shiki light and dark token colours, 14px mono and line-height 1.65. Tables switch to Pretendard 15px with hairline cells and an Ink rule under the header. Captions are Pretendard 15px Ink 4, centred. The foot is a hairline and a quiet "글 목록으로" back link.
+### Wiki Card and Document Row
+On the wiki index, the three most recently edited documents are grey cards: 20px corners, 24px padding, a blue pill for the first keyword, a 19px 700 title, a three-line Ink 3 summary, and the edit date at the bottom in 13px Ink 4. Hover darkens the card to Pressed Grey. Every document then gets a bleeding row with the title and an optional grey "초안" pill, a 15px Ink 3 summary, and blue keyword pills with the date pushed right. Hover gives the row a Toss Grey ground.
 
-### Post Archive
-The newest post leads with a 16:9 cover and a serif headline (32px at 48rem and up). The rest are archive rows: serif title, a two-line Ink 3 lede, and a 13px Ink 4 date line, with a square thumbnail on the right. The thumbnail is 6.5rem and 1:1 on phones, and 9rem and 4:3 from 48rem up. Rows are separated by hairlines. Hover underlines the title in Strong Hairline.
+### Wiki Document
+Blue keyword pills (each a link to its keyword page) sit above the document title. Under the title come the aliases in 15px Ink 4, separated by middle dots, then the summary as a lede and a meta line with the edit date, the first-written date and a grey "초안 Claude" pill. The body opens with 요약: its heading shrinks to a 15px label and its list becomes a grey panel. Prose links are Signal Blue and underline on hover. Blockquotes are 16px-cornered grey blocks in Ink 3. Code blocks sit on Toss Grey with 16px corners, Shiki light and dark token colours, and 14px mono. Inline code sits on Toss Grey with 6px corners. Tables, figures and images follow Shapes. Figure captions are 15px Ink 4 and centred. Inline SVG figures draw in currentColor plus Signal Blue. The page ends with the backlinks panel and a quiet "← 위키 목차" link.
 
-### Quiet Label
-A plain inline text label (Pretendard 500, 13px, Ink 4, no wrap) for work periods, stage notes and back links. As a link it carries a Strong Hairline underline that turns Ink on hover. It has no ground, border or radius. The class is still named `pill`, but nothing about it is a pill.
-
-### Word List
-Lists of names on 취향 (sources, topics) are running text: Pretendard 500 at 17px in Ink 2, each followed by a middle dot in Ink 4 except the last. Emphasised entries step up to serif 700 at 21px in Ink, and minor ones step down to 15px.
+### Wiki Link and Link Preview
+A wiki link is Signal Blue 500 and underlines on hover. A link whose target does not exist stays Ink 4 at 400 with a dashed Panel Rule underline and a help cursor. Resting on a wiki link for 2000ms, by pointer or keyboard focus, opens a 340px preview card below the link (above it when there is no room, and kept 16px from the viewport edges). The card has a White ground (Pressed Grey in dark), a Panel Rule outline, 16px corners, the floating shadow, a blue keyword pill, a 17px 700 title, a 14px Ink 3 summary and a 13px blue "문서 열기 →". It enters over 150ms with a fade and a 4px rise, and the entrance is skipped under reduced motion. It closes 180ms after the pointer leaves, stays open while hovered, and closes on Escape. It runs only on devices that report hover. On touch, a tap simply follows the link.
 
 ### Stat Tile and Data Marks
-A stat tile is a 1px Hairline on top, a 14px Pretendard 600 label in Ink 3, a serif 700 32px figure with tabular numerals, and a 13px sub-line. Bars are a 10px Press Green fill on a Track Grey track, both with 2px corners. The histogram draws its bins in Press Green with 2px top corners. Under forced colours, bars and bins switch to CanvasText.
+A stat tile is a grey panel with a 14px 600 Ink 3 label, a 32px 700 tabular figure and a 13px Ink 3 sub-line. Bars are a 10px Signal Blue fill on a 10px Toss Grey track, both fully round. The histogram draws Signal Blue bins with 6px top corners over a Toss Grey drop band and a Blue Wash pass band, each with 16px corners and a 12px 600 label. Under forced colours, bars and bins switch to CanvasText.
 
 ### Named Rules
-**The Greyed Title Rule.** The read state is the title turning Ink 3 through :visited and nothing else. There is no 읽음 label, badge or icon, because a hidden ground-coloured label shows as a ghost in dark mode.
+**The Whole-Row Rule.** A row that stands for one thing is one link, stretched over the row. Secondary links inside it are raised above the stretch, never nested.
 
-**The Running Text Rule.** Sources, threads, kinds and word lists are written as text separated by middle dots, never as chips, tags or pills.
+**The Greyed Title Rule.** The read state is the title turning Ink 4 through :visited and nothing else. There is no 읽음 label, badge or icon.
+
+**The Two-Second Rule.** Previews never open on a pass-by. They wait for a 2000ms rest, open on keyboard focus as well as pointer, and never open on touch.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep every page in the single 45rem column (42.5rem for the article) with the page edge of 1.25rem on phones and 2rem from 48rem.
-- **Do** set section headings in Noto Serif KR 700 over a 1px full-ink rule, with any count in Pretendard 15px Ink 4 on the right.
-- **Do** separate rows with a 1px hairline and vertical padding, not containers.
-- **Do** reference colour roles (text, line, accent and so on) so every element gets its dark twin automatically.
-- **Do** mark read items only by greying the title through :visited.
-- **Do** write sources, threads and tags as middle-dot-separated text links.
-- **Do** keep fold toggles, tabs and other tap targets at least 44px tall.
+- **Do** keep every page in the single 45rem column, with the page edge of 1.25rem on phones and 2rem from 48rem.
+- **Do** group with a Toss Grey panel at 20px corners, and divide rows inside it with Panel Rule.
+- **Do** make label-sized and navigational elements fully round (999px).
+- **Do** check every text colour against Toss Grey as well as White (4.5:1 minimum), as Signal Blue (4.85:1) and Ink 4 (4.78:1) do.
+- **Do** reference colour roles so every element gets its dark twin automatically, and give anything floating a Pressed Grey ground in dark.
+- **Do** make a row that stands for one thing a single stretched link, with secondary links raised above it.
+- **Do** gate hover grounds on pointer devices with `(hover: hover)`, as the feed entry does.
+- **Do** mark read items only by greying the title to Ink 4 through :visited.
+- **Do** keep fold toggles and other primary tap targets at least 44px tall.
 
 ### Don't:
-- **Don't** tint the page ground or give a section, card or callout a coloured or grey background; grey fills are for code and data tracks only.
-- **Don't** use pills, chips or badges with a fill, border or radius, including for status or read state.
-- **Don't** wrap content in rounded panels or cards; frames are square and usually just a hairline.
+- **Don't** use a serif anywhere, including the wordmark and long prose.
+- **Don't** stand headings on full-ink rules or build newsletter chrome from lines; group with grey, not rules.
+- **Don't** use blue for headings, panel fills or decoration; a blue ground is only Blue Wash under a pill or chip.
+- **Don't** put a shadow on anything that does not float above the page.
 - **Don't** add a side column, sidebar or second content column at any width.
-- **Don't** use green for headings, buttons, fills or decoration; it belongs to "N곳에서 화제", prose link underlines and data marks.
-- **Don't** add box shadows to interface elements.
-- **Don't** add a third typeface or set interface chrome in the serif.
-- **Don't** bring back the retired ivory ground (#faf9f5), clay accent (#d97757) or warm-paper palette.
+- **Don't** add decorative imagery; the only pictures are figures that explain a wiki document.
+- **Don't** bring back the retired Substack palette (deep green #2f5d50, warm proof greys) or the earlier ivory-and-clay look (#faf9f5, #d97757).
 
 ### Pending
-- **Open with the owner:** whether "N곳에서 화제" stays on its own line above the item title (as in the approved mockup) or moves into the meta line. The craft floor reads a label above a heading as a kicker, so the current placement is not a pattern for other surfaces to copy until the owner decides.
-- **Open item:** the pastel still-life palette in the generated covers (including clay #d97757 objects) is carried over from the retired look and is not part of this world. Covers keep their square frame and Proof Grey placeholder ground, but their palette is unresolved.
+- **Open item:** labels in inline SVG figures are drawn at 11 to 12px in a 400-wide viewBox, so they render small on phones.
+- **Open item:** pills come in five heights (26, 32, 36, 40 and 44px) and are not yet reduced to a two-size scale. Grey pill links such as backlinks and document keywords are 26px tall, below the 44px target.
+- **Open item:** rows, cards and pills have no pressed state on touch.
+- **Owner-pinned placement, not a general pattern:** a pill above a heading appears in exactly two places, "N곳에서 화제" above a feed title and keyword links above a wiki document title. Both carry data or navigation. Other surfaces do not put labels above headings.

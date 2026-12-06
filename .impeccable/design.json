@@ -1,263 +1,300 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T04:26:02+00:00",
+  "generatedAt": "2026-12-06T12:26:48+00:00",
   "title": "Design System: Readery",
   "extensions": {
     "colorMeta": {
       "bg": {
         "role": "neutral",
-        "displayName": "Paper",
+        "displayName": "White",
         "canonical": "oklch(100.0% 0.000 90)",
         "cssVar": "--bg",
-        "darkTwin": "#141414",
+        "darkTwin": "#17171c",
         "tonalRamp": [
           "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
           "#eeeeee"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Proof Grey",
-        "canonical": "oklch(97.3% 0.003 106)",
+        "displayName": "Toss Grey",
+        "canonical": "oklch(96.6% 0.003 248)",
         "cssVar": "--surface",
-        "darkTwin": "#1e1e1e",
+        "darkTwin": "#202027",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252524",
-          "#424240",
-          "#616160",
-          "#828281",
-          "#a5a5a3",
-          "#c9c9c7",
-          "#eeeeec"
+          "#0a0b0c",
+          "#252728",
+          "#444547",
+          "#646668",
+          "#87898b",
+          "#acaeb0",
+          "#cfd1d3",
+          "#edeef0"
         ]
       },
       "surface-2": {
         "role": "neutral",
-        "displayName": "Track Grey",
-        "canonical": "oklch(94.3% 0.003 106)",
+        "displayName": "Pressed Grey",
+        "canonical": "oklch(93.0% 0.005 248)",
         "cssVar": "--surface-2",
-        "darkTwin": "#2a2a2a",
+        "darkTwin": "#2c2c35",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252524",
-          "#424240",
-          "#616160",
-          "#828281",
-          "#a5a5a3",
-          "#c9c9c7",
-          "#eeeeec"
+          "#0a0b0c",
+          "#242729",
+          "#434548",
+          "#646669",
+          "#87898c",
+          "#abaeb1",
+          "#ced1d4",
+          "#edeff0"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "oklch(92.5% 0.000 90)",
+        "canonical": "oklch(96.6% 0.003 248)",
         "cssVar": "--line",
-        "darkTwin": "#2a2a2a",
+        "darkTwin": "#26262d",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#0a0b0c",
+          "#252728",
+          "#444547",
+          "#646668",
+          "#87898b",
+          "#acaeb0",
+          "#cfd1d3",
+          "#edeef0"
         ]
       },
       "line-2": {
         "role": "neutral",
-        "displayName": "Strong Hairline",
-        "canonical": "oklch(85.5% 0.000 90)",
+        "displayName": "Panel Rule",
+        "canonical": "oklch(93.0% 0.005 248)",
         "cssVar": "--line-2",
-        "darkTwin": "#3d3d3d",
+        "darkTwin": "#34343d",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#0a0b0c",
+          "#242729",
+          "#434548",
+          "#646669",
+          "#87898c",
+          "#abaeb1",
+          "#ced1d4",
+          "#edeff0"
         ]
       },
       "text": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "oklch(22.6% 0.000 90)",
+        "canonical": "oklch(23.7% 0.020 258)",
         "cssVar": "--text",
-        "darkTwin": "#ececec",
+        "darkTwin": "#f9fafb",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#080b10",
+          "#212730",
+          "#3f4550",
+          "#5f6772",
+          "#828a95",
+          "#a7afbb",
+          "#c9d2de",
+          "#eaeff7"
         ]
       },
       "text-2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "oklch(34.8% 0.000 90)",
+        "canonical": "oklch(35.7% 0.028 257)",
         "cssVar": "--text-2",
-        "darkTwin": "#d4d4d4",
+        "darkTwin": "#e5e8eb",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#070b12",
+          "#1e2734",
+          "#3c4654",
+          "#5c6776",
+          "#7f8a9a",
+          "#a3afc0",
+          "#c6d2e4",
+          "#e7effa"
         ]
       },
       "text-3": {
         "role": "neutral",
         "displayName": "Ink 3",
-        "canonical": "oklch(47.5% 0.000 90)",
+        "canonical": "oklch(46.0% 0.028 256)",
         "cssVar": "--text-3",
-        "darkTwin": "#a9a9a9",
+        "darkTwin": "#b0b8c1",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#070b12",
+          "#1d2734",
+          "#3b4654",
+          "#5c6776",
+          "#7e8a9a",
+          "#a3afc0",
+          "#c5d2e4",
+          "#e7effa"
         ]
       },
       "text-4": {
         "role": "neutral",
         "displayName": "Ink 4",
-        "canonical": "oklch(53.8% 0.000 90)",
+        "canonical": "oklch(53.0% 0.024 253)",
         "cssVar": "--text-4",
-        "darkTwin": "#949494",
+        "darkTwin": "#8b95a1",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#070c11",
+          "#1e2732",
+          "#3c4652",
+          "#5c6774",
+          "#7f8a98",
+          "#a3afbd",
+          "#c6d2e1",
+          "#e8eff8"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Press Green",
-        "canonical": "oklch(44.1% 0.056 173)",
+        "displayName": "Signal Blue",
+        "canonical": "oklch(53.6% 0.200 262)",
         "cssVar": "--accent",
-        "darkTwin": "#8cc4b2",
+        "darkTwin": "#5b9bff",
         "tonalRamp": [
-          "#001209",
-          "#002d23",
-          "#1d4c3f",
-          "#3e6c5e",
-          "#5f8e7f",
-          "#81b1a2",
-          "#a5d6c6",
-          "#c9fbeb"
+          "#000232",
+          "#001472",
+          "#0d3c99",
+          "#2f60c0",
+          "#5185e9",
+          "#75abff",
+          "#97cfff",
+          "#ccefff"
         ]
       },
       "accent-tint": {
         "role": "primary",
-        "displayName": "Green Tint",
-        "canonical": "oklch(93.9% 0.013 167)",
+        "displayName": "Blue Wash",
+        "canonical": "oklch(95.3% 0.021 262)",
         "cssVar": "--accent-tint",
-        "darkTwin": "#1d302a",
+        "darkTwin": "#1d2a44",
         "tonalRamp": [
-          "#060d0a",
-          "#1f2724",
-          "#3b4440",
-          "#5a6460",
-          "#7b8581",
-          "#9ea8a3",
-          "#c1ccc7",
-          "#e6f2ec"
+          "#080b10",
+          "#212731",
+          "#3f4550",
+          "#606672",
+          "#828996",
+          "#a7aebb",
+          "#cad1df",
+          "#eaeff7"
         ]
       },
       "accent-ink": {
         "role": "primary",
-        "displayName": "Green Ink",
-        "canonical": "oklch(37.8% 0.047 175)",
+        "displayName": "Deep Blue",
+        "canonical": "oklch(48.8% 0.190 262)",
         "cssVar": "--accent-ink",
-        "darkTwin": "#a8d6c7",
+        "darkTwin": "#8dbaff",
         "tonalRamp": [
-          "#00110a",
-          "#032c23",
-          "#244a40",
-          "#446a5f",
-          "#658c80",
-          "#87afa3",
-          "#aad4c7",
-          "#cff9ec"
+          "#000232",
+          "#001472",
+          "#0d3c99",
+          "#2f60c0",
+          "#5185e9",
+          "#75abff",
+          "#97cfff",
+          "#ccefff"
         ]
       }
     },
     "typographyMeta": {
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "The serif nameplate 'readery' in the masthead; 36px home desktop, 32px home phone, 24px elsewhere."
+        "purpose": "'readery' top left in the header, 800 20px, links home."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Article titles (42px desktop, 32px phone); page titles on 글 and 취향 at 32px."
+        "purpose": "Home headline (26px phones, 32px from 48rem); 위키 and 취향 page titles at 32px."
+      },
+      "doc-title": {
+        "displayName": "Document title",
+        "purpose": "Wiki document titles; 32px on phones, 38px from 48rem."
       },
       "section-title": {
         "displayName": "Section title",
-        "purpose": "Day headings, archive heading and 취향 block titles over a full-ink rule; 24px on phones."
+        "purpose": "Day headings, wiki index sections and 취향 blocks; counts follow as a grey pill or 15px Ink 4."
       },
       "item-title": {
         "displayName": "Item title",
-        "purpose": "Digest item and archive row titles; 20px on phones, 17px Ink 2 when compact."
+        "purpose": "Feed entries, wiki cards and document rows; compact entries 17px 600 Ink 2."
+      },
+      "panel-title": {
+        "displayName": "Panel title",
+        "purpose": "Headings inside grey panels and figure titles; 요약 and backlinks headings at 15px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Ink 3 summary under a title; 17px on phones."
       },
       "prose": {
         "displayName": "Prose",
-        "purpose": "Article body in serif; 17px on phones."
+        "purpose": "Wiki body in Ink 2; h2 26px and h3 20px, 700 Ink."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Interface default in Pretendard."
+        "purpose": "Interface default."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Meta lines, tabs, fold toggles, tables, captions."
+        "purpose": "Meta lines, stamps, nav pills, fold toggles, tables and captions."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Quiet labels, dates, tool-news meta, colophon; 'N곳에서 화제' in 700 green."
+        "purpose": "Pills, tool-news meta, row dates, colophons."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Figures in stat tiles, tabular."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Code blocks only; inline code at 0.82em."
+        "purpose": "Code blocks; inline code at 0.88em."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "floating-card",
+        "value": "0 10px 30px rgba(25, 31, 40, 0.14)",
+        "purpose": "The wiki link preview only. Dark twin 0 10px 30px rgba(0, 0, 0, 0.5), paired with a Pressed Grey ground. CSS var --shadow."
+      }
+    ],
     "motion": [
       {
-        "name": "ease-fold",
+        "name": "ease-out-soft",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Fold chevron rotation and fold content fade, 200ms; removed under prefers-reduced-motion."
+        "purpose": "The only easing: fold chevron and fold content, link preview entrance."
       },
       {
         "name": "duration-fold",
         "value": "200ms",
-        "purpose": "The only transition duration in the system."
+        "purpose": "Fold chevron rotation (90deg) and content fade; removed under prefers-reduced-motion."
+      },
+      {
+        "name": "duration-preview-enter",
+        "value": "150ms",
+        "purpose": "Link preview fade plus 4px rise via @starting-style; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "delay-preview-open",
+        "value": "2000ms",
+        "purpose": "Rest on a wiki link (pointer or keyboard focus) before the preview opens; only on (hover: hover) devices."
+      },
+      {
+        "name": "delay-preview-close",
+        "value": "180ms",
+        "purpose": "Grace after leaving the link or card before the preview closes; Escape closes at once."
       }
     ],
     "breakpoints": [
@@ -271,104 +308,127 @@
       }
     ],
     "cssCustomProperties": {
-      "--serif": "\"Noto Serif KR\", \"Nanum Myeongjo\", AppleMyungjo, serif",
       "--sans": "\"Pretendard Variable\", Pretendard, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
       "--mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Pretendard Variable\", monospace",
+      "--fs-13 … --fs-38": "0.8125rem, 0.9375rem, 1.0625rem, 1.1875rem, 1.375rem, 1.625rem, 2rem, 2.375rem",
+      "--radius": "16px",
+      "--radius-lg": "20px",
       "--column": "45rem",
       "--edge": "1.25rem (2rem from 48rem)",
-      "--radius": "6px"
+      "--shadow": "0 10px 30px rgba(25, 31, 40, 0.14) (dark 0 10px 30px rgba(0, 0, 0, 0.5))"
     },
+    "interaction": {
+      "focus": "2px solid var(--accent), offset 2px, global :focus-visible",
+      "selection": "var(--accent-tint) ground, var(--text) text"
+    },
+    "contrast": {
+      "accent on surface": "4.85:1 (was #2b6cf0 at 4.23:1)",
+      "text-4 on surface": "4.78:1 (was #6b7684 at 4.19:1)",
+      "accent on accent-tint": "4.66:1",
+      "accent-ink on accent-tint": "5.75:1"
+    },
+    "finishReview": "Passed 2026-12 with fixes applied: nav pills fully round, tables hug content, link preview raised in dark, stretched row links, tool rows stack on phones.",
     "openItems": [
-      "Open with the owner: whether \"N곳에서 화제\" stays on its own line above the item title (as in the approved mockup) or moves into the meta line. The craft floor reads a label above a heading as a kicker, so the current placement is not a pattern for other surfaces to copy until the owner decides.",
-      "Open item: the pastel still-life palette in the generated covers (including clay #d97757 objects) is carried over from the retired look and is not part of this world. Covers keep their square frame and Proof Grey placeholder ground, but their palette is unresolved."
+      "**Open item:** labels in inline SVG figures are drawn at 11 to 12px in a 400-wide viewBox, so they render small on phones.",
+      "**Open item:** pills come in five heights (26, 32, 36, 40 and 44px) and are not yet reduced to a two-size scale. Grey pill links such as backlinks and document keywords are 26px tall, below the 44px target.",
+      "**Open item:** rows, cards and pills have no pressed state on touch.",
+      "**Owner-pinned placement, not a general pattern:** a pill above a heading appears in exactly two places, \"N곳에서 화제\" above a feed title and keyword links above a wiki document title. Both carry data or navigation. Other surfaces do not put labels above headings."
     ]
   },
   "components": [
     {
-      "name": "Masthead and Sections",
+      "name": "Header and Nav Pills",
       "kind": "nav",
-      "refersTo": "section-tab",
-      "description": "Centred serif wordmark, optional tagline, three text tabs with an ink underline on the current one, closed by a hairline.",
-      "html": "<header class=\"ds-mast\"><p class=\"ds-wordmark\">readery</p><p class=\"ds-tagline\">관심사로 거른 기술 글 · 11월 5일 09:00 수집</p><nav class=\"ds-sections\"><a href=\"#\" aria-current=\"page\">목록</a><a href=\"#\">글</a><a href=\"#\">취향</a></nav></header>",
-      "css": ".ds-mast{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding-top:2.25rem;text-align:center;border-bottom:1px solid var(--line);background:var(--bg);color:var(--text)} .ds-wordmark{margin:0;font:700 2.25rem/1.15 var(--serif);letter-spacing:-.02em} .ds-tagline{margin:0;color:var(--text-3);font:400 .9375rem/1.5 var(--sans)} .ds-sections{display:flex;justify-content:center;gap:2rem;margin-top:.25rem} .ds-sections a{display:inline-flex;align-items:center;min-height:2.75rem;border-bottom:2px solid transparent;color:var(--text-3);font:500 .9375rem/1 var(--sans);text-decoration:none} .ds-sections a:hover{color:var(--text)} .ds-sections a[aria-current=\"page\"]{border-bottom-color:var(--text);color:var(--text)} .ds-sections a:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}"
+      "refersTo": "nav-pill",
+      "description": "Wordmark on the left, 목록/위키/취향 as fully round pills on the right; the current one filled grey and bold; a hairline closes the bar.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-wordmark\" href=\"#\">readery</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">목록</a><a href=\"#\">위키</a><a href=\"#\">취향</a></nav></header>",
+      "css": ".ds-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;min-height:4rem;padding:0 1.25rem;border-bottom:1px solid var(--line);background:var(--bg);color:var(--text)} .ds-wordmark{color:inherit;font:800 1.25rem/1 var(--sans);letter-spacing:-.03em;text-decoration:none} .ds-nav{display:flex;gap:.25rem} .ds-nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .875rem;border-radius:999px;color:var(--text-3);font:500 .9375rem/1 var(--sans);text-decoration:none} .ds-nav a:hover{background:var(--surface);color:var(--text)} .ds-nav a[aria-current=\"page\"]{background:var(--surface);color:var(--text);font-weight:700} .ds-nav a:focus-visible,.ds-wordmark:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
     },
     {
-      "name": "Day Heading",
-      "kind": "custom",
-      "refersTo": "day-heading",
-      "description": "Serif section title standing on a full-ink rule, count on the right in Pretendard.",
-      "html": "<h2 class=\"ds-day\">11월 5일 (목) <span class=\"ds-day-count\">12개</span></h2>",
-      "css": ".ds-day{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin:0;padding-bottom:.75rem;border-bottom:1px solid var(--text);color:var(--text);font:700 1.625rem/1.3 var(--serif);letter-spacing:-.015em} .ds-day-count{color:var(--text-4);font:500 .9375rem/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}"
+      "name": "Pills",
+      "kind": "chip",
+      "refersTo": "pill-blue",
+      "description": "26px fully round labels: blue for a keyword or why an item is here, grey for status and other names; links darken on hover.",
+      "html": "<span class=\"ds-pill ds-blue\">2곳에서 화제</span> <a class=\"ds-pill ds-blue\" href=\"#\">웹</a> <span class=\"ds-pill\">초안 Claude</span> <a class=\"ds-pill\" href=\"#\">HTTP 캐시</a>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 .625rem;border-radius:999px;background:var(--surface);color:var(--text-3);font:500 .8125rem/1 var(--sans);white-space:nowrap;text-decoration:none} a.ds-pill:hover{background:var(--surface-2);color:var(--text)} .ds-pill.ds-blue{background:var(--accent-tint);color:var(--accent-ink)} a.ds-pill.ds-blue:hover{background:var(--accent-tint);color:var(--accent)} a.ds-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
     },
     {
-      "name": "Digest Item",
+      "name": "Keyword Pills",
+      "kind": "chip",
+      "refersTo": "keyword-pill",
+      "description": "40px keyword filters on the wiki index with a count inside; the current one turns blue.",
+      "html": "<nav class=\"ds-kws\"><a class=\"ds-kw\" href=\"#\" aria-current=\"page\">전체 <span>12</span></a><a class=\"ds-kw\" href=\"#\">웹 <span>5</span></a><a class=\"ds-kw\" href=\"#\">성능 <span>3</span></a></nav>",
+      "css": ".ds-kws{display:flex;flex-wrap:wrap;gap:.5rem} .ds-kw{display:inline-flex;align-items:center;gap:.375rem;min-height:2.5rem;padding:0 1rem;border-radius:999px;background:var(--surface);color:var(--text-3);font:500 .9375rem/1 var(--sans);text-decoration:none} .ds-kw span{color:var(--text-4);font-size:.8125rem;font-variant-numeric:tabular-nums} .ds-kw:hover{background:var(--surface-2);color:var(--text)} .ds-kw[aria-current=\"page\"]{background:var(--accent-tint);color:var(--accent-ink);font-weight:700} .ds-kw[aria-current=\"page\"] span{color:var(--accent-ink)} .ds-kw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Tool-News Panel",
       "kind": "card",
-      "refersTo": "entry-title",
-      "description": "A hairline row: green places line (placement pending), serif title that greys when visited, and a meta line with dot-separated thread links.",
-      "html": "<ul class=\"ds-entries\"><li class=\"ds-entry\"><span class=\"ds-places\">3곳에서 화제</span><a class=\"ds-entry-title\" href=\"#\">React Compiler가 실제 코드에서 바꾸는 것</a><p class=\"ds-entry-meta\"><span>example.dev</span><a class=\"ds-thread\" href=\"#\">Hacker News</a><a class=\"ds-thread\" href=\"#\">GeekNews</a></p></li></ul>",
-      "css": ".ds-entries{list-style:none;margin:0;padding:0} .ds-entry{padding-block:1.375rem;border-bottom:1px solid var(--line)} .ds-places{display:block;margin-bottom:.375rem;color:var(--accent);font:700 .8125rem/1.4 var(--sans);letter-spacing:.02em} .ds-entry-title{display:block;color:var(--text);font:700 1.3125rem/1.45 var(--serif);letter-spacing:-.01em;text-decoration:none;text-underline-offset:.22em} .ds-entry-title:hover{text-decoration-line:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1.5px} .ds-entry-title:visited{color:var(--text-3)} .ds-entry-title:focus-visible,.ds-thread:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px} .ds-entry-meta{display:flex;flex-wrap:wrap;align-items:baseline;margin:.5rem 0 0;color:var(--text-4);font:400 .9375rem/1.6 var(--sans)} .ds-thread{white-space:nowrap;color:var(--text-3);text-decoration:none} .ds-thread::before{content:\"·\";margin-inline:.4375rem;color:var(--text-4)} .ds-thread:hover{color:var(--text);text-decoration:underline}"
+      "refersTo": "grey-panel",
+      "description": "A 20px Toss Grey panel grouping tool news; rows divided by Panel Rule, meta right-aligned (stacked on phones), rest behind a fold.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">도구 소식</h2><ul class=\"ds-tools\"><li class=\"ds-tool\"><a href=\"#\"><b>TypeScript</b> Announcing TypeScript 7.1 RC</a><span class=\"ds-tool-meta\">12.05 · 블로그</span></li><li class=\"ds-tool\"><a href=\"#\"><b>Node.js</b> 26.14.0</a><span class=\"ds-tool-meta\">12.01 · 릴리스</span></li></ul><details class=\"ds-fold\"><summary><svg class=\"ds-chev\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg>7개 더</summary><p>…</p></details></section>",
+      "css": ".ds-panel{padding:1.25rem 1.5rem .75rem;border-radius:20px;background:var(--surface);color:var(--text)} .ds-panel-title{margin:0 0 .25rem;font:700 1.0625rem/1.4 var(--sans)} .ds-tools{list-style:none;margin:0;padding:0} .ds-tool{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem 1rem;padding-block:.6875rem} .ds-tool+.ds-tool{border-top:1px solid var(--line-2)} .ds-tool a{color:var(--text-2);font:400 .9375rem/1.5 var(--sans);text-decoration:none} .ds-tool a:hover{color:var(--text)} .ds-tool a:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-tool b{margin-right:.375rem;color:var(--text);font-weight:700} .ds-tool-meta{margin-left:auto;color:var(--text-4);font:400 .8125rem/1.5 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap} .ds-fold summary{display:inline-flex;align-items:center;gap:.375rem;min-height:2.75rem;color:var(--text-3);font:600 .9375rem/1.4 var(--sans);list-style:none;cursor:pointer} .ds-fold summary::-webkit-details-marker{display:none} .ds-fold summary:hover{color:var(--text)} .ds-fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-chev{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate 200ms cubic-bezier(.2,.8,.2,1)} .ds-fold[open] .ds-chev{rotate:90deg}"
     },
     {
-      "name": "Tool-News Row",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Plain hairline row: tool name and change on the left, right-aligned date and kind.",
-      "html": "<ul class=\"ds-tools\"><li class=\"ds-tool\"><a class=\"ds-tool-link\" href=\"#\"><span class=\"ds-tool-name\">Astro</span> 5.16.0 릴리스</a><span class=\"ds-tool-meta\">11.04 · 릴리스</span></li></ul>",
-      "css": ".ds-tools{list-style:none;margin:0;padding:0} .ds-tool{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem 1rem;padding-block:.6875rem;border-bottom:1px solid var(--line)} .ds-tool-link{color:var(--text-2);font:400 .9375rem/1.5 var(--sans);text-decoration:none} .ds-tool-link:hover{color:var(--text);text-decoration-line:underline;text-decoration-color:var(--line-2)} .ds-tool-link:visited .ds-tool-name{color:var(--text-3)} .ds-tool-link:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px} .ds-tool-name{margin-right:.375rem;color:var(--text);font-weight:700} .ds-tool-meta{margin-left:auto;color:var(--text-4);font:400 .8125rem/1.5 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}"
+      "name": "Day Heading and Feed Entry",
+      "kind": "card",
+      "refersTo": "feed-row",
+      "description": "Bold day heading with a count pill; each entry is one stretched link with a blue places pill, bold title, and raised thread links; grey rounded hover ground on pointer devices.",
+      "html": "<h2 class=\"ds-day\">12월 6일 (일) <span class=\"ds-count\">28개</span></h2><ol class=\"ds-entries\"><li class=\"ds-entry\"><span class=\"ds-places\">2곳에서 화제</span><a class=\"ds-entry-title\" href=\"#\">Why not rewrite ESLint in Rust?</a><p class=\"ds-meta\"><span>github.com</span><a class=\"ds-thread\" href=\"#\">Hacker News</a><a class=\"ds-thread\" href=\"#\">GeekNews</a></p></li></ol>",
+      "css": ".ds-day{display:flex;align-items:center;gap:.625rem;margin:0 0 .5rem;color:var(--text);font:700 1.375rem/1.35 var(--sans);letter-spacing:-.02em} .ds-count{display:inline-flex;align-items:center;min-height:1.625rem;padding:0 .625rem;border-radius:999px;background:var(--surface);color:var(--text-3);font:500 .8125rem/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums} .ds-entries{list-style:none;margin:0;padding:0} .ds-entry{position:relative;padding:1rem 1.25rem;border-radius:16px;color:var(--text)} @media (hover:hover){.ds-entry:hover{background:var(--surface)}} .ds-places{display:inline-flex;align-items:center;min-height:1.625rem;margin-bottom:.5rem;padding:0 .625rem;border-radius:999px;background:var(--accent-tint);color:var(--accent-ink);font:500 .8125rem/1 var(--sans)} .ds-entry-title{display:block;color:var(--text);font:700 1.1875rem/1.45 var(--sans);letter-spacing:-.02em;text-decoration:none} .ds-entry-title::after{content:\"\";position:absolute;inset:0;border-radius:inherit} .ds-entry-title:visited{color:var(--text-4)} .ds-entry-title:focus-visible,.ds-thread:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-meta{display:flex;flex-wrap:wrap;align-items:baseline;margin:.375rem 0 0;color:var(--text-4);font:400 .9375rem/1.5 var(--sans)} .ds-thread{position:relative;z-index:1;white-space:nowrap;color:var(--text-3);text-decoration:none} .ds-thread::before{content:\"·\";margin-inline:.4375rem;color:var(--text-4)} .ds-thread:hover{color:var(--text);text-decoration:underline}"
     },
     {
-      "name": "Fold",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Native disclosure set as a text toggle with a rotating stroked chevron.",
-      "html": "<details class=\"ds-fold\"><summary><svg class=\"ds-chev\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M4.5 2.5 8 6l-3.5 3.5\"/></svg>애매한 글 4개</summary><p>…</p></details>",
-      "css": ".ds-fold summary{display:inline-flex;align-items:center;gap:.375rem;min-height:2.75rem;color:var(--text-3);font:500 .9375rem/1.4 var(--sans);list-style:none;cursor:pointer} .ds-fold summary::-webkit-details-marker{display:none} .ds-fold summary:hover{color:var(--text)} .ds-fold summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px} .ds-chev{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate 200ms cubic-bezier(.2,.8,.2,1)} .ds-fold[open] .ds-chev{rotate:90deg}"
+      "name": "Wiki Card",
+      "kind": "card",
+      "refersTo": "wiki-card",
+      "description": "Recently edited document as a 20px grey card: keyword pill, bold title, three-line summary, date at the bottom; darkens on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-kw\">웹</span><strong class=\"ds-card-title\">CORS</strong><span class=\"ds-card-sum\">다른 출처의 응답을 브라우저가 스크립트에 넘겨도 되는지 서버가 헤더로 허락하는 규칙.</span><span class=\"ds-card-date\">12월 5일 고침</span></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:.625rem;max-width:16rem;padding:1.5rem;border-radius:20px;background:var(--surface);color:var(--text);text-decoration:none} .ds-card:hover{background:var(--surface-2)} .ds-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-card-kw{align-self:flex-start;display:inline-flex;align-items:center;min-height:1.625rem;padding:0 .625rem;border-radius:999px;background:var(--accent-tint);color:var(--accent-ink);font:500 .8125rem/1 var(--sans)} .ds-card-title{font:700 1.1875rem/1.4 var(--sans);letter-spacing:-.02em} .ds-card-sum{display:-webkit-box;overflow:hidden;color:var(--text-3);font:400 .9375rem/1.6 var(--sans);-webkit-box-orient:vertical;-webkit-line-clamp:3} .ds-card-date{margin-top:auto;color:var(--text-4);font:400 .8125rem/1.5 var(--sans)}"
     },
     {
-      "name": "Article Prose",
+      "name": "Wiki Prose",
       "kind": "custom",
       "refersTo": "code-block",
-      "description": "Serif reading column with green-underlined links, an ink-ruled quote, code on Proof Grey with 6px corners, and inline code that keeps its ground across line breaks.",
-      "html": "<div class=\"ds-prose\"><p>캐시를 <a href=\"#\">한 겹 더</a> 두면 <code>stale-while-revalidate</code>가 다시 살아난다.</p><blockquote><p>느린 건 네트워크가 아니라 순서였다.</p></blockquote><pre><code>const res = await fetch(url);</code></pre></div>",
-      "css": ".ds-prose{color:var(--text);font:400 1.1875rem/1.85 var(--serif)} .ds-prose p{margin:0 0 1.375rem} .ds-prose a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em} .ds-prose a:hover{color:var(--accent-ink)} .ds-prose a:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px} .ds-prose blockquote{margin:1.75rem 0;padding:.125rem 0 .125rem 1.25rem;border-left:1px solid var(--text);color:var(--text-2)} .ds-prose blockquote>:last-child{margin-bottom:0} .ds-prose pre{margin:1.75rem 0;padding:1.125rem 1.25rem;overflow-x:auto;border-radius:6px;background:var(--surface);font:400 .875rem/1.65 var(--mono)} .ds-prose :not(pre)>code{padding:.125em .375em;border-radius:4px;background:var(--surface);font-family:var(--mono);font-size:.82em;-webkit-box-decoration-break:clone;box-decoration-break:clone}"
+      "description": "Wiki body: blue wiki links, grey dashed missing links, the 요약 grey panel, 16px code blocks, 6px inline code, tables that hug their content.",
+      "html": "<div class=\"ds-prose\"><h2 class=\"ds-sum-h\">요약</h2><ul class=\"ds-sum\"><li>응답에 <code>Access-Control-Allow-Origin</code>이 있어야 읽을 수 있다.</li></ul><p><a class=\"ds-wl\" href=\"#\">동일 출처 정책</a>을 푸는 쪽은 서버다. <span class=\"ds-wl ds-missing\">프리플라이트</span>는 아직 문서가 없다.</p><pre><code>fetch(url, { mode: \"cors\" })</code></pre><table><tr><th>헤더</th><th>뜻</th></tr><tr><td>Vary</td><td>캐시 키</td></tr></table></div>",
+      "css": ".ds-prose{color:var(--text-2);font:400 1.0625rem/1.8 var(--sans)} .ds-prose p{margin:0 0 1.25rem} .ds-sum-h{margin:0 0 .625rem;color:var(--text);font:700 .9375rem/1.4 var(--sans)} .ds-sum{margin:0 0 1.5rem;padding:1.125rem 1.5rem 1.125rem 2.5rem;border-radius:20px;background:var(--surface)} .ds-wl{color:var(--accent);font-weight:500;text-decoration:none;text-underline-offset:.22em} a.ds-wl:hover{text-decoration-line:underline} a.ds-wl:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-wl.ds-missing{color:var(--text-4);font-weight:400;text-decoration:underline dashed var(--line-2);text-underline-offset:.3em;cursor:help} .ds-prose pre{margin:1.5rem 0;padding:1.125rem 1.25rem;overflow-x:auto;border-radius:16px;background:var(--surface);font:400 .875rem/1.65 var(--mono)} .ds-prose :not(pre)>code{padding:.125em .375em;border-radius:6px;background:var(--surface);color:var(--text);font-family:var(--mono);font-size:.88em;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-prose table{display:block;width:max-content;max-width:100%;overflow-x:auto;border:1px solid var(--line-2);border-radius:16px;border-collapse:separate;border-spacing:0;font-size:.9375rem;line-height:1.6} .ds-prose th,.ds-prose td{padding:.75rem 1rem;border-bottom:1px solid var(--line);text-align:left} .ds-prose tr:last-child td{border-bottom:0} .ds-prose th{background:var(--surface);color:var(--text-3);font-weight:500}"
     },
     {
-      "name": "Quiet Label",
-      "kind": "chip",
-      "refersTo": "quiet-label",
-      "description": "A plain inline text label for work periods, stage notes and back links; no ground, border or radius.",
-      "html": "<span class=\"ds-quiet\">2025.03 – 2025.06</span> <a class=\"ds-quiet\" href=\"#\">글 목록으로</a>",
-      "css": ".ds-quiet{color:var(--text-4);font:500 .8125rem/1.4 var(--sans);white-space:nowrap;text-decoration:none} a.ds-quiet{text-decoration-line:underline;text-decoration-color:var(--line-2);text-underline-offset:.22em} a.ds-quiet:hover{color:var(--text);text-decoration-color:currentColor} a.ds-quiet:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}"
+      "name": "Link Preview",
+      "kind": "custom",
+      "refersTo": "link-preview",
+      "description": "The only floating layer: 340px card after a 2000ms rest on a wiki link; hairline outline, soft shadow, raised to Pressed Grey in dark; 150ms entrance.",
+      "html": "<div class=\"ds-preview\" role=\"tooltip\"><span class=\"ds-preview-kw\">웹</span><strong class=\"ds-preview-title\">CORS</strong><span>다른 출처의 응답을 브라우저가 스크립트에 넘겨도 되는지 서버가 헤더로 허락하는 규칙.</span><a class=\"ds-preview-open\" href=\"#\">문서 열기 →</a></div>",
+      "css": ".ds-preview{display:flex;flex-direction:column;gap:.5rem;width:min(21.25rem,calc(100% - 2rem));padding:1.125rem 1.25rem;border:1px solid var(--line-2);border-radius:16px;background:var(--bg);box-shadow:var(--shadow, 0 10px 30px rgba(25,31,40,.14));color:var(--text-3);font:400 .875rem/1.6 var(--sans);transition:opacity 150ms cubic-bezier(.2,.8,.2,1),translate 150ms cubic-bezier(.2,.8,.2,1)} @media (prefers-color-scheme:dark){.ds-preview{background:var(--surface-2)}} @starting-style{.ds-preview{opacity:0;translate:0 4px}} .ds-preview-kw{align-self:flex-start;display:inline-flex;align-items:center;min-height:1.625rem;padding:0 .625rem;border-radius:999px;background:var(--accent-tint);color:var(--accent-ink);font:500 .8125rem/1 var(--sans)} .ds-preview-title{color:var(--text);font-size:1.0625rem;font-weight:700} .ds-preview-open{color:var(--accent);font-size:.8125rem;font-weight:500;text-decoration:none} .ds-preview-open:hover{text-decoration-line:underline} .ds-preview-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
     },
     {
-      "name": "Stat Tile and Bar",
+      "name": "Stat Tile and Data Bar",
       "kind": "custom",
       "refersTo": "stat-tile",
-      "description": "Hairline-topped tile with a serif tabular figure, and a green data bar on a grey track.",
-      "html": "<dl class=\"ds-tile\"><dt>통과한 글</dt><dd class=\"ds-tile-value\">128</dd><dd class=\"ds-tile-sub\">전체의 28%</dd></dl><div class=\"ds-track\"><div class=\"ds-fill\" style=\"width:62%\"></div></div>",
-      "css": ".ds-tile{display:grid;gap:.25rem;margin:0 0 1rem;padding-top:.875rem;border-top:1px solid var(--line);color:var(--text)} .ds-tile dt{color:var(--text-3);font:600 .875rem/1.4 var(--sans)} .ds-tile dd{margin:0} .ds-tile-value{font:700 2rem/1.15 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums} .ds-tile-sub{color:var(--text-3);font:400 .8125rem/1.5 var(--sans);font-variant-numeric:tabular-nums} .ds-track{height:.625rem;border-radius:2px;background:var(--surface-2);overflow:hidden} .ds-fill{height:100%;border-radius:2px;background:var(--accent)}"
+      "description": "Grey 20px tile with a bold tabular figure; data bars are fully round blue fills on a grey track.",
+      "html": "<dl class=\"ds-tile\"><dt>통과</dt><dd class=\"ds-tile-value\">1344</dd><dd class=\"ds-tile-sub\">37%</dd></dl><div class=\"ds-row\"><div class=\"ds-row-head\"><span>12월 6일</span><span>28 / 59 · 47%</span></div><div class=\"ds-track\"><div class=\"ds-fill\" style=\"width:47%\"></div></div></div>",
+      "css": ".ds-tile{display:grid;gap:.25rem;max-width:12rem;margin:0 0 1rem;padding:1.25rem 1.375rem;border-radius:20px;background:var(--surface);color:var(--text)} .ds-tile dt{color:var(--text-3);font:600 .875rem/1.4 var(--sans)} .ds-tile dd{margin:0} .ds-tile-value{font:700 2rem/1.15 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-tile-sub{color:var(--text-3);font:400 .8125rem/1.5 var(--sans);font-variant-numeric:tabular-nums} .ds-row{display:grid;gap:.375rem;color:var(--text);font:400 .9375rem/1.5 var(--sans)} .ds-row-head{display:flex;justify-content:space-between;gap:.75rem} .ds-row-head span:first-child{font-weight:600} .ds-row-head span:last-child{color:var(--text-2);font-variant-numeric:tabular-nums} .ds-track{height:.625rem;border-radius:999px;background:var(--surface);overflow:hidden} .ds-fill{height:100%;border-radius:999px;background:var(--accent)}"
     }
   ],
   "narrative": {
-    "northStar": "The Newsletter Front Page",
-    "overview": "Readery is set like a reader's own publication: one centred masthead, one reading column, titles set as headlines in a Korean serif, and nothing else on the page asking for attention. The owner chose this world on 2026-11-26 (mockup A, \"Substack 결\") to replace the ivory-and-clay look, which read as AI-made. The page is white paper with near-black ink. Grey hairlines separate rows, and a full-ink rule sits under each section heading. One deep green appears only where it explains something.\n\nDensity is a newspaper's, not a dashboard's. Rows are separated by space and a hairline, never by boxes. Lists of names are set as running text, and folded content waits behind a plain text toggle with a small chevron. Every colour role has a dark twin, and the system colour scheme picks between them. No theme switch exists.\n\nThe owner refused tinted grounds, pills, rounded panels and side columns, and those refusals bind every surface.",
+    "northStar": "The Calm Product Feed",
+    "overview": "**Creative North Star: \"The Calm Product Feed\"**\n\nReadery is laid out like a well-made product app, not a publication. A plain header carries the wordmark on the left and three pills on the right. Below it, one column holds bold sans headlines, grey rounded panels and rows that light up grey under the pointer. The owner pinned this Toss-like world on 2026-12-03 for the whole site (\"사이트 전체\"), starting from the wiki mockup \"Readery 위키 — 토스 결\". It replaced the Substack front page of 2026-11-26, and the posts section was retired for a wiki in the same change. The page is white with cool, slightly blue greys. One blue marks what is a link, a keyword, or the reason an item is here.\n\nDensity is an app feed's: generous rows, rounded grey grounds for grouping, and fully round pills for counts, keywords and status. Grouping comes from a tonal step (white, then grey panel, then a darker grey on hover), not from lines or shadows. The only floating layer is the wiki hover card, and it is the only element with a shadow. Every colour role has a dark twin, and the system colour scheme picks between them. No theme switch exists.\n\nThe owner refused a serif, newsletter chrome built from ruled headings, a side column and decorative imagery. Those refusals bind every surface.",
     "keyCharacteristics": [
-      "White ground, near-black ink, neutral greys; no warm or tinted paper.",
-      "Noto Serif KR for the wordmark, headings, item titles, article prose and stat figures; Pretendard for all interface text.",
-      "Hairline rows and full-ink heading rules instead of cards, panels or shadows.",
-      "A single 45rem column on every page; articles narrow to 42.5rem.",
-      "One deep green, used sparingly.",
-      "Light and dark twins for every role, chosen by the system."
+      "White ground, cool blue-greys, one blue; dark twins chosen by the system.",
+      "Pretendard for everything, bold and tightly tracked in headings; mono only inside code.",
+      "Rounded grey panels (20px) and rounded hover rows (16px) for grouping; pills fully round.",
+      "A single 45rem column on every page, under a 64rem header.",
+      "Flat at rest; one soft shadow, only on the floating link preview.",
+      "Every text colour holds 4.5:1 on both white and the grey surface."
     ],
     "rules": [
       {
-        "name": "The One Green Rule",
-        "body": "Green appears only for \"N곳에서 화제\", link underlines inside article prose, and data marks (bars, histogram bins, figure highlights), plus the focus outline and selection tint as interaction states. It is never a heading colour, a button fill, a background panel or decoration.",
+        "name": "The One Blue Rule",
+        "body": "Blue means \"this is a link, a keyword, or why this is here\", plus data marks, focus and selection. It is never a heading colour, a panel fill, a button slab or decoration. A blue ground only appears as the pale Blue Wash under a pill or chip.",
         "section": "colors"
       },
       {
-        "name": "The White Ground Rule",
-        "body": "The page ground is pure white (#141414 in dark). Grey fills are reserved for code, data tracks and the area behind a cover; a section, card or callout never gets a tinted ground.",
+        "name": "The Grey-Safe Rule",
+        "body": "Any colour used for text must reach 4.5:1 on Toss Grey as well as on White, because most text eventually sits inside a grey panel. That is why the accent and Ink 4 sit darker than their Toss originals. New text colours are checked against the grey, not just against the page.",
         "section": "colors"
       },
       {
@@ -377,64 +437,75 @@
         "section": "colors"
       },
       {
-        "name": "The Two Voices Rule",
-        "body": "Serif is for what is read (wordmark, headings, titles, article prose, stat figures); Pretendard is for what is operated or annotated (tabs, meta, counts, captions, tables, toggles). Mono appears only inside code. A third face is never introduced.",
+        "name": "The One Face Rule",
+        "body": "Pretendard is the only face. Mono appears only inside code, and a serif never returns, not even for the wordmark or long prose.",
         "section": "typography"
       },
       {
         "name": "The Tabular Figures Rule",
-        "body": "Dates, counts, stat values and data labels use tabular numerals so columns of figures do not jitter.",
+        "body": "Stamps, dates, counts, stat values and data labels use tabular numerals so columns of figures do not jitter.",
         "section": "typography"
       },
       {
         "name": "The One Column Rule",
-        "body": "Everything sits in one reading column at every width. Wider screens get more margin, not more columns.",
+        "body": "Everything sits in one 45rem column at every width. Wider screens get more margin, not more columns.",
         "section": "layout"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Rows are separated by a 1px hairline and space, never by boxes, shadows or alternating fills.",
+        "name": "The Bleed Row Rule",
+        "body": "A row that lights up on hover pulls out by its own padding (1.25rem) so its grey ground frames the text without shifting it out of line.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tonal Step Rule",
+        "body": "Depth at rest is a change of grey, never a shadow. A shadow means the element floats above the page and will go away.",
         "section": "elevation"
       },
       {
-        "name": "The Ink Rule Rule",
-        "body": "A section heading stands on a 1px rule in full ink. The same ink line marks a table header and the left edge of a blockquote. Nothing else gets a full-ink line.",
+        "name": "The Raised-In-Dark Rule",
+        "body": "Anything that floats also changes its ground in dark mode (to Pressed Grey), because the shadow alone disappears on a dark page.",
         "section": "elevation"
       },
       {
-        "name": "The Square Corner Rule",
-        "body": "Anything that frames content has square corners. Only code grounds (6px and 4px) and data bars (2px) round, and they stay small.",
+        "name": "The Full Round Rule",
+        "body": "Anything label-sized or navigational is fully round: nav items, pills, chips, keyword pills, count pills and data bars. Nothing small gets a 4 to 8px \"almost pill\".",
         "section": "shapes"
       },
       {
-        "name": "The Greyed Title Rule",
-        "body": "The read state is the title turning Ink 3 through :visited and nothing else. There is no 읽음 label, badge or icon, because a hidden ground-coloured label shows as a ghost in dark mode.",
+        "name": "The Whole-Row Rule",
+        "body": "A row that stands for one thing is one link, stretched over the row. Secondary links inside it are raised above the stretch, never nested.",
         "section": "components"
       },
       {
-        "name": "The Running Text Rule",
-        "body": "Sources, threads, kinds and word lists are written as text separated by middle dots, never as chips, tags or pills.",
+        "name": "The Greyed Title Rule",
+        "body": "The read state is the title turning Ink 4 through :visited and nothing else. There is no 읽음 label, badge or icon.",
+        "section": "components"
+      },
+      {
+        "name": "The Two-Second Rule",
+        "body": "Previews never open on a pass-by. They wait for a 2000ms rest, open on keyboard focus as well as pointer, and never open on touch.",
         "section": "components"
       }
     ],
     "dos": [
-      "**Do** keep every page in the single 45rem column (42.5rem for the article) with the page edge of 1.25rem on phones and 2rem from 48rem.",
-      "**Do** set section headings in Noto Serif KR 700 over a 1px full-ink rule, with any count in Pretendard 15px Ink 4 on the right.",
-      "**Do** separate rows with a 1px hairline and vertical padding, not containers.",
-      "**Do** reference colour roles (text, line, accent and so on) so every element gets its dark twin automatically.",
-      "**Do** mark read items only by greying the title through :visited.",
-      "**Do** write sources, threads and tags as middle-dot-separated text links.",
-      "**Do** keep fold toggles, tabs and other tap targets at least 44px tall."
+      "**Do** keep every page in the single 45rem column, with the page edge of 1.25rem on phones and 2rem from 48rem.",
+      "**Do** group with a Toss Grey panel at 20px corners, and divide rows inside it with Panel Rule.",
+      "**Do** make label-sized and navigational elements fully round (999px).",
+      "**Do** check every text colour against Toss Grey as well as White (4.5:1 minimum), as Signal Blue (4.85:1) and Ink 4 (4.78:1) do.",
+      "**Do** reference colour roles so every element gets its dark twin automatically, and give anything floating a Pressed Grey ground in dark.",
+      "**Do** make a row that stands for one thing a single stretched link, with secondary links raised above it.",
+      "**Do** gate hover grounds on pointer devices with `(hover: hover)`, as the feed entry does.",
+      "**Do** mark read items only by greying the title to Ink 4 through :visited.",
+      "**Do** keep fold toggles and other primary tap targets at least 44px tall."
     ],
     "donts": [
-      "**Don't** tint the page ground or give a section, card or callout a coloured or grey background; grey fills are for code and data tracks only.",
-      "**Don't** use pills, chips or badges with a fill, border or radius, including for status or read state.",
-      "**Don't** wrap content in rounded panels or cards; frames are square and usually just a hairline.",
+      "**Don't** use a serif anywhere, including the wordmark and long prose.",
+      "**Don't** stand headings on full-ink rules or build newsletter chrome from lines; group with grey, not rules.",
+      "**Don't** use blue for headings, panel fills or decoration; a blue ground is only Blue Wash under a pill or chip.",
+      "**Don't** put a shadow on anything that does not float above the page.",
       "**Don't** add a side column, sidebar or second content column at any width.",
-      "**Don't** use green for headings, buttons, fills or decoration; it belongs to \"N곳에서 화제\", prose link underlines and data marks.",
-      "**Don't** add box shadows to interface elements.",
-      "**Don't** add a third typeface or set interface chrome in the serif.",
-      "**Don't** bring back the retired ivory ground (#faf9f5), clay accent (#d97757) or warm-paper palette."
+      "**Don't** add decorative imagery; the only pictures are figures that explain a wiki document.",
+      "**Don't** bring back the retired Substack palette (deep green #2f5d50, warm proof greys) or the earlier ivory-and-clay look (#faf9f5, #d97757)."
     ]
   }
 }
