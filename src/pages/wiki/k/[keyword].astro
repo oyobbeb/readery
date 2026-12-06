@@ -1,0 +1,17 @@
+---
+// One page per keyword, so a keyword view is a plain link that works without scripts.
+import { getCollection } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import WikiIndex from "../../../components/WikiIndex.astro";
+
+export async function getStaticPaths() {
+  const keywords = new Set((await getCollection("wiki")).flatMap((d) => d.data.keywords));
+  return [...keywords].map((keyword) => ({ params: { keyword } }));
+}
+
+const { keyword } = Astro.params;
+---
+
+<Base title={`${keyword} — 위키 — Readery`} description={`「${keyword}」 키워드가 붙은 위키 문서`}>
+  <WikiIndex keyword={keyword} />
+</Base>

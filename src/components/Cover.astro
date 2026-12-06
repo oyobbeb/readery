@@ -1,9 +1,0 @@
----
-// A post's generated cover (src/cover.ts), inline so it needs no image request. `id` must be unique on the page.
-import { coverSvg } from "../cover.ts";
-
-type Props = { slug: string; id?: string; class?: string };
-const { slug, id = slug, class: className } = Astro.props;
----
-
-<span class:list={["cover", className]} set:html={coverSvg(slug, { id })} />

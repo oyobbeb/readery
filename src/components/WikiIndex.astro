@@ -1,0 +1,135 @@
+---
+// The wiki's table of contents: keywords as pills (each its own page, so a keyword view is a plain link), the three
+// most recently edited documents as cards, then every document. Newest edit first.
+import { getCollection } from "astro:content";
+import { dayLabel } from "../wiki.ts";
+
+type Props = { keyword?: string };
+const { keyword } = Astro.props;
+
+const all = (await getCollection("wiki")).sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.data.title.localeCompare(b.data.title, "ko"));
+const counts = new Map<string, number>();
+for (const d of all) for (const k of d.data.keywords) counts.set(k, (counts.get(k) ?? 0) + 1);
+const keywords = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+const docs = keyword ? all.filter((d) => d.data.keywords.includes(keyword)) : all;
+const recent = keyword ? [] : all.slice(0, 3);
+const by = (who?: string) => (who === "claude" ? "Claude" : who);
+---
+
+<main class="wrap column wiki-index">
+  <header class="wi-head">
+    <h1 class="wi-title">{keyword ?? "위키"}</h1>
+    <p class="wi-lede">
+      {keyword ? `「${keyword}」 키워드가 붙은 문서예요.` : "읽고 겪으며 알게 된 것을 개념마다 한 문서로 정리해요. 다 쓴 글이 아니라 계속 고쳐 쓰는 문서예요."}
+    </p>
+  </header>
+
+  {all.length > 0 && (
+    <nav class="kw-row" aria-label="키워드">
+      <a class="kw" href="/wiki/" aria-current={keyword ? undefined : "page"}>전체 <span>{all.length}</span></a>
+      {keywords.map(([k, n]) => (
+        <a class="kw" href={`/wiki/k/${encodeURIComponent(k)}/`} aria-current={k === keyword ? "page" : undefined}>{k} <span>{n}</span></a>
+      ))}
+    </nav>
+  )}
+
+  {recent.length > 0 && (
+    <section class="recent" aria-labelledby="recent-title">
+      <h2 class="wi-h2" id="recent-title">최근 고친 문서</h2>
+      <div class="cards">
+        {recent.map((d) => (
+          <a class="card" href={`/wiki/${d.id}/`}>
+            {d.data.keywords[0] && <span class="pill blue">{d.data.keywords[0]}</span>}
+            <strong class="card-title">{d.data.title}</strong>
+            <span class="card-sum">{d.data.summary}</span>
+            <span class="card-date">{dayLabel(d.data.updated)} 고침</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="docs-title">
+    <h2 class="wi-h2 list-head" id="docs-title">{keyword ? "문서" : "전체 문서"} <span>{docs.length}개</span></h2>
+    {docs.length > 0 ? (
+      <ol class="doc-list">
+        {docs.map((d) => (
+          <li>
+            <a class="doc-row" href={`/wiki/${d.id}/`}>
+              <span class="doc-top">
+                <strong class="doc-title">{d.data.title}</strong>
+                {d.data.draftedBy && <span class="pill">초안 {by(d.data.draftedBy)}</span>}
+              </span>
+              <span class="doc-sum">{d.data.summary}</span>
+              <span class="doc-meta">
+                {d.data.keywords.map((k) => <span class="pill blue">{k}</span>)}
+                <span class="doc-date">{dayLabel(d.data.updated)} 고침</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="wi-empty">아직 공개한 문서가 없어요.</p>
+    )}
+  </section>
+</main>
+
+<style>
+  .wiki-index { display: grid; gap: 2.5rem; padding-top: 3rem; padding-bottom: max(5rem, env(safe-area-inset-bottom)); }
+  .wi-head { display: grid; gap: 0.75rem; }
+  .wi-title { margin: 0; font: 700 var(--fs-32)/1.25 var(--sans); letter-spacing: -0.03em; }
+  .wi-lede { margin: 0; color: var(--text-3); font-size: var(--fs-17); line-height: 1.65; text-wrap: pretty; }
+  @media (min-width: 48rem) {
+    .wi-lede { font-size: var(--fs-19); }
+  }
+
+  .kw-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .kw {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-3);
+    font: 500 var(--fs-15)/1 var(--sans);
+  }
+  .kw span { color: var(--text-4); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .kw:hover { background: var(--surface-2); color: var(--text); }
+  .kw[aria-current="page"] { background: var(--accent-tint); color: var(--accent-ink); font-weight: 700; }
+  .kw[aria-current="page"] span { color: var(--accent-ink); }
+
+  .wi-h2 { margin: 0 0 1rem; font: 700 var(--fs-22)/1.35 var(--sans); letter-spacing: -0.02em; }
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .list-head span { color: var(--text-4); font-size: var(--fs-15); font-weight: 500; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+  .card { display: flex; flex-direction: column; gap: 0.625rem; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--surface); }
+  @media (hover: hover) {
+    .card:hover { background: var(--surface-2); }
+    .doc-row:hover { background: var(--surface); }
+  }
+  .card .pill { align-self: flex-start; }
+  .card-title { font: 700 var(--fs-19)/1.4 var(--sans); letter-spacing: -0.02em; }
+  .card-sum {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-3);
+    font-size: var(--fs-15);
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .card-date { margin-top: auto; color: var(--text-4); font-size: var(--fs-13); }
+
+  .doc-list { list-style: none; margin: 0 -1.25rem; padding: 0; }
+  .doc-row { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.125rem 1.25rem; border-radius: var(--radius); }
+  .doc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; }
+  .doc-title { font: 700 var(--fs-19)/1.4 var(--sans); letter-spacing: -0.02em; }
+  .doc-sum { color: var(--text-3); font-size: var(--fs-15); line-height: 1.6; text-wrap: pretty; }
+  .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+  .doc-date { margin-left: auto; color: var(--text-4); font-size: var(--fs-13); white-space: nowrap; }
+  .wi-empty { margin: 0; color: var(--text-3); font-size: var(--fs-15); }
+</style>

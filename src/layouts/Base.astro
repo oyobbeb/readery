@@ -1,13 +1,14 @@
 ---
-// The frame every page shares: head, the faces, design tokens, and the masthead (wordmark, an optional tagline, three
-// sections). Pages put their own rules in their own <style>.
+// The frame every page shares: head, the face, design tokens, the site header (wordmark + three sections) and the
+// wiki link preview. Pages put their own rules in their own <style>.
 import "../assets/fonts/pretendard/pretendard.css";
+import LinkPreview from "../components/LinkPreview.astro";
 
 type Props = { title: string; description: string };
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 const home = path === "/";
-const inPosts = path.startsWith("/posts");
+const inWiki = path.startsWith("/wiki");
 const inTaste = path.startsWith("/me");
 ---
 
@@ -18,81 +19,77 @@ const inTaste = path.startsWith("/me");
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#17171c" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" />
   </head>
   <body>
-    <header class:list={["masthead", { "masthead-home": home }]}>
-      <div class="wrap mast">
-        {home ? <h1 class="wordmark">readery</h1> : <p class="wordmark"><a href="/">readery</a></p>}
-        <slot name="tagline" />
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="wordmark" href="/">readery</a>
         <nav class="sections" aria-label="사이트">
           <a href="/" aria-current={home ? "page" : undefined}>목록</a>
-          <a href="/posts/" aria-current={inPosts ? "page" : undefined}>글</a>
+          <a href="/wiki/" aria-current={inWiki ? "page" : undefined}>위키</a>
           <a href="/me/" aria-current={inTaste ? "page" : undefined}>취향</a>
         </nav>
       </div>
     </header>
     <slot />
+    <LinkPreview />
   </body>
 </html>
 
 <style is:global>
   /*
-    A newsletter's page: white ground, near-black ink, neutral greys and hairlines. One deep green marks why an item
-    is here and underlines links. Serif for headlines and article prose, Pretendard for everything else.
+    A Toss-like product page: white ground, cool greys, one blue. Bold sans headings, rounded grey panels and pills.
     Every role has a dark twin; the system scheme picks.
   */
   :root {
     --bg: #ffffff;
-    --surface: #f6f6f4;
-    --surface-2: #ececea;
-    --line: #e6e6e6;
-    --line-2: #cfcfcf;
-    --text: #1c1c1c;
-    --text-2: #3a3a3a;
-    --text-3: #5c5c5c;
-    --text-4: #6e6e6e;
-    --accent: #2f5d50; /* figures inside posts draw their highlights with var(--accent) */
-    --accent-tint: #e3eee9;
-    --accent-ink: #244a40;
+    --surface: #f2f4f6;
+    --surface-2: #e5e8eb;
+    --line: #f2f4f6;
+    --line-2: #e5e8eb;
+    --text: #191f28;
+    --text-2: #333d4b;
+    --text-3: #4e5968;
+    --text-4: #626d7a; /* Toss grey600 nudged darker: 4.5:1 on --surface too */
+    --accent: #2563df; /* figures inside documents draw their highlights with var(--accent); 4.5:1 on --surface and the tint */
+    --accent-tint: #e8f0fe;
+    --accent-ink: #1b55c9;
+    --shadow: 0 10px 30px rgba(25, 31, 40, 0.14);
 
     --fs-13: 0.8125rem;
     --fs-15: 0.9375rem;
     --fs-17: 1.0625rem;
     --fs-19: 1.1875rem;
-    --fs-20: 1.25rem;
-    --fs-21: 1.3125rem;
-    --fs-24: 1.5rem;
+    --fs-22: 1.375rem;
     --fs-26: 1.625rem;
     --fs-32: 2rem;
-    --fs-42: 2.625rem;
+    --fs-38: 2.375rem;
 
-    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, serif;
     --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Pretendard Variable", monospace;
-    --radius: 6px;
+    --radius: 16px;
+    --radius-lg: 20px;
     --column: 45rem;
     --edge: 1.25rem;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141414;
-      --surface: #1e1e1e;
-      --surface-2: #2a2a2a;
-      --line: #2a2a2a;
-      --line-2: #3d3d3d;
-      --text: #ececec;
-      --text-2: #d4d4d4;
-      --text-3: #a9a9a9;
-      --text-4: #949494;
-      --accent: #8cc4b2;
-      --accent-tint: #1d302a;
-      --accent-ink: #a8d6c7;
+      --bg: #17171c;
+      --surface: #202027;
+      --surface-2: #2c2c35;
+      --line: #26262d;
+      --line-2: #34343d;
+      --text: #f9fafb;
+      --text-2: #e5e8eb;
+      --text-3: #b0b8c1;
+      --text-4: #8b95a1;
+      --accent: #5b9bff;
+      --accent-tint: #1d2a44;
+      --accent-ink: #8dbaff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       color-scheme: dark;
     }
   }
@@ -119,7 +116,7 @@ const inTaste = path.startsWith("/me");
   }
   ::selection { background: var(--accent-tint); color: var(--text); }
   a { color: inherit; text-decoration: none; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   code { font-family: var(--mono); font-size: 0.88em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -131,40 +128,41 @@ const inTaste = path.startsWith("/me");
   /* The reading column every page but 취향 uses. */
   .column { max-width: calc(var(--column) + 2 * var(--edge)); }
 
-  /* Masthead: the wordmark centred, an optional tagline, then the sections as tabs over one hairline. */
-  .masthead { border-bottom: 1px solid var(--line); }
-  .mast {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.375rem;
-    padding-top: max(1.25rem, env(safe-area-inset-top));
-    text-align: center;
-  }
-  .masthead-home .mast { gap: 0.5rem; padding-top: max(2.25rem, env(safe-area-inset-top)); }
-  .wordmark { margin: 0; font: 700 var(--fs-24)/1.15 var(--serif); letter-spacing: -0.02em; }
-  .masthead-home .wordmark { font-size: var(--fs-32); }
-  @media (min-width: 48rem) {
-    .masthead-home .wordmark { font-size: 2.25rem; }
-  }
-  .tagline { margin: 0; color: var(--text-3); font-size: var(--fs-15); line-height: 1.5; text-wrap: balance; font-variant-numeric: tabular-nums; }
-  .sections { display: flex; justify-content: center; gap: 2rem; margin-top: 0.25rem; }
+  /* Header: the wordmark on the left, the sections as pills on the right. */
+  .site-head { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 4rem; }
+  .wordmark { font: 800 1.25rem/1 var(--sans); letter-spacing: -0.03em; }
+  .sections { display: flex; gap: 0.25rem; }
   .sections a {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    border-bottom: 2px solid transparent;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 999px;
     color: var(--text-3);
     font: 500 var(--fs-15)/1 var(--sans);
   }
-  .sections a:hover { color: var(--text); }
-  .sections a[aria-current="page"] { border-bottom-color: var(--text); color: var(--text); }
+  .sections a:hover { background: var(--surface); color: var(--text); }
+  .sections a[aria-current="page"] { background: var(--surface); color: var(--text); font-weight: 700; }
 
-  /* A quiet inline label: work periods, back links. */
-  .pill { color: var(--text-4); font: 500 var(--fs-13)/1.4 var(--sans); white-space: nowrap; }
-  a.pill { text-decoration-line: underline; text-decoration-color: var(--line-2); }
-  a.pill:hover { color: var(--text); text-decoration-color: currentColor; }
+  /* Small rounded labels. Blue marks a keyword or why something is here; grey is everything else. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: 0 0.625rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-3);
+    font: 500 var(--fs-13)/1 var(--sans);
+    white-space: nowrap;
+  }
+  a.pill:hover { background: var(--surface-2); color: var(--text); }
+  .pill.blue { background: var(--accent-tint); color: var(--accent-ink); }
+  a.pill.blue:hover { background: var(--accent-tint); color: var(--accent); }
 
-  .cover { display: block; overflow: hidden; background: var(--surface); }
-  .cover svg { display: block; width: 100%; height: 100%; }
+  /* Wiki links anywhere: blue, and a missing target stays grey with a dashed underline. */
+  .wikilink { color: var(--accent); font-weight: 500; }
+  a.wikilink:hover { text-decoration-line: underline; }
+  .wikilink.missing { color: var(--text-4); font-weight: 400; text-decoration: underline dashed var(--line-2); text-underline-offset: 0.3em; cursor: help; }
 </style>

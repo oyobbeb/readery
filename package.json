@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "collect": "node --env-file-if-exists=.env scripts/collect.ts",
     "judge": "node --env-file-if-exists=.env scripts/judge.ts",
-    "post": "node --env-file-if-exists=.env scripts/post.ts",
+    "wiki": "node --env-file-if-exists=.env scripts/wiki.ts",
     "profile": "node --env-file-if-exists=.env scripts/profile.ts",
     "test": "node --test scripts/lib/*.test.ts src/*.test.ts",
     "pilot:sample": "node --env-file=.env scripts/pilot/sample.ts",

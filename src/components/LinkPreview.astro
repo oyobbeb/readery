@@ -1,0 +1,121 @@
+---
+// The hover card for wiki links: it opens only after the pointer (or keyboard focus) has rested on a link for two
+// seconds, so skimming past links never flashes cards. Moving onto the card keeps it open; Escape closes it.
+// Touch screens have no hover, so a tap simply follows the link. The card reads the link's data-* attributes,
+// which the build fills from the target document (src/wiki.ts), so nothing is fetched.
+---
+
+<div id="wiki-preview" class="preview" role="tooltip" hidden>
+  <span class="pill blue preview-kw" data-slot="keywords"></span>
+  <strong class="preview-title" data-slot="title"></strong>
+  <span class="preview-summary" data-slot="summary"></span>
+  <a class="preview-open" data-slot="open">문서 열기 →</a>
+</div>
+
+<script>
+  const card = document.getElementById("wiki-preview");
+  const DELAY = 2000;
+  if (card && matchMedia("(hover: hover)").matches) {
+    const slot = (name: string) => card.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+    let openTimer = 0;
+    let closeTimer = 0;
+    let current: HTMLElement | null = null;
+
+    const show = (link: HTMLElement) => {
+      const { title = "", summary = "", keywords = "" } = link.dataset;
+      slot("title").textContent = title;
+      slot("summary").textContent = summary;
+      slot("keywords").textContent = keywords;
+      slot("keywords").hidden = !keywords;
+      const open = slot("open") as HTMLAnchorElement;
+      const href = link.getAttribute("href");
+      open.hidden = !href;
+      if (href) open.href = href;
+      card.hidden = false;
+      const r = link.getBoundingClientRect();
+      const width = card.offsetWidth;
+      const left = Math.max(16, Math.min(r.left, innerWidth - width - 16));
+      const below = r.bottom + 8 + card.offsetHeight < innerHeight;
+      card.style.left = `${left + scrollX}px`;
+      card.style.top = `${(below ? r.bottom + 8 : r.top - 8 - card.offsetHeight) + scrollY}px`;
+      link.setAttribute("aria-describedby", "wiki-preview");
+      current = link;
+    };
+    const hide = () => {
+      card.hidden = true;
+      current?.removeAttribute("aria-describedby");
+      current = null;
+    };
+    const arm = (link: HTMLElement) => {
+      clearTimeout(closeTimer);
+      if (current === link) return;
+      if (current) hide();
+      clearTimeout(openTimer);
+      openTimer = window.setTimeout(() => show(link), DELAY);
+    };
+    const disarm = () => {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(hide, 180);
+    };
+    const linkOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>(".wikilink") : null);
+
+    document.addEventListener("pointerover", (e) => {
+      const link = linkOf(e.target);
+      if (link) arm(link);
+      else if (e.target instanceof Node && card.contains(e.target)) clearTimeout(closeTimer);
+    });
+    document.addEventListener("pointerout", (e) => {
+      const from = linkOf(e.target) ?? (e.target instanceof Node && card.contains(e.target) ? card : null);
+      if (from && !(e.relatedTarget instanceof Node && from.contains(e.relatedTarget))) disarm();
+    });
+    document.addEventListener("focusin", (e) => {
+      const link = linkOf(e.target);
+      if (link) arm(link);
+    });
+    document.addEventListener("focusout", (e) => {
+      if (linkOf(e.target)) disarm();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        clearTimeout(openTimer);
+        hide();
+      }
+    });
+  }
+</script>
+
+<style>
+  .preview {
+    position: absolute;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(21.25rem, calc(100vw - 2rem));
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    color: var(--text-3);
+    font: 400 0.875rem/1.6 var(--sans);
+  }
+  /* Raised above the page in dark mode too, where a shadow alone does not show. */
+  @media (prefers-color-scheme: dark) {
+    .preview { background: var(--surface-2); }
+  }
+  .preview[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .preview { transition: opacity 150ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 150ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @starting-style {
+      .preview { opacity: 0; translate: 0 4px; }
+    }
+  }
+  .preview-kw { align-self: flex-start; }
+  .preview-kw[hidden] { display: none; }
+  .preview-title { color: var(--text); font-size: var(--fs-17); font-weight: 700; }
+  .preview-open { color: var(--accent); font-size: var(--fs-13); font-weight: 500; }
+  .preview-open[hidden] { display: none; }
+  .preview-open:hover { text-decoration-line: underline; }
+</style>
