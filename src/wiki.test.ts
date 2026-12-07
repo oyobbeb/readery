@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { backlinks, index, linkify, list, toDoc } from "./wiki.ts";
+import { backlinks, diffLines, history, index, linkify, list, toDoc } from "./wiki.ts";
 
 const cors = toDoc("cors", { title: "CORS", aliases: "[Cross-Origin Resource Sharing, 교차 출처 리소스 공유]", keywords: "[웹, 보안]", summary: "응답을 읽어도 되는지 <서버>가 허락한다." }, "");
 const csp = toDoc("csp", { title: "CSP", summary: "페이지 주인이 묶는다." }, "");
@@ -34,4 +34,24 @@ test("backlinks list who points at a document, never the document itself", () =>
   ]);
   assert.deepEqual(to.get("cors"), [{ slug: "csp", title: "CSP" }, { slug: "http-cache", title: "HTTP 캐시" }]);
   assert.equal(to.get("csp"), undefined);
+});
+
+test("diffLines keeps changes with one line of context and folds the rest", () => {
+  const before = "제목\n\n하나\n둘\n셋\n넷\n다섯";
+  const after = "제목\n\n하나\n둘\n셋을 고침\n넷\n다섯\n여섯";
+  const d = diffLines(before, after);
+  assert.equal(d.added, 2);
+  assert.equal(d.removed, 1);
+  assert.deepEqual(d.lines.map((l) => `${l.op}${l.text}`), ["…", " 둘", "-셋", "+셋을 고침", " 넷", " 다섯", "+여섯"]);
+});
+
+test("history numbers versions from the first published one and notes title changes", () => {
+  const h = history([
+    { title: "CORS", body_md: "가", note: null, created_at: "2026-12-06T16:30:00Z" },
+    { title: "CORS 정책", body_md: "가\n나", note: "예시 추가", created_at: "2026-12-07T01:00:00Z" },
+  ]);
+  assert.deepEqual(h.map((r) => [r.n, r.date, r.note, r.title, r.added]), [
+    [1, "2026-12-07", "", undefined, 0],
+    [2, "2026-12-07", "예시 추가", "CORS → CORS 정책", 1],
+  ]);
 });

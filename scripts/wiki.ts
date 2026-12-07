@@ -1,9 +1,10 @@
 // The wiki, kept in D1 like a headless CMS: drafts and published documents both live there (the repo is public, so
 // nothing about a document goes through git). The site build reads the published rows.
 //   pnpm wiki init                 create the database (prints READERY_D1_ID for .env) and every table, wiki and store.ts's
-//   pnpm wiki push drafts/wiki/x.md   upsert a document from a file; slug = file name. Front matter: title, aliases,
-//                                        keywords, summary, created, updated, drafted_by. Status stays what it was;
-//                                        every change is kept as a revision
+//   pnpm wiki push drafts/wiki/x.md [-m 메모]   upsert a document from a file; slug = file name. Front matter: title,
+//                                        aliases, keywords, summary, created, updated, drafted_by. Status stays what it
+//                                        was; every change is kept as a revision, with the note when given. The site
+//                                        shows a published document's revisions from the one first published (/wiki/x/history/)
 //   pnpm wiki pull <slug> [dir] [--rev N]   write the document (or revision N) back to <dir>/<slug>.md (default drafts/wiki/)
 //   pnpm wiki history <slug>       list its revisions
 //   pnpm wiki list
@@ -16,7 +17,7 @@ import { parse, stringify } from "./lib/frontmatter.ts";
 import { SCHEMA as STORE_SCHEMA } from "./lib/store.ts";
 
 type Row = { slug: string; title: string; meta: string; status: "draft" | "published"; body_md: string; updated_at: string; published_at: string | null };
-type Revision = { id: number; slug: string; title: string; meta: string; body_md: string; created_at: string };
+type Revision = { id: number; slug: string; title: string; meta: string; body_md: string; note: string | null; created_at: string };
 
 const SCHEMA = [
   // meta: the rest of the front matter as JSON (aliases, keywords, summary, created, updated, drafted_by).
@@ -36,7 +37,8 @@ const SCHEMA = [
   title TEXT NOT NULL,
   meta TEXT NOT NULL,
   body_md TEXT NOT NULL,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  note TEXT -- what changed, in a line (push -m)
 )`,
   `CREATE INDEX IF NOT EXISTS wiki_revisions_slug ON wiki_revisions (slug, id)`,
 ];
@@ -48,6 +50,7 @@ const flag = (name: string) => {
   return i < 0 ? undefined : args.splice(i, 2)[1];
 };
 const rev = flag("--rev");
+const note = flag("-m") ?? null;
 const [cmd, arg, arg2] = args;
 const now = () => new Date().toISOString();
 const slugOk = (s: string) => /^[a-z0-9][a-z0-9-]*$/.test(s);
@@ -74,12 +77,12 @@ switch (cmd) {
     // Revision first, only when something differs from the latest one; then the document itself.
     const added = await query<{ id: number }>(
       env,
-      `INSERT INTO wiki_revisions (slug, title, meta, body_md, created_at)
-       SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (
+      `INSERT INTO wiki_revisions (slug, title, meta, body_md, note, created_at)
+       SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (
          SELECT 1 FROM wiki_revisions r WHERE r.id = (SELECT MAX(id) FROM wiki_revisions WHERE slug = ?)
            AND r.title = ? AND r.meta = ? AND r.body_md = ?)
        RETURNING id`,
-      [slug, title, meta, body, now(), slug, title, meta, body],
+      [slug, title, meta, body, note, now(), slug, title, meta, body],
     );
     await query(
       env,
@@ -110,10 +113,10 @@ switch (cmd) {
     if (!arg) throw new Error("history <slug>");
     const rows = await query<Revision & { size: number }>(
       env,
-      "SELECT id, created_at, title, length(body_md) AS size FROM wiki_revisions WHERE slug = ? ORDER BY id DESC",
+      "SELECT id, created_at, title, note, length(body_md) AS size FROM wiki_revisions WHERE slug = ? ORDER BY id DESC",
       [arg],
     );
-    for (const r of rows) console.log(`${String(r.id).padStart(4)} ${r.created_at.slice(0, 16)} ${String(r.size).padStart(6)}자  ${r.title}`);
+    for (const r of rows) console.log(`${String(r.id).padStart(4)} ${r.created_at.slice(0, 16)} ${String(r.size).padStart(6)}자  ${r.title}${r.note ? `  — ${r.note}` : ""}`);
     if (rows.length === 0) console.log("no revisions");
     break;
   }
@@ -138,5 +141,5 @@ switch (cmd) {
     break;
   }
   default:
-    console.log(`usage: wiki init | push <file.md> | pull <slug> [dir] [--rev N] | history <slug> | list | publish <slug> | unpublish <slug>${configured(env) ? "" : "\n(D1 is not configured: see scripts/lib/d1.ts)"}`);
+    console.log(`usage: wiki init | push <file.md> [-m 메모] | pull <slug> [dir] [--rev N] | history <slug> | list | publish <slug> | unpublish <slug>${configured(env) ? "" : "\n(D1 is not configured: see scripts/lib/d1.ts)"}`);
 }

@@ -23,7 +23,7 @@ pnpm pilot:eval   # 캐시된 판정으로 다시 채점한다. 관심사를 바
 
 ## 위키
 
-내 지식 저장소다. 개념마다 한 문서이고, 다 쓴 글이 아니라 계속 고쳐 쓴다. 문서끼리는 `[[제목]]` 또는 `[[제목|보이는 글]]`로 잇는다. 제목이나 별칭(aliases)으로 찾고, 없는 문서로 가는 링크는 회색으로 남는다. 빌드할 때 모든 문서를 한 번에 읽어 링크를 풀고, 문서마다 「이 문서를 가리키는 문서」를 만든다. 링크에 마우스를 2초 올리면 대상 문서의 요약이 뜬다.
+내 지식 저장소다. 개념마다 한 문서이고, 다 쓴 글이 아니라 계속 고쳐 쓴다. 문서끼리는 `[[제목]]` 또는 `[[제목|보이는 글]]`로 잇는다. 제목이나 별칭(aliases)으로 찾고, 없는 문서로 가는 링크는 회색으로 남는다. 빌드할 때 모든 문서를 한 번에 읽어 링크를 풀고, 문서마다 「이 문서를 가리키는 문서」를 만든다. 링크에 마우스를 2초 올리면 대상 문서의 요약이 뜬다. 올릴 때마다 판이 쌓이고, 공개 문서는 `/wiki/<slug>/history/`에서 판마다 메모와 더하고 뺀 줄을 보여 준다. 공개하기 전 초안 판은 보이지 않는다.
 
 문서는 헤드리스 CMS처럼 Cloudflare D1에 둔다. 초안도 공개 문서도 D1에 있고, 저장소는 공개라 문서는 git을 거치지 않는다. 빌드는 `published` 행만 읽어 `/wiki/<slug>`로 만들고, 자격 증명이 없으면 빈 위키로 빌드된다.
 
@@ -34,8 +34,9 @@ pnpm pilot:eval   # 캐시된 판정으로 다시 채점한다. 관심사를 바
 #   (CLOUDFLARE_API_TOKEN 이라는 이름은 쓰지 않는다 — wrangler 가 배포 인증으로 읽는 이름이다)
 # .env 에만: READERY_DEPLOY_HOOK (Workers Builds 배포 훅 주소)
 pnpm wiki init                     # 데이터베이스와 표(위키·모은 글·취향·판정)를 만든다 (READERY_D1_ID 를 출력)
-pnpm wiki push drafts/wiki/x.md    # 초안 올리기. slug = 파일 이름. front matter: title, aliases, keywords,
-                                   # summary(미리보기 카드 글), created, updated, drafted_by
+pnpm wiki push drafts/wiki/x.md -m "무엇을 고쳤나"
+                                   # 올리기. slug = 파일 이름. front matter: title, aliases, keywords,
+                                   # summary(미리보기 카드 글), created, updated, drafted_by. -m 메모는 바뀐 내역에 보인다
 pnpm wiki pull x                   # 내려받기 → drafts/wiki/x.md (drafts/ 는 git 이 무시한다), --rev N 이면 그 이력
 pnpm wiki history x                # 올릴 때마다 남는 수정 이력
 pnpm wiki list

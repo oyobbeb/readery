@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { doc } = Astro.props;
 const { Content } = await render(doc);
-const { title, aliases, keywords, summary, draftedBy, created, updated, backlinks } = doc.data;
+const { title, aliases, keywords, summary, draftedBy, created, updated, backlinks, revisions } = doc.data;
 const by = draftedBy === "claude" ? "Claude" : draftedBy;
 ---
 
@@ -30,6 +30,7 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
           {updated && <span>{dayLabel(updated)} 고침</span>}
           {created && created !== updated && <span>처음 쓴 날 {dayLabel(created)}</span>}
           {by && <span class="pill">초안 {by}</span>}
+          {revisions.length > 0 && <a class="pill blue" href={`/wiki/${doc.id}/history/`}>v{revisions.length} · 바뀐 내역</a>}
         </p>
       </header>
 

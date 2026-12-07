@@ -69,6 +69,51 @@ export function dayLabel(iso: string, now = new Date()) {
   return `${y === now.getFullYear() ? "" : `${y}년 `}${m}월 ${d}일`;
 }
 
+// An ISO instant → the KST calendar day, "2026-12-07".
+export const kstDay = (iso: string) => new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 10);
+
+export type Line = { op: " " | "+" | "-" | "…"; text: string };
+
+// Line diff for reading, not patching: longest common subsequence over non-blank lines (Markdown paragraphs), each
+// change kept with one line of context on either side and the rest folded to "…".
+// ponytail: O(n·m) table, fine for documents of a few hundred lines; a Myers diff if documents grow to thousands.
+export function diffLines(before: string, after: string) {
+  const a = before.split("\n").filter((l) => l.trim());
+  const b = after.split("\n").filter((l) => l.trim());
+  const lcs = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+  const all: Line[] = [];
+  for (let i = 0, j = 0; i < a.length || j < b.length; ) {
+    if (i < a.length && j < b.length && a[i] === b[j]) all.push({ op: " ", text: (j++, a[i++]) });
+    else if (i < a.length && (j === b.length || lcs[i + 1][j] >= lcs[i][j + 1])) all.push({ op: "-", text: a[i++] });
+    else all.push({ op: "+", text: b[j++] });
+  }
+  const lines: Line[] = [];
+  all.forEach((l, k) => {
+    if (all.slice(Math.max(0, k - 1), k + 2).some((n) => n.op !== " ")) lines.push(l);
+    else if (lines.at(-1)?.op !== "…") lines.push({ op: "…", text: "" });
+  });
+  const count = (op: Line["op"]) => all.filter((l) => l.op === op).length;
+  return { added: count("+"), removed: count("-"), lines };
+}
+
+export type Revision = { n: number; date: string; note: string; title?: string; added: number; removed: number; lines: Line[] };
+
+// The public history of one document, oldest first: v1 is the version first published, each later push one more.
+export function history(rows: { title: string; body_md: string; note: string | null; created_at: string }[]): Revision[] {
+  return rows.map((r, i) => {
+    const prev = rows[i - 1];
+    return {
+      n: i + 1,
+      date: kstDay(r.created_at),
+      note: r.note ?? "",
+      title: prev && prev.title !== r.title ? `${prev.title} → ${r.title}` : undefined,
+      ...(prev ? diffLines(prev.body_md, r.body_md) : { added: 0, removed: 0, lines: [] }),
+    };
+  });
+}
+
 // slug → the documents that link to it, in the order given.
 export function backlinks(docs: { slug: string; title: string; links: string[] }[]) {
   const to = new Map<string, { slug: string; title: string }[]>();
