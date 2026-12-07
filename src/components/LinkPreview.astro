@@ -1,6 +1,7 @@
 ---
-// The hover card for wiki links: it opens only after the pointer (or keyboard focus) has rested on a link for two
-// seconds, so skimming past links never flashes cards. Moving onto the card keeps it open; Escape closes it.
+// The hover card for wiki links and footnote numbers: it opens only after the pointer (or keyboard focus) has rested
+// on one for two seconds, so skimming past never flashes cards. A footnote shows its note, so the source is readable
+// without leaving the paragraph. Moving onto the card keeps it open; Escape closes it.
 // Touch screens have no hover, so a tap simply follows the link. The card reads the link's data-* attributes,
 // which the build fills from the target document (src/wiki.ts), so nothing is fetched.
 ---
@@ -8,7 +9,7 @@
 <div id="wiki-preview" class="preview" role="tooltip" hidden>
   <span class="pill blue preview-kw" data-slot="keywords"></span>
   <strong class="preview-title" data-slot="title"></strong>
-  <span class="preview-summary" data-slot="summary"></span>
+  <div class="preview-summary" data-slot="summary"></div>
   <a class="preview-open" data-slot="open">문서 열기 →</a>
 </div>
 
@@ -23,12 +24,17 @@
 
     const show = (link: HTMLElement) => {
       const { title = "", summary = "", keywords = "" } = link.dataset;
-      slot("title").textContent = title;
-      slot("summary").textContent = summary;
+      const note = link.hasAttribute("data-footnote-ref") ? document.getElementById(decodeURIComponent((link as HTMLAnchorElement).hash.slice(1))) : null;
+      slot("title").textContent = note ? `각주 ${link.textContent}` : title;
+      if (note) {
+        const body = note.cloneNode(true) as HTMLElement;
+        body.querySelectorAll("[data-footnote-backref]").forEach((a) => a.remove());
+        slot("summary").replaceChildren(...body.childNodes);
+      } else slot("summary").textContent = summary;
       slot("keywords").textContent = keywords;
       slot("keywords").hidden = !keywords;
       const open = slot("open") as HTMLAnchorElement;
-      const href = link.getAttribute("href");
+      const href = note ? null : link.getAttribute("href");
       open.hidden = !href;
       if (href) open.href = href;
       card.hidden = false;
@@ -38,12 +44,12 @@
       const below = r.bottom + 8 + card.offsetHeight < innerHeight;
       card.style.left = `${left + scrollX}px`;
       card.style.top = `${(below ? r.bottom + 8 : r.top - 8 - card.offsetHeight) + scrollY}px`;
-      link.setAttribute("aria-describedby", "wiki-preview");
+      if (!note) link.setAttribute("aria-describedby", "wiki-preview"); // a footnote number keeps its own
       current = link;
     };
     const hide = () => {
       card.hidden = true;
-      current?.removeAttribute("aria-describedby");
+      if (current?.classList.contains("wikilink")) current.removeAttribute("aria-describedby");
       current = null;
     };
     const arm = (link: HTMLElement) => {
@@ -58,7 +64,7 @@
       clearTimeout(closeTimer);
       closeTimer = window.setTimeout(hide, 180);
     };
-    const linkOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>(".wikilink") : null);
+    const linkOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>(".wikilink, [data-footnote-ref]") : null);
 
     document.addEventListener("pointerover", (e) => {
       const link = linkOf(e.target);
@@ -115,6 +121,10 @@
   .preview-kw { align-self: flex-start; }
   .preview-kw[hidden] { display: none; }
   .preview-title { color: var(--text); font-size: var(--fs-17); font-weight: 700; }
+  /* A footnote's note is copied in from the page, so these reach past the component's scope. */
+  .preview-summary :global(p) { margin: 0; }
+  .preview-summary :global(a) { color: var(--accent); overflow-wrap: anywhere; }
+  .preview-summary :global(a:hover) { text-decoration-line: underline; }
   .preview-open { color: var(--accent); font-size: var(--fs-13); font-weight: 500; }
   .preview-open[hidden] { display: none; }
   .preview-open:hover { text-decoration-line: underline; }

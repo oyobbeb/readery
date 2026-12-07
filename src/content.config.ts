@@ -9,7 +9,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { configured, envFrom, query } from "../scripts/lib/d1.ts";
 import { parse } from "../scripts/lib/frontmatter.ts";
-import { backlinks, history, index, linkify, toDoc, type Doc } from "./wiki.ts";
+import { backlinks, history, index, koreanFootnotes, linkify, toDoc, type Doc } from "./wiki.ts";
 
 type Row = { slug: string; title: string; meta: string; body_md: string };
 type RevRow = { slug: string; title: string; body_md: string; note: string | null; created_at: string };
@@ -80,7 +80,8 @@ const wiki = defineCollection({
           id: d.slug,
           data: { title: d.title, aliases: d.aliases, keywords: d.keywords, summary: d.summary, draftedBy: d.draftedBy, created: d.created, updated, backlinks: to.get(d.slug) ?? [], revisions },
         });
-        store.set({ id: d.slug, data, body: d.body, rendered: await renderMarkdown(d.body) });
+        const rendered = await renderMarkdown(d.body);
+        store.set({ id: d.slug, data, body: d.body, rendered: { ...rendered, html: koreanFootnotes(rendered.html) } });
       }
       logger.info(`${published.length} published document(s)${drafts.length ? `, ${drafts.length} local draft(s)` : ""}`);
     },

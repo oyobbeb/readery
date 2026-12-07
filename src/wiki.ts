@@ -114,6 +114,14 @@ export function history(rows: { title: string; body_md: string; note: string | n
   });
 }
 
+// GFM footnotes ([^key]) are how a document cites. Sätteri renders them with an English label hidden from sight;
+// here the notes become the visible 참고 자료 section, and the ↩ links are labelled in Korean.
+// ponytail: string replace on Sätteri's markup; check after an Astro upgrade (src/wiki.test.ts pins the shape).
+export const koreanFootnotes = (html: string) =>
+  html
+    .replace('<h2 class="sr-only" id="footnote-label">Footnotes</h2>', '<h2 id="footnote-label">참고 자료</h2>')
+    .replace(/aria-label="Back to reference (\d+)(?:-(\d+))?"/g, (_, n: string, k?: string) => `aria-label="본문의 각주 ${n}${k ? `(${k}번째)` : ""} 위치로 돌아가기"`);
+
 // slug → the documents that link to it, in the order given.
 export function backlinks(docs: { slug: string; title: string; links: string[] }[]) {
   const to = new Map<string, { slug: string; title: string }[]>();

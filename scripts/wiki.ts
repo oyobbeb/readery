@@ -8,7 +8,7 @@
 //   pnpm wiki pull <slug> [dir] [--rev N]   write the document (or revision N) back to <dir>/<slug>.md (default drafts/wiki/)
 //   pnpm wiki history <slug>       list its revisions
 //   pnpm wiki list
-//   pnpm wiki publish <slug> | unpublish <slug>
+//   pnpm wiki publish <slug> [slug...] | unpublish <slug> [slug...]   (one rebuild per call)
 // When live content changes (publish, unpublish, push of a published document) the Workers Builds deploy hook is called.
 import { basename, join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -128,18 +128,22 @@ switch (cmd) {
   }
   case "publish":
   case "unpublish": {
-    if (!arg) throw new Error(`${cmd} <slug>`);
+    const slugs = args.slice(1);
+    if (slugs.length === 0) throw new Error(`${cmd} <slug> [slug...]`);
     const status = cmd === "publish" ? "published" : "draft";
-    const rows = await query<{ slug: string }>(
-      env,
-      "UPDATE wiki_docs SET status = ?, published_at = CASE WHEN ? = 'published' THEN COALESCE(published_at, ?) ELSE published_at END WHERE slug = ? RETURNING slug",
-      [status, status, now(), arg],
-    );
-    if (rows.length === 0) throw new Error(`no document ${arg}`);
-    console.log(`${arg} is now ${status}`);
+    for (const slug of slugs) {
+      const rows = await query<{ slug: string }>(
+        env,
+        "UPDATE wiki_docs SET status = ?, published_at = CASE WHEN ? = 'published' THEN COALESCE(published_at, ?) ELSE published_at END WHERE slug = ? RETURNING slug",
+        [status, status, now(), slug],
+      );
+      if (rows.length === 0) throw new Error(`no document ${slug}`);
+      console.log(`${slug} is now ${status}`);
+    }
+    // One rebuild for the whole batch.
     console.log(await requestRebuild(env));
     break;
   }
   default:
-    console.log(`usage: wiki init | push <file.md> [-m 메모] | pull <slug> [dir] [--rev N] | history <slug> | list | publish <slug> | unpublish <slug>${configured(env) ? "" : "\n(D1 is not configured: see scripts/lib/d1.ts)"}`);
+    console.log(`usage: wiki init | push <file.md> [-m 메모] | pull <slug> [dir] [--rev N] | history <slug> | list | publish <slug...> | unpublish <slug...>${configured(env) ? "" : "\n(D1 is not configured: see scripts/lib/d1.ts)"}`);
 }
