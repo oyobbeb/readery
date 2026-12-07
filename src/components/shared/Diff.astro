@@ -1,0 +1,29 @@
+---
+// What changed between two versions of a document (src/markdown.ts diffLines): added lines blue, removed lines grey,
+// unchanged context clamped, gaps folded to "…". One blue, no red or green. Meant to sit on a grey panel: removed
+// lines take the page ground to stand out from it.
+import type { Line } from "../../markdown.ts";
+
+type Props = { lines: Line[] };
+const { lines } = Astro.props;
+const said = { "+": "더함", "-": "뺌", " ": "", "…": "가운데 생략" } as const;
+---
+
+<ol class="diff">
+  {lines.map((l) => (
+    <li data-op={l.op}>{said[l.op] && <span class="sr">{said[l.op]}: </span>}{l.op === "…" ? "…" : l.text}</li>
+  ))}
+</ol>
+
+<style>
+  .diff { display: grid; gap: 0.25rem; list-style: none; margin: 0.875rem 0 0; padding: 0; font-size: var(--fs-15); line-height: 1.65; }
+  .diff li { position: relative; padding: 0.375rem 0.75rem 0.375rem 2rem; border-radius: 10px; white-space: pre-wrap; }
+  .diff li::before { position: absolute; left: 0.75rem; font-weight: 700; }
+  .diff [data-op="+"] { background: var(--accent-tint); color: var(--accent-ink); }
+  .diff [data-op="+"]::before { content: "+" / ""; }
+  .diff [data-op="-"] { background: var(--bg); color: var(--text-4); }
+  .diff [data-op="-"]::before { content: "−" / ""; }
+  /* Unchanged context stays short; it is only there to show where the change sits. */
+  .diff [data-op=" "] { display: -webkit-box; overflow: hidden; color: var(--text-3); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .diff [data-op="…"] { padding-block: 0; color: var(--text-4); }
+</style>

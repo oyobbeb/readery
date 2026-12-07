@@ -2,6 +2,7 @@
 // One wiki document: keywords, title and other names, the one-line summary, when it was edited and who drafted it,
 // the body, then the documents that point here. The body's own 요약 / 관련 문서 / 참고 자료 sections come from Markdown.
 import { getCollection, render } from "astro:content";
+import Prose from "../../components/shared/Prose.astro";
 import Base from "../../layouts/Base.astro";
 import { dayLabel } from "../../wiki.ts";
 
@@ -34,7 +35,7 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
         </p>
       </header>
 
-      <div class="prose"><Content /></div>
+      <Prose><Content /></Prose>
 
       {backlinks.length > 0 && (
         <section class="backlinks" aria-labelledby="backlinks-title">

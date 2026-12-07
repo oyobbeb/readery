@@ -2,6 +2,7 @@
 // A document's public history, newest first: each version with its date, its note and what it added (blue) or
 // removed (grey) against the version before. Versions come from wiki_revisions (src/content.config.ts).
 import { getCollection } from "astro:content";
+import Diff from "../../../components/shared/Diff.astro";
 import Base from "../../../layouts/Base.astro";
 import { dayLabel } from "../../../wiki.ts";
 
@@ -13,7 +14,6 @@ export async function getStaticPaths() {
 const { doc } = Astro.props;
 const { title, revisions } = doc.data;
 const newest = [...revisions].reverse();
-const said = { "+": "더함", "-": "뺌", " ": "", "…": "가운데 생략" } as const;
 ---
 
 <Base title={`${title} 바뀐 내역 — 위키 — Readery`} description={`「${title}」 문서가 바뀌어 온 내역`}>
@@ -40,11 +40,7 @@ const said = { "+": "더함", "-": "뺌", " ": "", "…": "가운데 생략" } a
                 <span class="rev-date">{dayLabel(r.date)} · +{r.added} −{r.removed}</span>
               </summary>
               {r.title && <p class="rev-retitle">제목 {r.title}</p>}
-              <ol class="diff">
-                {r.lines.map((l) => (
-                  <li data-op={l.op}>{said[l.op] && <span class="sr">{said[l.op]}: </span>}{l.op === "…" ? "…" : l.text}</li>
-                ))}
-              </ol>
+              <Diff lines={r.lines} />
             </details>
           )}
         </li>
@@ -74,15 +70,4 @@ const said = { "+": "더함", "-": "뺌", " ": "", "…": "가운데 생략" } a
   .rev-date { color: var(--text-4); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rev-head.first { padding-left: 1.5rem; }
   .rev-retitle { margin: 0.875rem 0 0; color: var(--text-3); font-size: var(--fs-15); }
-
-  .diff { display: grid; gap: 0.25rem; list-style: none; margin: 0.875rem 0 0; padding: 0; font-size: var(--fs-15); line-height: 1.65; }
-  .diff li { position: relative; padding: 0.375rem 0.75rem 0.375rem 2rem; border-radius: 10px; white-space: pre-wrap; }
-  .diff li::before { position: absolute; left: 0.75rem; font-weight: 700; }
-  .diff [data-op="+"] { background: var(--accent-tint); color: var(--accent-ink); }
-  .diff [data-op="+"]::before { content: "+" / ""; }
-  .diff [data-op="-"] { background: var(--bg); color: var(--text-4); }
-  .diff [data-op="-"]::before { content: "−" / ""; }
-  /* Unchanged context stays short; it is only there to show where the change sits. */
-  .diff [data-op=" "] { display: -webkit-box; overflow: hidden; color: var(--text-3); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .diff [data-op="…"] { padding-block: 0; color: var(--text-4); }
 </style>
