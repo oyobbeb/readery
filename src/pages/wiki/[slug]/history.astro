@@ -20,7 +20,7 @@ const newest = [...revisions].reverse();
   <main class="wrap column history">
     <a class="back" href={`/wiki/${doc.id}/`}>← {title}</a>
     <h1 class="h-title">바뀐 내역</h1>
-    <p class="h-lede">고칠 때마다 한 판씩 쌓여요. 새 판이 위에 있고, 파란 줄은 더한 것, 회색 줄은 뺀 것이에요.</p>
+    <p class="h-lede">고칠 때마다 한 판씩 쌓여요. 새 판이 위에 있고, 파란 줄은 더한 것, 회색 줄은 뺀 것이에요.{doc.data.ai && " 내 문체판은 AI 초안에서 고친 곳을 보여 줘요."}</p>
 
     <ol class="revs">
       {newest.map((r, i) => (
@@ -36,6 +36,7 @@ const newest = [...revisions].reverse();
               <summary class="rev-head">
                 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
                 <span class="pill blue">v{r.n}</span>
+                {r.voice === "me" && <span class="pill">내 문체</span>}
                 <span class="rev-note">{r.note || "메모 없음"}</span>
                 <span class="rev-date">{dayLabel(r.date)} · +{r.added} −{r.removed}</span>
               </summary>

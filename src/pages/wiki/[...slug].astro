@@ -1,6 +1,8 @@
 ---
 // One wiki document: keywords, title and other names, the one-line summary, when it was edited and who drafted it,
 // the body, then the documents that point here. The body's own 요약 / 관련 문서 / 참고 자료 sections come from Markdown.
+// A document the owner has rewritten in their own style is two pages: /wiki/<slug>/ (내 문체) and /wiki/<slug>/ai/ (the AI
+// version it rewrote), with a switch between them.
 import { getCollection, render } from "astro:content";
 import Prose from "../../components/shared/Prose.astro";
 import Base from "../../layouts/Base.astro";
@@ -8,16 +10,20 @@ import { dayLabel } from "../../wiki.ts";
 
 export async function getStaticPaths() {
   const docs = await getCollection("wiki");
-  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+  return docs.flatMap((doc) => [
+    { params: { slug: doc.id }, props: { doc, view: "main" as const } },
+    ...(doc.data.ai ? [{ params: { slug: `${doc.id}/ai` }, props: { doc, view: "ai" as const } }] : []),
+  ]);
 }
 
-const { doc } = Astro.props;
+const { doc, view } = Astro.props;
 const { Content } = await render(doc);
-const { title, aliases, keywords, summary, draftedBy, created, updated, backlinks, revisions } = doc.data;
+const { aliases, keywords, draftedBy, created, backlinks, revisions, ai } = doc.data;
+const { title, summary, updated } = view === "ai" && ai ? ai : doc.data;
 const by = draftedBy === "claude" ? "Claude" : draftedBy;
 ---
 
-<Base title={`${title} — 위키 — Readery`} description={summary || title}>
+<Base title={`${title}${view === "ai" ? " (AI 초안)" : ""} — 위키 — Readery`} description={summary || title}>
   <main class="wrap column">
     <article class="doc">
       <header class="doc-head">
@@ -30,12 +36,18 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
         <p class="doc-meta">
           {updated && <span>{dayLabel(updated)} 고침</span>}
           {created && created !== updated && <span>처음 쓴 날 {dayLabel(created)}</span>}
-          {by && <span class="pill">초안 {by}</span>}
+          {by && !ai && <span class="pill">초안 {by}</span>}
           {revisions.length > 0 && <a class="pill blue" href={`/wiki/${doc.id}/history/`}>v{revisions.length} · 바뀐 내역</a>}
         </p>
+        {ai && (
+          <nav class="voices" aria-label="판 고르기">
+            <a href={`/wiki/${doc.id}/`} aria-current={view === "main" ? "page" : undefined}>내 문체</a>
+            <a href={`/wiki/${doc.id}/ai/`} aria-current={view === "ai" ? "page" : undefined}>AI 초안{by && ` · ${by}`}</a>
+          </nav>
+        )}
       </header>
 
-      <Prose><Content /></Prose>
+      <Prose>{view === "ai" && ai ? <Fragment set:html={ai.html} /> : <Content />}</Prose>
 
       {backlinks.length > 0 && (
         <section class="backlinks" aria-labelledby="backlinks-title">
@@ -56,6 +68,14 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
   .doc-lede { margin: 1.25rem 0 0; color: var(--text-3); font-size: var(--fs-19); line-height: 1.7; text-wrap: pretty; }
   @media (min-width: 48rem) {
     .doc-title { font-size: var(--fs-38); }
+  }
+  /* Two versions of one document: a segmented switch on a grey track, the shown one lifted onto the page colour. */
+  .voices { display: inline-flex; gap: 0.25rem; margin: 1.25rem 0 0; padding: 0.25rem; border-radius: 999px; background: var(--surface); }
+  .voices a { padding: 0.5rem 1rem; border-radius: 999px; color: var(--text-3); font-size: var(--fs-15); font-weight: 600; text-decoration: none; }
+  .voices a:hover { color: var(--text); }
+  .voices a[aria-current="page"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  @media (prefers-color-scheme: dark) {
+    .voices a[aria-current="page"] { background: var(--surface-2); box-shadow: none; }
   }
   .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; margin: 1.25rem 0 0; color: var(--text-4); font-size: var(--fs-15); }
 

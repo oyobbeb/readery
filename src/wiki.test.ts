@@ -46,3 +46,16 @@ test("history numbers versions from the first published one and notes title chan
     [2, "2026-12-07", "예시 추가", "CORS → CORS 정책", 1],
   ]);
 });
+
+test("history compares a 내 문체 version with the AI version it rewrote, and AI fixes with the AI line", () => {
+  const h = history([
+    { title: "CORS", body_md: "가\n나", note: null, voice: "ai", created_at: "2026-12-07T01:00:00Z" },
+    { title: "CORS", body_md: "가\n나를 내 말로", note: "내 문체로", voice: "me", created_at: "2026-12-08T01:00:00Z" },
+    { title: "CORS", body_md: "가\n나\n다", note: "사실 고침", voice: "ai", created_at: "2026-12-09T01:00:00Z" },
+  ]);
+  assert.deepEqual(h.map((r) => [r.n, r.voice, r.added, r.removed]), [
+    [1, "ai", 0, 0],
+    [2, "me", 1, 1],
+    [3, "ai", 1, 0],
+  ]);
+});

@@ -74,15 +74,22 @@ export function dayLabel(iso: string, now = new Date()) {
 // An ISO instant → the KST calendar day, "2026-12-07".
 export const kstDay = (iso: string) => new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 10);
 
-export type Revision = { n: number; date: string; note: string; title?: string; added: number; removed: number; lines: Line[] };
+// A document can carry two versions side by side: the one Claude drafted ("ai") and the owner's rewrite of it in
+// their own style ("me"). Each keeps its own revisions; the site shows the rewrite when there is one.
+export type Voice = "ai" | "me";
+export type Revision = { n: number; date: string; voice: Voice; note: string; title?: string; added: number; removed: number; lines: Line[] };
 
 // The public history of one document, oldest first: v1 is the version first published, each later push one more.
-export function history(rows: { title: string; body_md: string; note: string | null; created_at: string }[]): Revision[] {
+// A version is compared with the last one in the same voice; the first 내 문체 version with the AI version it rewrote.
+export function history(rows: { title: string; body_md: string; note: string | null; voice?: Voice; created_at: string }[]): Revision[] {
   return rows.map((r, i) => {
-    const prev = rows[i - 1];
+    const voice = r.voice ?? "ai";
+    const before = rows.slice(0, i);
+    const prev = before.findLast((p) => (p.voice ?? "ai") === voice) ?? before.at(-1);
     return {
       n: i + 1,
       date: kstDay(r.created_at),
+      voice,
       note: r.note ?? "",
       title: prev && prev.title !== r.title ? `${prev.title} → ${r.title}` : undefined,
       ...(prev ? diffLines(prev.body_md, r.body_md) : { added: 0, removed: 0, lines: [] }),

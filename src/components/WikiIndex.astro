@@ -58,7 +58,7 @@ const by = (who?: string) => (who === "claude" ? "Claude" : who);
             <a class="doc-row" href={`/wiki/${d.id}/`}>
               <span class="doc-top">
                 <strong class="doc-title">{d.data.title}</strong>
-                {d.data.draftedBy && <span class="pill">초안 {by(d.data.draftedBy)}</span>}
+                {d.data.ai ? <span class="pill">내 문체</span> : d.data.draftedBy && <span class="pill">초안 {by(d.data.draftedBy)}</span>}
               </span>
               <span class="doc-sum">{d.data.summary}</span>
               <span class="doc-meta">

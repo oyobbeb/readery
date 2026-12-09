@@ -38,6 +38,10 @@ pnpm wiki push drafts/wiki/x.md -m "무엇을 고쳤나"
                                    # 올리기. slug = 파일 이름. front matter: title, aliases, keywords,
                                    # summary(미리보기 카드 글), created, updated, drafted_by. -m 메모는 바뀐 내역에 보인다
 pnpm wiki pull x                   # 내려받기 → drafts/wiki/x.md (drafts/ 는 git 이 무시한다), --rev N 이면 그 이력
+pnpm wiki pull x drafts/wiki/me    # 내 문체판 시작: AI 판을 drafts/wiki/me/x.md 로 받아 내 말로 고친다
+pnpm wiki push drafts/wiki/me/x.md -m "내 문체로"
+                                   # me/ 안의 파일은 내 문체판으로 따로 쌓인다(AI 판은 그대로). 사이트는 내 문체판을 보여 주고
+                                   # /wiki/x/ai/ 에 AI 초안을 두어 둘을 오간다. 바뀐 내역에는 AI 초안에서 고친 곳이 남는다
 pnpm wiki history x                # 올릴 때마다 남는 수정 이력
 pnpm wiki list
 pnpm wiki publish x y z            # 다음 빌드부터 공개(여러 편이어도 빌드는 한 번). unpublish 로 되돌린다
