@@ -33,7 +33,7 @@ const said = ai
     <article class="doc">
       <header class="doc-head">
         {keywords.length > 0 && (
-          <p class="doc-kws">{keywords.map((k) => <a class="pill blue" href={`/wiki/k/${encodeURIComponent(k)}/`}>{k}</a>)}</p>
+          <p class="doc-kws">{keywords.map((k) => <a class="pill accent" href={`/wiki/k/${encodeURIComponent(k)}/`}>{k}</a>)}</p>
         )}
         <h1 class="doc-title">{title}</h1>
         {aliases.length > 0 && <p class="doc-aliases">{aliases.join(" · ")}</p>}
@@ -47,7 +47,7 @@ const said = ai
             <span class="pill ai-share" tabindex="0" data-preview data-title={`AI ${percent(share)}%`} data-summary={said}>AI {percent(share)}%</span>
           ))}
           {ai && view === "main" && <label class="marks"><input type="checkbox" switch /> AI 문장 표시</label>}
-          {revisions.length > 0 && <a class="pill blue" href={`/wiki/${doc.id}/history/`}>v{revisions.length} · 바뀐 내역</a>}
+          {revisions.length > 0 && <a class="pill accent" href={`/wiki/${doc.id}/history/`}>v{revisions.length} · 바뀐 내역</a>}
         </p>
         {ai && (
           <nav class="voices" aria-label="판 고르기">

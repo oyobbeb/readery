@@ -45,7 +45,7 @@ const tint = (p: number) => `--t: ${Math.min(100, 16 + (100 - p) * 1.6)}%`;
       <div class="cards">
         {recent.map((d) => (
           <a class="card" href={`/wiki/${d.id}/`}>
-            {d.data.keywords[0] && <span class="pill blue">{d.data.keywords[0]}</span>}
+            {d.data.keywords[0] && <span class="pill accent">{d.data.keywords[0]}</span>}
             <strong class="card-title">{d.data.title}</strong>
             <span class="card-sum">{d.data.summary}</span>
             <span class="card-date">{dayLabel(d.data.updated)} 고침</span>
@@ -79,7 +79,7 @@ const tint = (p: number) => `--t: ${Math.min(100, 16 + (100 - p) * 1.6)}%`;
               <strong class="doc-title">{d.data.title}</strong>
               <span class="doc-sum">{d.data.summary}</span>
               <span class="doc-meta">
-                {d.data.keywords.map((k) => <span class="pill blue">{k}</span>)}
+                {d.data.keywords.map((k) => <span class="pill accent">{k}</span>)}
                 <span class="doc-date">{dayLabel(d.data.updated)} 고침</span>
               </span>
               <span class="doc-share">

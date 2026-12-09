@@ -38,7 +38,7 @@ const inTaste = path.startsWith("/me");
 
 <style is:global>
   /*
-    A Toss-like product page: white ground, cool greys, one blue. Bold sans headings, rounded grey panels and pills.
+    A Toss-like product page: white ground, cool greys, one calm green. Bold sans headings, rounded grey panels and pills.
     Every role has a dark twin; the system scheme picks.
   */
   :root {
@@ -51,9 +51,9 @@ const inTaste = path.startsWith("/me");
     --text-2: #333d4b;
     --text-3: #4e5968;
     --text-4: #626d7a; /* Toss grey600 nudged darker: 4.5:1 on --surface too */
-    --accent: #2563df; /* figures inside documents draw their highlights with var(--accent); 4.5:1 on --surface and the tint */
-    --accent-tint: #e8f0fe;
-    --accent-ink: #1b55c9;
+    --accent: #2b7a5b; /* figures inside documents draw their highlights with var(--accent); 4.5:1 on --surface and the tint */
+    --accent-tint: #e7f3ed;
+    --accent-ink: #22654b;
     --shadow: 0 10px 30px rgba(25, 31, 40, 0.14);
 
     --fs-13: 0.8125rem;
@@ -84,9 +84,9 @@ const inTaste = path.startsWith("/me");
       --text-2: #e5e8eb;
       --text-3: #b0b8c1;
       --text-4: #8b95a1;
-      --accent: #5b9bff;
-      --accent-tint: #1d2a44;
-      --accent-ink: #8dbaff;
+      --accent: #6fbf95;
+      --accent-tint: #1c2c24;
+      --accent-ink: #9dd8b8;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       color-scheme: dark;
     }
@@ -156,7 +156,7 @@ const inTaste = path.startsWith("/me");
     white-space: nowrap;
   }
   a.pill:hover { background: var(--surface-2); color: var(--text); }
-  .pill.blue { background: var(--accent-tint); color: var(--accent-ink); }
-  a.pill.blue:hover { background: var(--accent-tint); color: var(--accent); }
+  .pill.accent { background: var(--accent-tint); color: var(--accent-ink); }
+  a.pill.accent:hover { background: var(--accent-tint); color: var(--accent); }
 
 </style>
