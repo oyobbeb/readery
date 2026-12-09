@@ -103,3 +103,49 @@ export function backlinks(docs: { slug: string; title: string; links: string[] }
   for (const d of docs) for (const target of d.links) if (target !== d.slug) to.set(target, [...(to.get(target) ?? []), { slug: d.slug, title: d.title }]);
   return to;
 }
+
+// How much of a version is still the AI draft, sentence by sentence: a sentence is the AI's when the draft has it
+// word for word. Counts are characters a reader sees, without spaces, link targets or footnote keys. The returned body
+// wraps those sentences in <span class="kept"> so the page can paint them (「AI 문장 표시」). Headings, tables, HTML,
+// code and footnote definitions are left out. Code spans and links are never cut, so a span never lands inside one.
+// ponytail: exact sentence match, so one changed word makes a sentence yours; a similarity score if that reads unfair.
+export type Share = { kept: number; total: number };
+export function aiShare(body: string, draft: string): Share & { body: string } {
+  const theirs = new Set<string>();
+  eachSentence(draft, (s) => (theirs.add(s), s));
+  let kept = 0;
+  let total = 0;
+  const marked = eachSentence(body, (s) => {
+    const n = plain(s).length;
+    total += n;
+    if (!theirs.has(s)) return s;
+    kept += n;
+    return `<span class="kept">${s}</span>`;
+  });
+  return { body: marked, kept, total };
+}
+// Floored, so a version with any sentence of yours never reads 100%.
+export const percent = ({ kept, total }: Share) => (total ? Math.floor((kept / total) * 100) : 0);
+
+const WHOLE = /`[^`]*`|\[\[[^\]]*\]\]|\[[^\]]*\]\([^)]*\)|\*\*[^*]*\*\*|<[^>]*>/g;
+function eachSentence(body: string, fn: (s: string) => string) {
+  let fence = false;
+  return body
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+      const [, lead, text, tail] = /^(\s*(?:(?:[-*+]|\d+\.)\s+|>\s?)*)(.*?)(\s*)$/.exec(line)!;
+      if (fence || !text || /^(```|~~~|#|\||<|\[\^[^\]]+\]:|[-*_]{3,}$)/.test(text)) return line;
+      const saved: string[] = [];
+      const masked = text.replace(WHOLE, (m) => `${saved.push(m) - 1}`);
+      const sentences = masked.split(/(?<=[.!?])\s+/).map((s) => s.replace(/(\d+)/g, (_, i) => saved[+i]));
+      return lead + sentences.map(fn).join(" ") + tail;
+    })
+    .join("\n");
+}
+const plain = (s: string) =>
+  s
+    .replace(/\[\^[^\]]+\]/g, "")
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a: string, b?: string) => b ?? a)
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>|[`*\s]/g, "");

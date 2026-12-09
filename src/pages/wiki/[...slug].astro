@@ -2,11 +2,12 @@
 // One wiki document: keywords, title and other names, the one-line summary, when it was edited and who drafted it,
 // the body, then the documents that point here. The body's own 요약 / 관련 문서 / 참고 자료 sections come from Markdown.
 // A document the owner has rewritten in their own style is two pages: /wiki/<slug>/ (내 문체) and /wiki/<slug>/ai/ (the AI
-// version it rewrote), with a switch between them.
+// version it rewrote), with a switch between them. A document Claude drafted shows how much of it is still the draft
+// (「AI 62%」, explained by the shared two-second card), and a rewrite can paint those sentences (「AI 문장 표시」).
 import { getCollection, render } from "astro:content";
 import Prose from "../../components/shared/Prose.astro";
 import Base from "../../layouts/Base.astro";
-import { dayLabel } from "../../wiki.ts";
+import { dayLabel, percent } from "../../wiki.ts";
 
 export async function getStaticPaths() {
   const docs = await getCollection("wiki");
@@ -18,9 +19,13 @@ export async function getStaticPaths() {
 
 const { doc, view } = Astro.props;
 const { Content } = await render(doc);
-const { aliases, keywords, draftedBy, created, backlinks, revisions, ai } = doc.data;
+const { aliases, keywords, draftedBy, created, backlinks, revisions, ai, share } = doc.data;
 const { title, summary, updated } = view === "ai" && ai ? ai : doc.data;
 const by = draftedBy === "claude" ? "Claude" : draftedBy;
+const n = (x: number) => x.toLocaleString("ko-KR");
+const said = ai
+  ? `지금 판 ${n(share.total)}자 가운데 ${n(share.kept)}자가 ${by} 초안 그대로예요. 「AI 문장 표시」를 켜면 본문에서 그 문장이 칠해져요.`
+  : `${by}가 쓴 초안 그대로예요. 아직 내 문체로 고치지 않았어요.`;
 ---
 
 <Base title={`${title}${view === "ai" ? " (AI 초안)" : ""} — 위키 — Readery`} description={summary || title}>
@@ -36,7 +41,12 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
         <p class="doc-meta">
           {updated && <span>{dayLabel(updated)} 고침</span>}
           {created && created !== updated && <span>처음 쓴 날 {dayLabel(created)}</span>}
-          {by && !ai && <span class="pill">초안 {by}</span>}
+          {by && view === "main" && (ai ? (
+            <a class="pill ai-share" href={`/wiki/${doc.id}/history/`} data-preview data-title={`AI ${percent(share)}%`} data-summary={said} data-open="고친 곳 보기 →">AI {percent(share)}%</a>
+          ) : (
+            <span class="pill ai-share" tabindex="0" data-preview data-title={`AI ${percent(share)}%`} data-summary={said}>AI {percent(share)}%</span>
+          ))}
+          {ai && view === "main" && <label class="marks"><input type="checkbox" switch /> AI 문장 표시</label>}
           {revisions.length > 0 && <a class="pill blue" href={`/wiki/${doc.id}/history/`}>v{revisions.length} · 바뀐 내역</a>}
         </p>
         {ai && (
@@ -76,6 +86,31 @@ const by = draftedBy === "claude" ? "Claude" : draftedBy;
   .voices a[aria-current="page"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   @media (prefers-color-scheme: dark) {
     .voices a[aria-current="page"] { background: var(--surface-2); box-shadow: none; }
+  }
+  /* How much is still the draft: a grey pill ringed in the accent, so it reads as something to rest on. */
+  .ai-share { box-shadow: inset 0 0 0 1.5px var(--accent); cursor: help; }
+  a.ai-share { cursor: pointer; }
+  /* 「AI 문장 표시」: a native checkbox drawn as a switch; on, the draft's kept sentences (src/wiki.ts aiShare) are washed. */
+  .marks { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-3); font-size: var(--fs-13); font-weight: 600; cursor: pointer; }
+  .marks input {
+    appearance: none;
+    margin: 0;
+    width: 1.875rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    background: radial-gradient(circle closest-side, #fff 88%, #fff0) no-repeat 0.125rem 50% / 0.875rem 0.875rem, var(--text-4);
+    cursor: pointer;
+  }
+  .marks input:checked { background-color: var(--accent); background-position: calc(100% - 0.125rem) 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .marks input { transition: background-position 150ms, background-color 150ms; }
+  }
+  .doc:has(.marks input:checked) .prose .kept {
+    border-radius: 3px;
+    background: var(--accent-tint);
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--accent) 45%, transparent);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; margin: 1.25rem 0 0; color: var(--text-4); font-size: var(--fs-15); }
 

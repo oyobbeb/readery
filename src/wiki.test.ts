@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { backlinks, history, index, linkify, list, toDoc } from "./wiki.ts";
+import { aiShare, backlinks, history, index, linkify, list, percent, toDoc } from "./wiki.ts";
 
 const cors = toDoc("cors", { title: "CORS", aliases: "[Cross-Origin Resource Sharing, 교차 출처 리소스 공유]", keywords: "[웹, 보안]", summary: "응답을 읽어도 되는지 <서버>가 허락한다." }, "");
 const csp = toDoc("csp", { title: "CSP", summary: "페이지 주인이 묶는다." }, "");
@@ -58,4 +58,15 @@ test("history compares a 내 문체 version with the AI version it rewrote, and 
     [2, "me", 1, 1],
     [3, "ai", 1, 0],
   ]);
+});
+
+test("AI share counts the draft's sentences kept word for word, and marks them without cutting code, links or structure", () => {
+  const draft = "## 무엇인가\n\nCORS는 예외를 허락한다. 브라우저는 `a. b`를 본다.[^mdn]\n\n- 서버가 정한다.\n\n```\n코드. 그대로.\n```\n\n[^mdn]: MDN. 설명.";
+  const mine = "## 무엇인가\n\nCORS는 예외를 허락한다. 처음엔 프런트 문제인 줄 알았다. 브라우저는 `a. b`를 본다.[^mdn]\n\n- 서버가 정한다.\n\n```\n코드. 그대로.\n```\n\n[^mdn]: MDN. 설명.";
+  const s = aiShare(mine, draft);
+  assert.equal(s.body, "## 무엇인가\n\n<span class=\"kept\">CORS는 예외를 허락한다.</span> 처음엔 프런트 문제인 줄 알았다. <span class=\"kept\">브라우저는 `a. b`를 본다.[^mdn]</span>\n\n- <span class=\"kept\">서버가 정한다.</span>\n\n```\n코드. 그대로.\n```\n\n[^mdn]: MDN. 설명.");
+  assert.deepEqual([s.kept, s.total], [32, 46]);
+  assert.equal(percent(s), 69);
+  assert.equal(percent(aiShare(draft, draft)), 100);
+  assert.equal(percent(aiShare(draft, "")), 0);
 });

@@ -1,8 +1,10 @@
 ---
 // The wiki's table of contents: keywords as pills (each its own page, so a keyword view is a plain link), the three
-// most recently edited documents as cards, then every document. Newest edit first.
+// most recently edited documents as cards, then every document. Newest edit first. How much of the wiki is still the AI
+// draft opens the list as a mosaic, one tile per document, greener the more of it the owner rewrote; each row ends
+// with its own share as a ring (src/wiki.ts aiShare).
 import { getCollection } from "astro:content";
-import { dayLabel } from "../wiki.ts";
+import { dayLabel, percent } from "../wiki.ts";
 
 type Props = { keyword?: string };
 const { keyword } = Astro.props;
@@ -13,7 +15,11 @@ for (const d of all) for (const k of d.data.keywords) counts.set(k, (counts.get(
 const keywords = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
 const docs = keyword ? all.filter((d) => d.data.keywords.includes(keyword)) : all;
 const recent = keyword ? [] : all.slice(0, 3);
-const by = (who?: string) => (who === "claude" ? "Claude" : who);
+const sum = (f: (s: { kept: number; total: number }) => number) => all.reduce((n, d) => n + f(d.data.share), 0);
+const overall = percent({ kept: sum((s) => s.kept), total: sum((s) => s.total) });
+const rewritten = all.filter((d) => d.data.ai).length;
+// A tile is the accent mixed into the page: 16% for a document left as drafted, full once a little over half is rewritten.
+const tint = (p: number) => `--t: ${Math.min(100, 16 + (100 - p) * 1.6)}%`;
 ---
 
 <main class="wrap column wiki-index">
@@ -51,19 +57,37 @@ const by = (who?: string) => (who === "claude" ? "Claude" : who);
 
   <section aria-labelledby="docs-title">
     <h2 class="wi-h2 list-head" id="docs-title">{keyword ? "문서" : "전체 문서"} <span>{docs.length}개</span></h2>
+    {!keyword && all.length > 0 && (
+      <div class="mosaic">
+        <div class="mo-head">
+          <p class="mo-stat">위키 전체 AI 사용률 <strong>{overall}<small>%</small></strong></p>
+          <p class="mo-note">{all.length}편 중 {rewritten}편을<br />내 문체로 고쳤어요</p>
+        </div>
+        <ol class="tiles">
+          {all.map((d) => (
+            <li><a href={`/wiki/${d.id}/`} style={tint(percent(d.data.share))} title={`${d.data.title} · AI ${percent(d.data.share)}%`} aria-label={`${d.data.title}, AI ${percent(d.data.share)}%`} /></li>
+          ))}
+        </ol>
+        <p class="mo-legend" aria-hidden="true"><span>AI 그대로</span><span class="ramp"></span><span>내 손으로</span><span class="mo-unit">한 칸이 한 문서</span></p>
+      </div>
+    )}
     {docs.length > 0 ? (
       <ol class="doc-list">
         {docs.map((d) => (
           <li>
             <a class="doc-row" href={`/wiki/${d.id}/`}>
-              <span class="doc-top">
-                <strong class="doc-title">{d.data.title}</strong>
-                {d.data.ai ? <span class="pill">내 문체</span> : d.data.draftedBy && <span class="pill">초안 {by(d.data.draftedBy)}</span>}
-              </span>
+              <strong class="doc-title">{d.data.title}</strong>
               <span class="doc-sum">{d.data.summary}</span>
               <span class="doc-meta">
                 {d.data.keywords.map((k) => <span class="pill blue">{k}</span>)}
                 <span class="doc-date">{dayLabel(d.data.updated)} 고침</span>
+              </span>
+              <span class="doc-share">
+                <span>AI <strong>{percent(d.data.share)}%</strong></span>
+                <svg class="ring" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" pathLength="100" />
+                  <circle cx="16" cy="16" r="13" pathLength="100" stroke-dasharray={`${100 - percent(d.data.share)} 100`} />
+                </svg>
               </span>
             </a>
           </li>
@@ -76,7 +100,7 @@ const by = (who?: string) => (who === "claude" ? "Claude" : who);
 </main>
 
 <style>
-  .wiki-index { display: grid; gap: 2.5rem; padding-top: 3rem; padding-bottom: max(5rem, env(safe-area-inset-bottom)); }
+  .wiki-index { --wash: color-mix(in oklab, var(--accent) 16%, var(--bg)); display: grid; gap: 2.5rem; padding-top: 3rem; padding-bottom: max(5rem, env(safe-area-inset-bottom)); }
   .wi-head { display: grid; gap: 0.75rem; }
   .wi-title { margin: 0; font: 700 var(--fs-32)/1.25 var(--sans); letter-spacing: -0.03em; }
   .wi-lede { margin: 0; color: var(--text-3); font-size: var(--fs-17); line-height: 1.65; text-wrap: pretty; }
@@ -125,8 +149,28 @@ const by = (who?: string) => (who === "claude" ? "Claude" : who);
   .card-date { margin-top: auto; color: var(--text-4); font-size: var(--fs-13); }
 
   .doc-list { list-style: none; margin: 0 -1.25rem; padding: 0; }
-  .doc-row { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.125rem 1.25rem; border-radius: var(--radius); }
-  .doc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.625rem; }
+  .doc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; padding: 1.125rem 1.25rem; border-radius: var(--radius); }
+  .doc-row > :not(.doc-share) { grid-column: 1; }
+  /* The row's share: the number, then a ring whose accent arc is the part rewritten. */
+  .doc-share { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: flex; align-items: center; gap: 0.625rem; color: var(--text-3); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .doc-share strong { color: var(--text); }
+  .ring { width: 2rem; height: 2rem; rotate: -90deg; }
+  .ring circle { fill: none; stroke: var(--wash); stroke-width: 5; }
+  .ring circle + circle { stroke: var(--accent); }
+
+  /* The whole wiki at a glance: a grey panel, the overall share large and light, then one tile per document. */
+  .mosaic { display: grid; gap: 1rem; margin-bottom: 0.5rem; padding: 1.375rem 1.5rem; border-radius: var(--radius-lg); background: var(--surface); }
+  .mo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .mo-stat { display: grid; gap: 0.25rem; margin: 0; color: var(--text-3); font-size: var(--fs-15); font-weight: 600; }
+  .mo-stat strong { color: var(--text); font: 300 2.5rem/1.1 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .mo-stat small { font-size: 1.25rem; font-weight: 500; }
+  .mo-note { margin: 0; color: var(--text-3); font-size: var(--fs-15); line-height: 1.6; text-align: right; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.125rem, 1fr)); gap: 0.3125rem; list-style: none; margin: 0; padding: 0; }
+  .tiles a { display: block; aspect-ratio: 1; border-radius: 0.375rem; background: color-mix(in oklab, var(--accent) var(--t), var(--bg)); }
+  .tiles a:hover { outline: 2px solid var(--text-3); outline-offset: 1px; }
+  .mo-legend { display: flex; align-items: center; gap: 0.625rem; margin: 0; color: var(--text-3); font-size: var(--fs-13); }
+  .ramp { width: 7.5rem; height: 0.5rem; border-radius: 999px; background: linear-gradient(90deg, var(--wash), var(--accent)); }
+  .mo-unit { margin-left: auto; }
   .doc-title { font: 700 var(--fs-19)/1.4 var(--sans); letter-spacing: -0.02em; }
   .doc-sum { color: var(--text-3); font-size: var(--fs-15); line-height: 1.6; text-wrap: pretty; }
   .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }

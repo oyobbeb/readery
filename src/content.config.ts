@@ -5,14 +5,15 @@
 // its target's summary for the hover card (src/wiki.ts). A published document also carries its public history: the
 // revision that was live when it was first published, then every push after; draft revisions before that stay private.
 // When the owner has rewritten a document in their own style (a 내 문체 revision, src/wiki.ts Voice), the page shows
-// that rewrite and carries the AI version, rendered, for /wiki/<slug>/ai/.
+// that rewrite and carries the AI version, rendered, for /wiki/<slug>/ai/. Every document also carries how much of it is
+// still the AI draft (src/wiki.ts aiShare); a rewrite renders with those sentences marked for 「AI 문장 표시」.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { configured, envFrom, query } from "../scripts/lib/d1.ts";
 import { parse } from "../scripts/lib/frontmatter.ts";
 import { koreanFootnotes } from "./markdown.ts";
-import { backlinks, history, index, linkify, toDoc, type Doc, type Voice } from "./wiki.ts";
+import { aiShare, backlinks, history, index, linkify, toDoc, type Doc, type Voice } from "./wiki.ts";
 
 type Row = { slug: string; title: string; meta: string; body_md: string };
 type RevRow = { slug: string; title: string; meta: string; body_md: string; note: string | null; voice: Voice; created_at: string };
@@ -52,6 +53,8 @@ const wiki = defineCollection({
     revisions: z.array(revision),
     // Set when the page shows a 내 문체 version: the AI version it rewrote.
     ai: z.object({ title: z.string(), summary: z.string(), updated: z.string(), html: z.string() }).optional(),
+    // Characters still the AI draft, of all. A document nobody drafted with AI keeps none.
+    share: z.object({ kept: z.number(), total: z.number() }),
   }),
   loader: {
     name: "d1-wiki",
@@ -92,15 +95,19 @@ const wiki = defineCollection({
         // A version's date is its last public revision; a local draft keeps its front matter date.
         const lastOf = (voice: Voice, doc: Doc) => (!local.has(d.slug) && revisions.findLast((r) => r.voice === voice)?.date) || doc.updated;
         const original = mine.has(d.slug) ? ai.get(d.slug) : undefined;
+        // Marked before links resolve, so a sentence break never falls inside a link's data-summary.
+        const raw = mine.get(d.slug) ?? ai.get(d.slug)!;
+        const share = aiShare(raw.body, original?.body ?? (raw.draftedBy ? raw.body : ""));
         const data = await parseData({
           id: d.slug,
           data: {
             title: d.title, aliases: d.aliases, keywords: d.keywords, summary: d.summary, draftedBy: d.draftedBy, created: d.created,
             updated: lastOf(original ? "me" : "ai", d), backlinks: to.get(d.slug) ?? [], revisions,
             ai: original && { title: original.title, summary: original.summary, updated: lastOf("ai", original), html: await html(linkify(original.body, byName).body) },
+            share: { kept: share.kept, total: share.total },
           },
         });
-        const rendered = await renderMarkdown(d.body);
+        const rendered = await renderMarkdown(original ? linkify(share.body, byName).body : d.body);
         store.set({ id: d.slug, data, body: d.body, rendered: { ...rendered, html: koreanFootnotes(rendered.html) } });
       }
       logger.info(`${published.length} published document(s), ${mine.size} in 내 문체${drafts.length + myDrafts.length ? `, ${drafts.length + myDrafts.length} local draft(s)` : ""}`);
